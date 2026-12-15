@@ -1,0 +1,101 @@
+{
+  "checkpoint": "/tmp/umlip-ref/2023-12-03-mace-128-L1_epoch-199.model",
+  "cpu_ids": [
+    7
+  ],
+  "mace_torch": "0.3.15",
+  "fastatomstruct": "2.3.0",
+  "xla_cpu": "2026.6.23",
+  "structures": {
+    "data/qi_zig2_relaxed.cif": {
+      "atoms": 50,
+      "max_abs_energy_difference_eV_per_atom": 3.0517578125e-06,
+      "max_abs_force_difference_eV_per_A": 3.7103891372680664e-06,
+      "max_abs_stress_difference_eV_per_A3": 4.709844603679894e-08,
+      "parity_pass": true,
+      "torch_seconds_per_evaluation": [
+        2.402840661816299,
+        2.1662419252097607,
+        1.4793935501948,
+        1.3753314521163702,
+        1.3324337429367006,
+        1.3248684322461486,
+        1.3333004722371697,
+        1.27826525317505,
+        1.3117562513798475
+      ],
+      "rust_seconds_per_evaluation": [
+        23.115311820060015,
+        0.6159179322421551,
+        0.6099298321641982,
+        0.6000435929745436,
+        0.6178828687407076,
+        0.6040925621055067,
+        0.6230477700009942,
+        0.6100025931373239,
+        0.6188553590327501
+      ],
+      "median_speed_ratio_excluding_first_two": 2.184308325779105
+    },
+    "data/reference/crysf_lgps_650K/first_frame.extxyz": {
+      "atoms": 50,
+      "max_abs_energy_difference_eV_per_atom": 3.0517578125e-06,
+      "max_abs_force_difference_eV_per_A": 3.993511199951172e-06,
+      "max_abs_stress_difference_eV_per_A3": 6.37273837623964e-08,
+      "parity_pass": true,
+      "torch_seconds_per_evaluation": [
+        1.4252186990343034,
+        1.4918457069434226,
+        1.4750754879787564,
+        1.4421872971579432,
+        1.4512964221648872,
+        1.4254369880072773,
+        1.4252847963944077,
+        1.4137282082810998,
+        1.4600415201857686
+      ],
+      "rust_seconds_per_evaluation": [
+        0.5894225020892918,
+        0.6005476741120219,
+        0.6130161709152162,
+        0.6271853214129806,
+        0.6119756540283561,
+        0.6079717483371496,
+        0.6040377067402005,
+        0.612043522298336,
+        0.6158305699937046
+      ],
+      "median_speed_ratio_excluding_first_two": 2.356347620087971
+    },
+    "data/beta_li3ps4_cells/beta_li3ps4_648K.extxyz": {
+      "atoms": 128,
+      "max_abs_energy_difference_eV_per_atom": 3.337860107421875e-06,
+      "max_abs_force_difference_eV_per_A": 4.1835010051727295e-06,
+      "max_abs_stress_difference_eV_per_A3": 5.2741939590879305e-08,
+      "parity_pass": true,
+      "torch_seconds_per_evaluation": [
+        3.8921475070528686,
+        3.957789796870202,
+        3.995213091839105,
+        3.8737974618561566,
+        3.7765139723196626,
+        3.775051419157535,
+        3.9808278838172555,
+        4.007171230856329,
+        3.767232001759112
+      ],
+      "rust_seconds_per_evaluation": [
+        23.817721067927778,
+        1.4917917610146105,
+        1.534331716131419,
+        1.4859391432255507,
+        1.49074571672827,
+        1.4779657418839633,
+        1.4649779847823083,
+        1.4733648807741702,
+        1.4676685277372599
+      ],
+      "median_speed_ratio_excluding_first_two": 2.6210333244383768
+    }
+  }
+}

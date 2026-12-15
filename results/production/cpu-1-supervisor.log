@@ -1,0 +1,5 @@
+2026-12-15T01:47:59+08:00 CPU 1 results/production/qi_zig2_700K_mace_2718 → 110000 steps
+2026-12-15T12:48:44+08:00 CPU 1 results/production/qi_zig2_700K_m3gnet_1729 → 110000 steps
+2026-12-15T14:07:30+08:00 CPU 1 results/production/qi_zig2_700K_m3gnet_2718 → 110000 steps
+2026-12-15T15:27:01+08:00 CPU 1 waiting for results/production/qi_zig2_700K_m3gnet_2718/chunk-000110000
+2026-12-15T15:27:01+08:00 CPU 1 results/production/beta_li3ps4_548K_m3gnet_1729 → 110000 steps

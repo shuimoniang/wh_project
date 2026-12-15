@@ -1,0 +1,47 @@
+WARNING:tensorflow:From /home/ubuntu/miniforge3/envs/ai4m/lib/python3.13/site-packages/tensorflow/python/util/deprecation.py:588: calling function (from tensorflow.python.eager.polymorphic_function.polymorphic_function) with experimental_relax_shapes is deprecated and will be removed in a future version.
+Instructions for updating:
+experimental_relax_shapes is deprecated, use reduce_retracing instead
+2026-12-15 15:20:55.955957: E external/local_xla/xla/stream_executor/cuda/cuda_platform.cc:51] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: CUDA_ERROR_NO_DEVICE: no CUDA-capable device is detected
+WARNING:tensorflow:You are casting an input of type complex64 to an incompatible dtype float32.  This will discard the imaginary part and may not be what you intended.
+WARNING:tensorflow:You are casting an input of type complex64 to an incompatible dtype float32.  This will discard the imaginary part and may not be what you intended.
+WARNING:tensorflow:You are casting an input of type complex64 to an incompatible dtype float32.  This will discard the imaginary part and may not be what you intended.
+2026-12-15 15:21:02.628504: E tensorflow/core/util/util.cc:131] oneDNN supports DT_INT32 only on platforms with AVX-512. Falling back to the default Eigen-based implementation if present.
+WARNING:tensorflow:You are casting an input of type complex64 to an incompatible dtype float32.  This will discard the imaginary part and may not be what you intended.
+WARNING:tensorflow:You are casting an input of type complex64 to an incompatible dtype float32.  This will discard the imaginary part and may not be what you intended.
+WARNING:tensorflow:You are casting an input of type complex64 to an incompatible dtype float32.  This will discard the imaginary part and may not be what you intended.
+WARNING:tensorflow:You are casting an input of type complex64 to an incompatible dtype float32.  This will discard the imaginary part and may not be what you intended.
+{"start_step": 0, "end_step": 500, "elapsed_seconds_with_sampling": 60.66416410403326, "temperature_K": [310.5066246139578, 571.13557514242]}
+{"start_step": 500, "end_step": 1000, "elapsed_seconds_with_sampling": 48.28212303109467, "temperature_K": [429.75630554473815, 585.0760000873411]}
+{"start_step": 1000, "end_step": 1500, "elapsed_seconds_with_sampling": 48.647258867044, "temperature_K": [432.16677828998735, 552.3591724462487]}
+{"start_step": 1500, "end_step": 2000, "elapsed_seconds_with_sampling": 45.720322703011334, "temperature_K": [463.57058650288866, 592.998110614181]}
+{"start_step": 2000, "end_step": 2500, "elapsed_seconds_with_sampling": 47.97777491481975, "temperature_K": [416.189296015111, 547.904987299495]}
+{"start_step": 2500, "end_step": 3000, "elapsed_seconds_with_sampling": 48.22875291714445, "temperature_K": [447.283035748393, 590.2783417449608]}
+{"start_step": 3000, "end_step": 3500, "elapsed_seconds_with_sampling": 46.52675051614642, "temperature_K": [435.6239724564495, 587.1218763810722]}
+{"start_step": 3500, "end_step": 4000, "elapsed_seconds_with_sampling": 48.05022556334734, "temperature_K": [427.070069983119, 597.5908280818775]}
+{"start_step": 4000, "end_step": 4500, "elapsed_seconds_with_sampling": 47.25875799963251, "temperature_K": [398.88137027251884, 565.0264017634283]}
+{"start_step": 4500, "end_step": 5000, "elapsed_seconds_with_sampling": 52.23320506699383, "temperature_K": [452.1554395474726, 575.3520363262433]}
+{"start_step": 5000, "end_step": 5500, "elapsed_seconds_with_sampling": 47.70628974540159, "temperature_K": [449.48745533395436, 609.6204326250261]}
+{"start_step": 5500, "end_step": 6000, "elapsed_seconds_with_sampling": 48.65415668580681, "temperature_K": [439.9374450782991, 562.9227787112392]}
+{"start_step": 6000, "end_step": 6500, "elapsed_seconds_with_sampling": 47.038559067063034, "temperature_K": [418.5534299844027, 521.4976674462622]}
+{"start_step": 6500, "end_step": 7000, "elapsed_seconds_with_sampling": 44.16331768408418, "temperature_K": [452.1127692247427, 585.5670921927565]}
+{"start_step": 7000, "end_step": 7500, "elapsed_seconds_with_sampling": 44.346106951124966, "temperature_K": [445.6396377419028, 566.8722273870649]}
+{"start_step": 7500, "end_step": 8000, "elapsed_seconds_with_sampling": 44.38867633510381, "temperature_K": [446.96042504368035, 553.5133445007576]}
+{"start_step": 8000, "end_step": 8500, "elapsed_seconds_with_sampling": 44.57436184491962, "temperature_K": [425.8489575865268, 548.5043261132734]}
+{"start_step": 8500, "end_step": 9000, "elapsed_seconds_with_sampling": 46.30073908297345, "temperature_K": [426.4843768091884, 604.7088118820735]}
+{"start_step": 9000, "end_step": 9500, "elapsed_seconds_with_sampling": 51.23440660396591, "temperature_K": [433.0773701004949, 562.85706080157]}
+{"start_step": 9500, "end_step": 10000, "elapsed_seconds_with_sampling": 45.822617831174284, "temperature_K": [405.1243805210692, 543.8013136786285]}
+{"start_step": 10000, "end_step": 10500, "elapsed_seconds_with_sampling": 48.00998869398609, "temperature_K": [387.43960143424715, 563.4525420401582]}
+{"start_step": 10500, "end_step": 11000, "elapsed_seconds_with_sampling": 46.16836441401392, "temperature_K": [434.970292176773, 568.7886558163435]}
+{"start_step": 11000, "end_step": 11500, "elapsed_seconds_with_sampling": 48.254365214612335, "temperature_K": [420.6305946178969, 528.2441264367047]}
+{"start_step": 11500, "end_step": 12000, "elapsed_seconds_with_sampling": 46.287135233171284, "temperature_K": [438.87889733746096, 543.8901353601367]}
+{"start_step": 12000, "end_step": 12500, "elapsed_seconds_with_sampling": 45.25123207923025, "temperature_K": [458.5846964571026, 569.4390146773795]}
+{"start_step": 12500, "end_step": 13000, "elapsed_seconds_with_sampling": 46.23042225884274, "temperature_K": [414.3842877155707, 550.5436102586326]}
+{"start_step": 13000, "end_step": 13500, "elapsed_seconds_with_sampling": 48.61735494202003, "temperature_K": [394.3538167440604, 557.251070680565]}
+{"start_step": 13500, "end_step": 14000, "elapsed_seconds_with_sampling": 47.62631719512865, "temperature_K": [433.96502719563074, 566.4842583171816]}
+{"start_step": 14000, "end_step": 14500, "elapsed_seconds_with_sampling": 47.84683846915141, "temperature_K": [446.0693495643513, 555.5462161813746]}
+{"start_step": 14500, "end_step": 15000, "elapsed_seconds_with_sampling": 45.78604188282043, "temperature_K": [460.44784774493166, 582.7482068007076]}
+{"start_step": 15000, "end_step": 15500, "elapsed_seconds_with_sampling": 48.45329648721963, "temperature_K": [450.0870756758199, 582.1505798067627]}
+{"start_step": 15500, "end_step": 16000, "elapsed_seconds_with_sampling": 47.84356981283054, "temperature_K": [456.36481324188236, 581.8584485014252]}
+{"start_step": 16000, "end_step": 16500, "elapsed_seconds_with_sampling": 47.59585687611252, "temperature_K": [436.2110762020959, 560.784685331995]}
+{"start_step": 16500, "end_step": 17000, "elapsed_seconds_with_sampling": 48.01345739979297, "temperature_K": [421.1701082324063, 586.6835632067699]}
+{"start_step": 17000, "end_step": 17500, "elapsed_seconds_with_sampling": 50.82492641778663, "temperature_K": [409.90303950103265, 552.0937554316823]}

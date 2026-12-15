@@ -1,0 +1,79 @@
+{
+  "aimd": "data/reference/crysf_lgps_650K/XDATCAR",
+  "model_run": "results/pilot/crysf_lgps_650K_m3gnet_1729",
+  "temperature_K": 650.0,
+  "aimd_skip_ps": 0.0,
+  "model_skip_ps": 10.02,
+  "sampled_duration_ps": 19.98,
+  "shared_frame_spacing_fs": 30.0,
+  "matched_frame_count": 667,
+  "status": "exploratory_requires_sampling_validation",
+  "fits": {
+    "li_msd_A2": {
+      "aimd": {
+        "lag_ps": [
+          2.01,
+          4.98
+        ],
+        "points": 100,
+        "log_slope": 0.7928479348040074,
+        "slope_A2_per_ps": 0.7472661307704895,
+        "candidate_D_cm2_per_s": 1.2454435512841493e-05
+      },
+      "model": {
+        "lag_ps": [
+          2.01,
+          4.98
+        ],
+        "points": 100,
+        "log_slope": 0.9440326217746104,
+        "slope_A2_per_ps": 5.4193400994996495,
+        "candidate_D_cm2_per_s": 9.032233499166083e-05
+      }
+    },
+    "li_parallel_c_msd_A2": {
+      "aimd": {
+        "lag_ps": [
+          2.01,
+          4.98
+        ],
+        "points": 100,
+        "log_slope": 0.8635644352869964,
+        "slope_A2_per_ps": 0.4504591890817634,
+        "candidate_D_cm2_per_s": 2.2522959454088172e-05
+      },
+      "model": {
+        "lag_ps": [
+          2.01,
+          4.98
+        ],
+        "points": 100,
+        "log_slope": 0.938792171891741,
+        "slope_A2_per_ps": 1.6068802893906318,
+        "candidate_D_cm2_per_s": 8.034401446953159e-05
+      }
+    },
+    "li_perpendicular_c_msd_A2": {
+      "aimd": {
+        "lag_ps": [
+          2.01,
+          4.98
+        ],
+        "points": 100,
+        "log_slope": 0.7061096559830992,
+        "slope_A2_per_ps": 0.29680694168872623,
+        "candidate_D_cm2_per_s": 7.420173542218156e-06
+      },
+      "model": {
+        "lag_ps": [
+          2.01,
+          4.98
+        ],
+        "points": 100,
+        "log_slope": 0.9461785493634576,
+        "slope_A2_per_ps": 3.8124598101090204,
+        "candidate_D_cm2_per_s": 9.531149525272552e-05
+      }
+    }
+  }
+}

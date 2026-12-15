@@ -1,0 +1,18 @@
+{
+  "model": "chgnet",
+  "package_version": "0.3.8",
+  "ase_version": "3.26.0",
+  "structure": "data/beta_li3ps4_cells/beta_li3ps4_648K.extxyz",
+  "structure_sha256": "936f48946815765ec3a9b5ebe54ccce7ffb63f39a22e4718906c429b9773ff88",
+  "checkpoint_sha256": null,
+  "temperature_K": 648.0,
+  "seed": 1729,
+  "step_fs": 1.0,
+  "tdamp_fs": 100,
+  "stride": 10,
+  "chunk": 500,
+  "coordinate_mode": "continuous",
+  "cpu_ids": [
+    5
+  ]
+}

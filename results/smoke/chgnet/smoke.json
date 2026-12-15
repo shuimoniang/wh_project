@@ -1,0 +1,19 @@
+{
+  "model": "chgnet",
+  "structure": "data/qi_zig2_relaxed.cif",
+  "atom_count": 50,
+  "seed": 1729,
+  "timestep_fs": 1,
+  "target_temperature_K": 700,
+  "initial_energy_eV": -228.39308166503906,
+  "initial_max_abs_force_eV_per_A": 0.17365489900112152,
+  "warmup_steps": 10,
+  "timed_steps": 40,
+  "trajectory_stride_steps": 1,
+  "elapsed_seconds_including_trajectory_writes": 8.390644244849682,
+  "timed_steps_temperature_range_K": [
+    276.1924985417841,
+    488.55414809768916
+  ],
+  "final_temperature_K": 336.87152631979126
+}

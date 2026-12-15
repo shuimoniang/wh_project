@@ -1,0 +1,59 @@
+{
+  "input": "results/pilot/crysf_lgps_650K_m3gnet_1729",
+  "stop_frame_exclusive": 3001,
+  "sample_stride_frames": 10,
+  "framework_atom_count": 30,
+  "first_frame_miller_indices": [
+    [
+      0,
+      4,
+      0
+    ],
+    [
+      2,
+      0,
+      3
+    ],
+    [
+      0,
+      2,
+      3
+    ],
+    [
+      4,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      -3
+    ],
+    [
+      0,
+      2,
+      -3
+    ],
+    [
+      2,
+      3,
+      -4
+    ],
+    [
+      3,
+      -2,
+      4
+    ]
+  ],
+  "first_frame_unweighted_motif_intensities": [
+    0.44434470169169815,
+    0.4427135504742059,
+    0.4328300776916483,
+    0.4017437825640315,
+    0.39064501069650603,
+    0.3881162911544774,
+    0.24658159203906077,
+    0.22352660787114412
+  ],
+  "measure": "sum of eight initial framework intensities relative to frame zero"
+}

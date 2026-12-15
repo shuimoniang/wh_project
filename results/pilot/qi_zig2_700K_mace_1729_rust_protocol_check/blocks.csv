@@ -1,0 +1,4 @@
+start_frame,end_frame,D_candidate_cm2_s,log_slope,lag_low_ps,lag_high_ps,status
+1000,1650,3.77063347300075e-05,0.7080441591820568,1.0,2.0,inconsistent_blocks
+1651,2300,3.1659913206507995e-05,0.8214383720860025,1.0,2.0,inconsistent_blocks
+2301,2950,1.605493015770054e-05,0.4613214569868625,1.0,2.0,inconsistent_blocks

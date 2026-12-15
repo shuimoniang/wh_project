@@ -1,0 +1,30 @@
+# Local tooling, environments, and caches
+/.agents/
+/.aws/
+/.codex/
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Reference inputs restored from upstream and model weights
+/data/reference/crysf_lgps_650K/XDATCAR*
+/data/reference/crysf_lgps_650K/SitesMap.dat
+/data/reference/aflow_beta_li3ps4/AFLOW_LB0D.cif
+*.model
+*.ckpt
+*.pth
+*.pth.tar
+POTCAR*
+
+# Long simulation checkpoints and local runtime state
+/results/pilot/*/chunk-*/
+/results/production/*/chunk-*/
+/results/**/.writing-*/
+/results/**/.lock
+/results/**/*.lock

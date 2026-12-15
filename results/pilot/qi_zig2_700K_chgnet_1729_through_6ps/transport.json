@@ -1,0 +1,72 @@
+{
+  "input": "results/pilot/qi_zig2_700K_chgnet_1729",
+  "frames": 401,
+  "atoms": 50,
+  "frame_dt_fs": 10.0,
+  "skip_frames": 200,
+  "stop_frame": 601,
+  "coordinate_mode": "continuous",
+  "cell_A": [
+    [
+      8.655,
+      0.0,
+      0.0
+    ],
+    [
+      0.0738139975565457,
+      8.810690806841693,
+      0.0
+    ],
+    [
+      0.08444699438545306,
+      -0.01668460416725143,
+      13.076716687652258
+    ]
+  ],
+  "reference_frame": "mass-weighted framework center of mass",
+  "fit_status": "sampling_insufficient",
+  "windows": {
+    "li_msd_A2": [
+      null,
+      null,
+      {
+        "lag_ps": [
+          1.0,
+          1.2
+        ],
+        "points": 21,
+        "log_slope": 1.1260441788333724,
+        "slope_A2_per_ps": 8.082248214923958,
+        "candidate_D_cm2_per_s": 0.0001347041369153993
+      }
+    ],
+    "li_parallel_c_msd_A2": [
+      null,
+      null,
+      {
+        "lag_ps": [
+          1.0,
+          1.2
+        ],
+        "points": 21,
+        "log_slope": 1.1792993268620418,
+        "slope_A2_per_ps": 2.8558350101152254,
+        "candidate_D_cm2_per_s": 0.00014279175050576127
+      }
+    ],
+    "li_perpendicular_c_msd_A2": [
+      null,
+      null,
+      {
+        "lag_ps": [
+          1.0,
+          1.2
+        ],
+        "points": 21,
+        "log_slope": 1.0989484553699242,
+        "slope_A2_per_ps": 5.2264132048087255,
+        "candidate_D_cm2_per_s": 0.00013066033012021813
+      }
+    ]
+  }
+}

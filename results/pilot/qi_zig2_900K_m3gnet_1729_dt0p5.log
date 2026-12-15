@@ -1,0 +1,40 @@
+WARNING:tensorflow:From /home/ubuntu/miniforge3/envs/ai4m/lib/python3.13/site-packages/tensorflow/python/util/deprecation.py:588: calling function (from tensorflow.python.eager.polymorphic_function.polymorphic_function) with experimental_relax_shapes is deprecated and will be removed in a future version.
+Instructions for updating:
+experimental_relax_shapes is deprecated, use reduce_retracing instead
+2026-12-14 22:03:38.304222: E external/local_xla/xla/stream_executor/cuda/cuda_platform.cc:51] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: CUDA_ERROR_NO_DEVICE: no CUDA-capable device is detected
+WARNING:tensorflow:You are casting an input of type complex64 to an incompatible dtype float32.  This will discard the imaginary part and may not be what you intended.
+WARNING:tensorflow:You are casting an input of type complex64 to an incompatible dtype float32.  This will discard the imaginary part and may not be what you intended.
+WARNING:tensorflow:You are casting an input of type complex64 to an incompatible dtype float32.  This will discard the imaginary part and may not be what you intended.
+2026-12-14 22:03:44.886947: E tensorflow/core/util/util.cc:131] oneDNN supports DT_INT32 only on platforms with AVX-512. Falling back to the default Eigen-based implementation if present.
+WARNING:tensorflow:You are casting an input of type complex64 to an incompatible dtype float32.  This will discard the imaginary part and may not be what you intended.
+WARNING:tensorflow:You are casting an input of type complex64 to an incompatible dtype float32.  This will discard the imaginary part and may not be what you intended.
+{"start_step": 0, "end_step": 1000, "elapsed_seconds_with_sampling": 49.194195703137666, "temperature_K": [368.9694946824739, 991.341329923545]}
+{"start_step": 1000, "end_step": 2000, "elapsed_seconds_with_sampling": 40.0666934363544, "temperature_K": [714.3323664643842, 1203.2752159452157]}
+{"start_step": 2000, "end_step": 3000, "elapsed_seconds_with_sampling": 39.982006169855595, "temperature_K": [744.7111555809931, 1137.3118518387212]}
+{"start_step": 3000, "end_step": 4000, "elapsed_seconds_with_sampling": 39.832695071119815, "temperature_K": [765.4509430896645, 1177.8209334399276]}
+{"start_step": 4000, "end_step": 5000, "elapsed_seconds_with_sampling": 40.410138812847435, "temperature_K": [664.5790095955322, 1044.7046021262756]}
+{"start_step": 5000, "end_step": 6000, "elapsed_seconds_with_sampling": 40.60251671774313, "temperature_K": [693.9130786076762, 1081.6245582604756]}
+{"start_step": 6000, "end_step": 7000, "elapsed_seconds_with_sampling": 40.395538767334074, "temperature_K": [725.077103751935, 1118.6886405595242]}
+{"start_step": 7000, "end_step": 8000, "elapsed_seconds_with_sampling": 40.4824537159875, "temperature_K": [716.5221034584627, 1099.7881165156964]}
+{"start_step": 8000, "end_step": 9000, "elapsed_seconds_with_sampling": 40.685244247782975, "temperature_K": [763.7306316030907, 1199.579055988687]}
+{"start_step": 9000, "end_step": 10000, "elapsed_seconds_with_sampling": 40.918195597827435, "temperature_K": [727.0380628326603, 1157.2677904659618]}
+{"start_step": 10000, "end_step": 11000, "elapsed_seconds_with_sampling": 40.98725736094639, "temperature_K": [733.1905846775346, 1073.0166697692653]}
+{"start_step": 11000, "end_step": 12000, "elapsed_seconds_with_sampling": 40.652103065978736, "temperature_K": [674.079421288042, 1308.9799995268158]}
+{"start_step": 12000, "end_step": 13000, "elapsed_seconds_with_sampling": 41.117463919334114, "temperature_K": [752.7356165208873, 1178.2942074081998]}
+{"start_step": 13000, "end_step": 14000, "elapsed_seconds_with_sampling": 40.61333057284355, "temperature_K": [648.4948855967838, 1111.5696788647338]}
+{"start_step": 14000, "end_step": 15000, "elapsed_seconds_with_sampling": 40.77950640860945, "temperature_K": [707.0300573547826, 989.5924562594693]}
+{"start_step": 15000, "end_step": 16000, "elapsed_seconds_with_sampling": 41.083991778083146, "temperature_K": [771.712751884674, 1012.5382203625294]}
+{"start_step": 16000, "end_step": 17000, "elapsed_seconds_with_sampling": 41.31991805601865, "temperature_K": [706.4275374360917, 1127.8171030248616]}
+{"start_step": 17000, "end_step": 18000, "elapsed_seconds_with_sampling": 40.900482232216746, "temperature_K": [669.5714129611872, 1189.5886529583718]}
+{"start_step": 18000, "end_step": 19000, "elapsed_seconds_with_sampling": 41.06804362265393, "temperature_K": [652.2653691454104, 1116.4255230639305]}
+{"start_step": 19000, "end_step": 20000, "elapsed_seconds_with_sampling": 40.8800552659668, "temperature_K": [611.2202117644297, 1067.8142019689858]}
+{"start_step": 20000, "end_step": 21000, "elapsed_seconds_with_sampling": 41.16929259523749, "temperature_K": [624.0694001067101, 1231.2321622473344]}
+{"start_step": 21000, "end_step": 22000, "elapsed_seconds_with_sampling": 41.00706461863592, "temperature_K": [696.2666110536899, 1098.3366320060654]}
+{"start_step": 22000, "end_step": 23000, "elapsed_seconds_with_sampling": 40.90493130404502, "temperature_K": [647.4951295415602, 1132.136014848529]}
+{"start_step": 23000, "end_step": 24000, "elapsed_seconds_with_sampling": 40.82018618611619, "temperature_K": [698.2668406672726, 1049.608071419854]}
+{"start_step": 24000, "end_step": 25000, "elapsed_seconds_with_sampling": 41.071333155967295, "temperature_K": [653.4907529871633, 1061.830982861262]}
+{"start_step": 25000, "end_step": 26000, "elapsed_seconds_with_sampling": 40.748831040691584, "temperature_K": [621.3747636786541, 1105.5185173566483]}
+{"start_step": 26000, "end_step": 27000, "elapsed_seconds_with_sampling": 40.979684009216726, "temperature_K": [723.1552232331929, 1105.6508085648675]}
+{"start_step": 27000, "end_step": 28000, "elapsed_seconds_with_sampling": 41.059792422223836, "temperature_K": [708.2166706508137, 1010.4785939162498]}
+{"start_step": 28000, "end_step": 29000, "elapsed_seconds_with_sampling": 40.87230094987899, "temperature_K": [652.0183601167929, 1152.9555298172847]}
+{"start_step": 29000, "end_step": 30000, "elapsed_seconds_with_sampling": 41.45599972875789, "temperature_K": [750.4474113847713, 1053.7075701451454]}

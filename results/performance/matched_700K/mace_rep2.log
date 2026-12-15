@@ -1,0 +1,6 @@
+{"start_step": 0, "end_step": 5, "elapsed_seconds_with_sampling": 13.24212029390037, "temperature_K": [452.21900973695926, 452.21900973695926]}
+{"start_step": 5, "end_step": 10, "elapsed_seconds_with_sampling": 1.8771554818376899, "temperature_K": [268.5511364391424, 268.5511364391424]}
+{"start_step": 10, "end_step": 15, "elapsed_seconds_with_sampling": 1.8970296601764858, "temperature_K": [244.01751005264188, 244.01751005264188]}
+{"start_step": 15, "end_step": 20, "elapsed_seconds_with_sampling": 1.894327593035996, "temperature_K": [300.8326526011853, 300.8326526011853]}
+{"start_step": 20, "end_step": 25, "elapsed_seconds_with_sampling": 1.8774984246119857, "temperature_K": [265.7480172747186, 265.7480172747186]}
+{"start_step": 25, "end_step": 30, "elapsed_seconds_with_sampling": 1.8775549889542162, "temperature_K": [232.0049793338991, 232.0049793338991]}

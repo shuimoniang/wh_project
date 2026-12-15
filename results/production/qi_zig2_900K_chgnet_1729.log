@@ -1,0 +1,55 @@
+/tmp/umlip-torch-stack/chgnet/model/model.py:876: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  volumes = torch.tensor(volumes, dtype=datatype, device=atomic_numbers.device)
+CHGNet v0.3.0 initialized with 412,525 parameters
+CHGNet will run on cpu
+CHGNet will run on cpu
+{"start_step": 0, "end_step": 500, "elapsed_seconds_with_sampling": 112.25129285082221, "temperature_K": [336.74814889316275, 1046.3711726678227]}
+{"start_step": 500, "end_step": 1000, "elapsed_seconds_with_sampling": 112.37057568877935, "temperature_K": [700.8349682797277, 1196.2288502570366]}
+{"start_step": 1000, "end_step": 1500, "elapsed_seconds_with_sampling": 109.1476125488989, "temperature_K": [690.4538500319428, 1189.8171047398507]}
+{"start_step": 1500, "end_step": 2000, "elapsed_seconds_with_sampling": 111.04968896880746, "temperature_K": [727.2011594414231, 1059.9360117682068]}
+{"start_step": 2000, "end_step": 2500, "elapsed_seconds_with_sampling": 110.3241579500027, "temperature_K": [732.542917422204, 1141.8817084786647]}
+{"start_step": 2500, "end_step": 3000, "elapsed_seconds_with_sampling": 110.94999173097312, "temperature_K": [677.2116097129687, 1258.6838456927107]}
+{"start_step": 3000, "end_step": 3500, "elapsed_seconds_with_sampling": 113.17467419384047, "temperature_K": [715.1783413206283, 1290.6827661619918]}
+{"start_step": 3500, "end_step": 4000, "elapsed_seconds_with_sampling": 111.37289387034252, "temperature_K": [788.6752946268521, 1128.1143286821928]}
+{"start_step": 4000, "end_step": 4500, "elapsed_seconds_with_sampling": 109.5251375711523, "temperature_K": [705.5223490288781, 1151.1884951150964]}
+{"start_step": 4500, "end_step": 5000, "elapsed_seconds_with_sampling": 110.55611650599167, "temperature_K": [746.092076042812, 1059.2988228097822]}
+{"start_step": 5000, "end_step": 5500, "elapsed_seconds_with_sampling": 109.93390109203756, "temperature_K": [701.4531238334579, 1062.7349836378419]}
+{"start_step": 5500, "end_step": 6000, "elapsed_seconds_with_sampling": 112.03735676966608, "temperature_K": [709.9851882946626, 1086.9061270184231]}
+{"start_step": 6000, "end_step": 6500, "elapsed_seconds_with_sampling": 109.01255710609257, "temperature_K": [630.3989926344236, 1055.4811016927683]}
+{"start_step": 6500, "end_step": 7000, "elapsed_seconds_with_sampling": 110.45014495262876, "temperature_K": [676.4457673036597, 1063.1979573715505]}
+{"start_step": 7000, "end_step": 7500, "elapsed_seconds_with_sampling": 110.39174154400826, "temperature_K": [759.2964750905071, 1168.403240315794]}
+{"start_step": 7500, "end_step": 8000, "elapsed_seconds_with_sampling": 112.48723031114787, "temperature_K": [816.8425939859446, 1236.2099492181155]}
+{"start_step": 8000, "end_step": 8500, "elapsed_seconds_with_sampling": 111.5340824816376, "temperature_K": [768.6520324870739, 1107.623841809791]}
+{"start_step": 8500, "end_step": 9000, "elapsed_seconds_with_sampling": 110.97681149514392, "temperature_K": [707.132520721153, 1061.6386554871212]}
+{"start_step": 9000, "end_step": 9500, "elapsed_seconds_with_sampling": 109.98164103506133, "temperature_K": [705.0770238899449, 1185.3795802392005]}
+{"start_step": 9500, "end_step": 10000, "elapsed_seconds_with_sampling": 108.81898093083873, "temperature_K": [687.4386221755095, 1123.766498130378]}
+{"start_step": 10000, "end_step": 10500, "elapsed_seconds_with_sampling": 109.96923038829118, "temperature_K": [705.9226985929714, 1069.600350947302]}
+{"start_step": 10500, "end_step": 11000, "elapsed_seconds_with_sampling": 109.32507789880037, "temperature_K": [715.3256367444407, 1217.284754499152]}
+{"start_step": 11000, "end_step": 11500, "elapsed_seconds_with_sampling": 109.66264380700886, "temperature_K": [718.6786813079616, 1125.2221353710495]}
+{"start_step": 11500, "end_step": 12000, "elapsed_seconds_with_sampling": 110.66909560794011, "temperature_K": [692.6375651169539, 1028.938900527884]}
+{"start_step": 12000, "end_step": 12500, "elapsed_seconds_with_sampling": 111.18126686476171, "temperature_K": [652.143970943662, 1046.0509981335929]}
+{"start_step": 12500, "end_step": 13000, "elapsed_seconds_with_sampling": 111.2360241021961, "temperature_K": [737.330673210194, 1028.8309907980865]}
+{"start_step": 13000, "end_step": 13500, "elapsed_seconds_with_sampling": 108.18529738206416, "temperature_K": [686.5542220152288, 1139.1317196597954]}
+{"start_step": 13500, "end_step": 14000, "elapsed_seconds_with_sampling": 109.13191756373271, "temperature_K": [729.7727414207162, 1117.6168847236272]}
+{"start_step": 14000, "end_step": 14500, "elapsed_seconds_with_sampling": 108.5827080248855, "temperature_K": [647.2204437338028, 1095.0268279854135]}
+{"start_step": 14500, "end_step": 15000, "elapsed_seconds_with_sampling": 108.18958951113746, "temperature_K": [729.7532950621454, 1000.6055493950029]}
+{"start_step": 15000, "end_step": 15500, "elapsed_seconds_with_sampling": 107.16391255706549, "temperature_K": [717.4765457604674, 1043.4142489714109]}
+{"start_step": 15500, "end_step": 16000, "elapsed_seconds_with_sampling": 119.29700091900304, "temperature_K": [774.6143384179029, 1133.4889596995304]}
+{"start_step": 16000, "end_step": 16500, "elapsed_seconds_with_sampling": 119.34246996231377, "temperature_K": [684.2997589052115, 1047.0634614538646]}
+{"start_step": 16500, "end_step": 17000, "elapsed_seconds_with_sampling": 121.55305122304708, "temperature_K": [742.5064143734924, 1124.8443661603364]}
+{"start_step": 17000, "end_step": 17500, "elapsed_seconds_with_sampling": 120.34371464699507, "temperature_K": [762.5535692778367, 1228.1281347401464]}
+{"start_step": 17500, "end_step": 18000, "elapsed_seconds_with_sampling": 127.52696134196594, "temperature_K": [725.4353169691765, 1276.3913602025416]}
+{"start_step": 18000, "end_step": 18500, "elapsed_seconds_with_sampling": 125.32308411691338, "temperature_K": [791.130529130502, 1090.8752868322485]}
+{"start_step": 18500, "end_step": 19000, "elapsed_seconds_with_sampling": 121.30354079557583, "temperature_K": [822.9103798997365, 1186.1538915106519]}
+{"start_step": 19000, "end_step": 19500, "elapsed_seconds_with_sampling": 127.06233556568623, "temperature_K": [767.3517497945475, 1055.1365178003118]}
+{"start_step": 19500, "end_step": 20000, "elapsed_seconds_with_sampling": 126.34478232078254, "temperature_K": [704.3751787339178, 1149.4670051578937]}
+{"start_step": 20000, "end_step": 20500, "elapsed_seconds_with_sampling": 131.84461070317775, "temperature_K": [734.4573233554136, 1229.5621394299096]}
+{"start_step": 20500, "end_step": 21000, "elapsed_seconds_with_sampling": 124.04682779219002, "temperature_K": [734.998267142833, 1103.9747617793132]}
+{"start_step": 21000, "end_step": 21500, "elapsed_seconds_with_sampling": 110.90816613286734, "temperature_K": [671.4445323971261, 1118.7891266777074]}
+{"start_step": 21500, "end_step": 22000, "elapsed_seconds_with_sampling": 120.91947412118316, "temperature_K": [792.3289371158809, 1148.4458276378693]}
+{"start_step": 22000, "end_step": 22500, "elapsed_seconds_with_sampling": 134.51164398761466, "temperature_K": [623.609115122066, 1175.4490899400548]}
+{"start_step": 22500, "end_step": 23000, "elapsed_seconds_with_sampling": 122.10034074401483, "temperature_K": [620.0898411309356, 996.8111963236394]}
+{"start_step": 23000, "end_step": 23500, "elapsed_seconds_with_sampling": 123.58727884665132, "temperature_K": [816.9622595105897, 1239.9371516961812]}
+{"start_step": 23500, "end_step": 24000, "elapsed_seconds_with_sampling": 126.34184111002833, "temperature_K": [763.5285682057752, 1084.7484662838135]}
+{"start_step": 24000, "end_step": 24500, "elapsed_seconds_with_sampling": 127.6965366192162, "temperature_K": [663.7158049065631, 1167.8902003277713]}

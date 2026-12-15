@@ -1,0 +1,4 @@
+start_frame,end_frame,D_candidate_cm2_s,log_slope,lag_low_ps,lag_high_ps,status
+1000,1333,,,1.0,2.0,insufficient_valid_blocks
+1334,1667,,,1.0,2.0,insufficient_valid_blocks
+1668,2000,,,1.0,2.0,insufficient_valid_blocks

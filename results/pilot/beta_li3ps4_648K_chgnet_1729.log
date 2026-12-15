@@ -1,0 +1,8 @@
+/tmp/umlip-torch-stack/chgnet/model/model.py:876: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  volumes = torch.tensor(volumes, dtype=datatype, device=atomic_numbers.device)
+CHGNet v0.3.0 initialized with 412,525 parameters
+CHGNet will run on cpu
+CHGNet will run on cpu
+{"start_step": 0, "end_step": 500, "elapsed_seconds_with_sampling": 226.68862902419642, "temperature_K": [339.9764614420745, 703.4879372288962]}
+{"start_step": 500, "end_step": 1000, "elapsed_seconds_with_sampling": 224.0310464440845, "temperature_K": [563.2448680345032, 792.2946118680867]}

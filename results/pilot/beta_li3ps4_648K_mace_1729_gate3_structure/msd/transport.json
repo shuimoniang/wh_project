@@ -1,0 +1,45 @@
+{
+  "input": "results/pilot/beta_li3ps4_648K_mace_1729",
+  "frames": 51,
+  "atoms": 128,
+  "frame_dt_fs": 10.0,
+  "skip_frames": 50,
+  "stop_frame": 101,
+  "coordinate_mode": "continuous",
+  "cell_A": [
+    [
+      13.13,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      16.845,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      12.654
+    ]
+  ],
+  "reference_frame": "mass-weighted framework center of mass",
+  "fit_status": "sampling_insufficient",
+  "windows": {
+    "li_msd_A2": [
+      null,
+      null,
+      null
+    ],
+    "li_parallel_c_msd_A2": [
+      null,
+      null,
+      null
+    ],
+    "li_perpendicular_c_msd_A2": [
+      null,
+      null,
+      null
+    ]
+  }
+}

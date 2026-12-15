@@ -1,0 +1,24 @@
+id,kind,doi_or_url,checked,version,license,evidence
+dryad,trajectory,https://doi.org/10.5061/dryad.j3tx95xc3,2026-12-14,5,CC0-1.0,public methods and API file manifest verified; bytes pending
+qi,paper,https://doi.org/10.3390/ma17081810,2026-12-14,2024,CC-BY-4.0,methods and Table 1
+qi_si,supplement,https://mdpi-res.com/d_attachment/materials/materials-17-01810/article_deploy/materials-17-01810-s001.zip,2026-12-14,2024,see article,downloaded; Table S2 structure and Fig S3c samples
+mo,paper,https://terpconnect.umd.edu/~yfmo/Mo-LGPS-ChemMat2012.pdf,2026-12-14,2012,ACS copyright,primary paper; SI pending
+wang,paper,https://doi.org/10.1021/acsmaterialslett.5c00336,2026-12-14,2025,ACS copyright,abstract and supplement index
+sse,code,https://github.com/dhw059/SSE,2026-12-14,main,unconfirmed,public repository and LiIonML file listing inspected
+camgur,code,https://github.com/Camgur/uMLIPs-Li-SSE,2026-12-14,main,unconfirmed,public NMR benchmark README
+probing,paper,https://doi.org/10.1002/aidi.70143,2026-12-14,2026,unverified,abstract and evaluation captions
+prx_si,supplement,https://journals.aps.org/prxenergy/supplemental/10.1103/PRXEnergy.1.023003/SM.pdf,2026-12-14,2022,see article,Table S2 and Table S3
+prx_beta,paper,https://doi.org/10.1103/PRXEnergy.1.023003,2026-12-14,2022,see article,Methods and Fig 5; Homma Pnma with ordered lithium sites
+homma,paper,https://doi.org/10.1016/j.ssi.2010.10.001,2026-12-14,2011,see article,beta phase source cited by Zguns and Yildiz
+aflow_beta,structure,https://aflowlib.org/p/LB0D/aflow.cif,2026-12-14,2025-07-15,see AFLOW,ICSD 180319 source geometry SHA256 412111a354c931da37e687c61d6df1a3a7113ec25ab9edbd0c94083fbacf48bc
+crysf,paper,https://doi.org/10.1038/s41524-025-01861-6,2026-12-14,2025,see journal,Methods gives NVT PBE 650 K and 1.5 fs VASP integration
+crysf_git,raw trajectory,https://gitlab.bcamath.org/hacortes/crysf/-/tree/6031f4ae6f40b34bed382e43d2d79babc15653e2/examples/exampleVASP,2026-12-14,6031f4a,release data archived as CC BY 4.0,downloaded example XDATCAR and checked notebook timing
+crysf_zenodo,raw trajectory archive,https://doi.org/10.5281/zenodo.16910079,2026-12-14,v1,CC-BY-4.0,metadata verified; website and API downloads both returned 403
+upc_aimd,catalog,https://superionic.upc.edu/ISSE/,2026-12-14,public catalog,see archive,LGPS four and stoichiometric LLZO three temperatures listed; LGPS file backend failed
+lopez,paper,https://doi.org/10.1021/jacs.3c13279,2026-12-14,2024,see journal,IonDiff and UPC AIMD archive provenance
+grannfield_aimd,dataset,https://doi.org/10.6084/m9.figshare.26089474,2026-12-14,2024,see archive,"paper reports three repetitions and 800–1200 K trajectories; official API and public landing-page GET both returned 403"
+fastatomstruct_cpu,software,https://pypi.org/project/fastatomstruct/2.3.0/,2026-12-14,2.3.0,see package,same-weight float32 CPU parity and timing on three project structures
+he,paper,https://doi.org/10.1038/ncomms15893,2026-12-14,2017,see article,material and correlation methods verified; matching structure pending
+mace,official checkpoint,https://github.com/ACEsuit/mace-foundations/releases/tag/mace_mp_0,2026-12-14,mace_mp_0,see release,original medium release asset checked
+chgnet,software,https://github.com/CederGroupHub/chgnet,2026-12-14,checkpoint 0.3.0,BSD-3-Clause,official implementation and model paper
+m3gnet,software,https://github.com/materialyzeai/m3gnet,2026-12-14,local 0.2.4,MIT,original code and local MP-2021.2.8-EFS shard listing

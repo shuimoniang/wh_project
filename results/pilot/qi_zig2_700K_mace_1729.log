@@ -1,0 +1,18 @@
+/tmp/umlip-torch-stack/e3nn/o3/_wigner.py:10: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  _Jd, _W3j_flat, _W3j_indices = torch.load(os.path.join(os.path.dirname(__file__), 'constants.pt'))
+/tmp/umlip-torch-stack/mace/calculators/mace.py:199: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  torch.load(f=model_path, map_location=device)
+WARNING:root:Default dtype float32 does not match model dtype float64, converting models to float32.
+cuequivariance or cuequivariance_torch is not available. Cuequivariance acceleration will be disabled.
+{"start_step": 0, "end_step": 500, "elapsed_seconds_with_sampling": 312.5114028211683, "temperature_K": [231.84887134555458, 845.4163847865623]}
+{"start_step": 500, "end_step": 1000, "elapsed_seconds_with_sampling": 318.8323364928365, "temperature_K": [544.1171185396977, 920.9570263252906]}
+{"start_step": 1000, "end_step": 1500, "elapsed_seconds_with_sampling": 312.2742125601508, "temperature_K": [563.0444209926775, 846.1445974162999]}
+{"start_step": 1500, "end_step": 2000, "elapsed_seconds_with_sampling": 313.020591171924, "temperature_K": [579.4322420754601, 906.8429019966854]}
+{"start_step": 2000, "end_step": 2500, "elapsed_seconds_with_sampling": 326.1263596541248, "temperature_K": [567.100818054836, 959.6540290559117]}
+{"start_step": 2500, "end_step": 3000, "elapsed_seconds_with_sampling": 328.6526857269928, "temperature_K": [514.0482528347027, 776.1764532066927]}
+{"start_step": 3000, "end_step": 3500, "elapsed_seconds_with_sampling": 331.02609486319125, "temperature_K": [505.6403932019684, 921.0871285664173]}
+{"start_step": 3500, "end_step": 4000, "elapsed_seconds_with_sampling": 318.25100127840415, "temperature_K": [536.8771360724271, 888.8649571648307]}
+{"start_step": 4000, "end_step": 4500, "elapsed_seconds_with_sampling": 315.5668263887055, "temperature_K": [543.1055106818484, 829.8657436725149]}
+{"start_step": 4500, "end_step": 5000, "elapsed_seconds_with_sampling": 317.6288807610981, "temperature_K": [564.2638023671182, 828.6945832909728]}
+{"start_step": 5000, "end_step": 5500, "elapsed_seconds_with_sampling": 315.6288301278837, "temperature_K": [533.9597297689713, 868.3816609176876]}
+{"start_step": 5500, "end_step": 6000, "elapsed_seconds_with_sampling": 314.5842278399505, "temperature_K": [535.7482642462224, 812.5697458674542]}

@@ -1,0 +1,8 @@
+/tmp/umlip-torch-stack/e3nn/o3/_wigner.py:10: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  _Jd, _W3j_flat, _W3j_indices = torch.load(os.path.join(os.path.dirname(__file__), 'constants.pt'))
+/tmp/umlip-torch-stack/mace/calculators/mace.py:199: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  torch.load(f=model_path, map_location=device)
+WARNING:root:Default dtype float32 does not match model dtype float64, converting models to float32.
+cuequivariance or cuequivariance_torch is not available. Cuequivariance acceleration will be disabled.
+{"start_step": 0, "end_step": 500, "elapsed_seconds_with_sampling": 848.7288721520454, "temperature_K": [363.2601217680323, 713.2726906301959]}
+{"start_step": 500, "end_step": 1000, "elapsed_seconds_with_sampling": 1475.641652889084, "temperature_K": [566.4901694363542, 769.2442353215488]}

@@ -1,0 +1,4 @@
+start_frame,end_frame,D_candidate_cm2_s,log_slope,lag_low_ps,lag_high_ps,status
+1000,1666,0.00012327638793581104,0.8212416419657721,1.0,2.0,passes_within_trajectory_diagnostic
+1667,2333,0.00013542110905000082,0.8668147673660968,1.0,2.0,passes_within_trajectory_diagnostic
+2334,3000,0.0001681608288524644,0.9739297924419797,1.0,2.0,passes_within_trajectory_diagnostic

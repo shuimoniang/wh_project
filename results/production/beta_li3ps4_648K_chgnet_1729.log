@@ -1,0 +1,21 @@
+/tmp/umlip-torch-stack/chgnet/model/model.py:876: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  volumes = torch.tensor(volumes, dtype=datatype, device=atomic_numbers.device)
+CHGNet v0.3.0 initialized with 412,525 parameters
+CHGNet will run on cpu
+CHGNet will run on cpu
+{"start_step": 0, "end_step": 500, "elapsed_seconds_with_sampling": 229.27548534795642, "temperature_K": [339.9764614420745, 703.4879372288962]}
+{"start_step": 500, "end_step": 1000, "elapsed_seconds_with_sampling": 228.7820076881908, "temperature_K": [563.2448680345032, 792.2946118680867]}
+{"start_step": 1000, "end_step": 1500, "elapsed_seconds_with_sampling": 229.42898306017742, "temperature_K": [554.6295001079204, 745.6077716207703]}
+{"start_step": 1500, "end_step": 2000, "elapsed_seconds_with_sampling": 230.45470408536494, "temperature_K": [559.4794942669829, 734.119099758218]}
+{"start_step": 2000, "end_step": 2500, "elapsed_seconds_with_sampling": 231.12683232314885, "temperature_K": [549.9764448976282, 705.9242740104576]}
+{"start_step": 2500, "end_step": 3000, "elapsed_seconds_with_sampling": 229.11972813215107, "temperature_K": [544.6171259488432, 717.201956456671]}
+{"start_step": 3000, "end_step": 3500, "elapsed_seconds_with_sampling": 231.08428197400644, "temperature_K": [575.8807369006507, 744.1125996991774]}
+{"start_step": 3500, "end_step": 4000, "elapsed_seconds_with_sampling": 261.7696004761383, "temperature_K": [545.1000807870226, 710.4427102722512]}
+{"start_step": 4000, "end_step": 4500, "elapsed_seconds_with_sampling": 284.0999707663432, "temperature_K": [534.5274865467331, 735.420988352199]}
+{"start_step": 4500, "end_step": 5000, "elapsed_seconds_with_sampling": 281.71129530714825, "temperature_K": [551.408072378139, 709.6989386895733]}
+{"start_step": 5000, "end_step": 5500, "elapsed_seconds_with_sampling": 274.0181442867033, "temperature_K": [581.4074142305466, 739.9187767686138]}
+{"start_step": 5500, "end_step": 6000, "elapsed_seconds_with_sampling": 259.74544284306467, "temperature_K": [550.8203278802323, 753.4993514276435]}
+{"start_step": 6000, "end_step": 6500, "elapsed_seconds_with_sampling": 246.75637969421223, "temperature_K": [542.3212693592457, 752.2237121575913]}
+{"start_step": 6500, "end_step": 7000, "elapsed_seconds_with_sampling": 260.2020472381264, "temperature_K": [510.787622457285, 740.9677768667648]}
+{"start_step": 7000, "end_step": 7500, "elapsed_seconds_with_sampling": 262.9661251651123, "temperature_K": [515.3983731217877, 731.14842966086]}

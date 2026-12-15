@@ -1,0 +1,41 @@
+{
+  "input": "data/reference/crysf_lgps_650K/XDATCAR",
+  "sites": "data/reference/crysf_lgps_650K/SitesMap.dat",
+  "map_structure": "data/reference/crysf_lgps_650K/first_frame.extxyz",
+  "skip_fs": 0,
+  "duration_fs": 9990.0,
+  "sample_fs": 30,
+  "diagnostic": "residence-based events relative to fixed AIMD sites; sensitivity, not D",
+  "checks": [
+    {
+      "capture_radius_A": 0.8,
+      "minimum_residence_fs": 150,
+      "maximum_transition_gap_fs": 300,
+      "assignment_coverage": 0.4657185628742515,
+      "events": 2,
+      "lithium_ions_with_events": 2,
+      "events_dominant_c": 2,
+      "events_per_li_ps": 0.01001001001001001
+    },
+    {
+      "capture_radius_A": 0.7,
+      "minimum_residence_fs": 180,
+      "maximum_transition_gap_fs": 300,
+      "assignment_coverage": 0.3589820359281437,
+      "events": 1,
+      "lithium_ions_with_events": 1,
+      "events_dominant_c": 1,
+      "events_per_li_ps": 0.005005005005005005
+    },
+    {
+      "capture_radius_A": 1.0,
+      "minimum_residence_fs": 120,
+      "maximum_transition_gap_fs": 300,
+      "assignment_coverage": 0.6520958083832336,
+      "events": 9,
+      "lithium_ions_with_events": 5,
+      "events_dominant_c": 7,
+      "events_per_li_ps": 0.04504504504504504
+    }
+  ]
+}

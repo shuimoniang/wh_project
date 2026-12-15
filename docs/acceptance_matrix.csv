@@ -1,0 +1,12 @@
+id,scope,state,planned_evidence,current_evidence,gap,next
+C1,core,PASS,reference matched structure and QA,data/reference/crysf_lgps_650K/first_frame.extxyz and docs/crysf_reference.md,650 K matched raw AIMD; Dryad specific comparison missing,retain separate 700 K and multi-temperature references
+C2,core,PASS,all three locked checkpoints evaluated,docs/crysf_reference.md and results/pilot,three official checkpoints evaluated zero shot in a matched raw AIMD cohort; long duration evidence follows C3,retain audited weight and backend manifests
+C3,core,PARTIAL,three common temperatures with independent model runs,results/experiment_manifest.csv,first two-model production wave launched and third-model structural risk under verification,complete conditions and independent seeds
+C4,core,PARTIAL,tested pipeline with real MSD and D,tests/test_transport.py and results/reference/crysf_lgps_650K/,real 650 K AIMD D and matched model MSD available; model production D requires sampling and QC,retain Dryad 700 K access gap and analyze production checkpoints
+C5,core,PARTIAL,matched Arrhenius fits,data/qi_zig2_digitization.csv,MLIP fits missing,verify temperature cohorts and sample
+C6,core,PARTIAL,quantified matched D and Ea errors,data/reference_manifest.csv,MLIP production missing,compare matched cohort fits
+C7,core,PARTIAL,real comparable AIMD and MLIP MD timing,results/runtime.csv and docs/timing_protocol.md,BO AIMD and three MLIP measured at one CPU core; timing boundary and phase differ,match the measured boundaries and benchmark steady MD
+P1,full,PARTIAL,matched second material three-model benchmark,data/beta_li3ps4_cells and data/zguns_beta_li3ps4_unstrained.csv,beta cohort reconstructed with published initial occupancy and cell; 648 K pilots complete,qualify all models and sample five locked temperatures
+P2,full,PARTIAL,three independent seeds per valid condition,docs/protocol.md and results/experiment_manifest.csv,formal replicates pending,follow planned seed matrix
+P3,full,PASS,real physical analysis,docs/crysf_reference.md and results/pilot,matched RDF and coordination and coherent order plus published Li site analysis with second-seed support,extend mechanism comparisons to production outcomes
+P4,full,PARTIAL,complete artifacts and two reviews plus team handoff,docs/gate_log.md,production outputs and audits missing,maintain traceable records

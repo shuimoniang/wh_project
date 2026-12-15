@@ -1,0 +1,18 @@
+{
+  "model": "m3gnet",
+  "package_version": "0.2.4",
+  "ase_version": "3.26.0",
+  "structure": "data/reference/crysf_lgps_650K/first_frame.extxyz",
+  "structure_sha256": "b2915a6ce04cbfd4654a4db2f66904a150f6db1e3e5567c95bf47d72a999b4c2",
+  "checkpoint_sha256": null,
+  "temperature_K": 650.0,
+  "seed": 1729,
+  "step_fs": 1.0,
+  "tdamp_fs": 100,
+  "stride": 10,
+  "chunk": 500,
+  "coordinate_mode": "continuous",
+  "cpu_ids": [
+    4
+  ]
+}

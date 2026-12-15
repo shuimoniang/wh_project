@@ -1,0 +1,18 @@
+WARNING:tensorflow:From /home/ubuntu/miniforge3/envs/ai4m/lib/python3.13/site-packages/tensorflow/python/util/deprecation.py:588: calling function (from tensorflow.python.eager.polymorphic_function.polymorphic_function) with experimental_relax_shapes is deprecated and will be removed in a future version.
+Instructions for updating:
+experimental_relax_shapes is deprecated, use reduce_retracing instead
+2026-12-15 14:42:52.304933: E external/local_xla/xla/stream_executor/cuda/cuda_platform.cc:51] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: CUDA_ERROR_NO_DEVICE: no CUDA-capable device is detected
+WARNING:tensorflow:You are casting an input of type complex64 to an incompatible dtype float32.  This will discard the imaginary part and may not be what you intended.
+WARNING:tensorflow:You are casting an input of type complex64 to an incompatible dtype float32.  This will discard the imaginary part and may not be what you intended.
+WARNING:tensorflow:You are casting an input of type complex64 to an incompatible dtype float32.  This will discard the imaginary part and may not be what you intended.
+2026-12-15 14:42:58.956947: E tensorflow/core/util/util.cc:131] oneDNN supports DT_INT32 only on platforms with AVX-512. Falling back to the default Eigen-based implementation if present.
+WARNING:tensorflow:You are casting an input of type complex64 to an incompatible dtype float32.  This will discard the imaginary part and may not be what you intended.
+WARNING:tensorflow:You are casting an input of type complex64 to an incompatible dtype float32.  This will discard the imaginary part and may not be what you intended.
+WARNING:tensorflow:You are casting an input of type complex64 to an incompatible dtype float32.  This will discard the imaginary part and may not be what you intended.
+WARNING:tensorflow:You are casting an input of type complex64 to an incompatible dtype float32.  This will discard the imaginary part and may not be what you intended.
+{"start_step": 0, "end_step": 5, "elapsed_seconds_with_sampling": 12.927835457026958, "temperature_K": [496.997337175855, 496.997337175855]}
+{"start_step": 5, "end_step": 10, "elapsed_seconds_with_sampling": 0.20508323796093464, "temperature_K": [347.4113244993911, 347.4113244993911]}
+{"start_step": 10, "end_step": 15, "elapsed_seconds_with_sampling": 0.20325773302465677, "temperature_K": [285.3354339166243, 285.3354339166243]}
+{"start_step": 15, "end_step": 20, "elapsed_seconds_with_sampling": 0.20826660003513098, "temperature_K": [342.09976927056107, 342.09976927056107]}
+{"start_step": 20, "end_step": 25, "elapsed_seconds_with_sampling": 0.20277267694473267, "temperature_K": [367.98242353204705, 367.98242353204705]}
+{"start_step": 25, "end_step": 30, "elapsed_seconds_with_sampling": 0.20583070674911141, "temperature_K": [325.08903760766185, 325.08903760766185]}

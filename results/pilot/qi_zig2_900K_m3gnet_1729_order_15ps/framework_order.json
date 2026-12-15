@@ -1,0 +1,59 @@
+{
+  "input": "results/pilot/qi_zig2_900K_m3gnet_1729",
+  "stop_frame_exclusive": 1501,
+  "sample_stride_frames": 10,
+  "framework_atom_count": 30,
+  "first_frame_miller_indices": [
+    [
+      4,
+      0,
+      0
+    ],
+    [
+      0,
+      2,
+      3
+    ],
+    [
+      2,
+      0,
+      -3
+    ],
+    [
+      0,
+      4,
+      0
+    ],
+    [
+      2,
+      0,
+      3
+    ],
+    [
+      0,
+      2,
+      -3
+    ],
+    [
+      2,
+      3,
+      -4
+    ],
+    [
+      3,
+      2,
+      4
+    ]
+  ],
+  "first_frame_unweighted_motif_intensities": [
+    0.48155369000832204,
+    0.458184572397868,
+    0.4508281710186346,
+    0.43835560042984795,
+    0.3874092639976507,
+    0.3771345646675852,
+    0.33722095783617284,
+    0.3029367091412319
+  ],
+  "measure": "sum of eight initial framework intensities relative to frame zero"
+}

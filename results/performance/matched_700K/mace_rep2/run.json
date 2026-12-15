@@ -1,0 +1,20 @@
+{
+  "model": "mace",
+  "package_version": "2.3.0",
+  "ase_version": "3.26.0",
+  "structure": "results/smoke/vasp_onecore/POSCAR",
+  "structure_sha256": "1ce397da5129760a0d3bdedf554e1c01be1b44a3058001c0899782a747fa7695",
+  "checkpoint_sha256": "01bfe22100139f424713cf921144e5509cbe353d67aa9fa1be9c6e1e0ed35845",
+  "temperature_K": 700.0,
+  "seed": 1729,
+  "step_fs": 2.0,
+  "tdamp_fs": 100,
+  "stride": 5,
+  "chunk": 5,
+  "coordinate_mode": "continuous",
+  "cpu_ids": [
+    5
+  ],
+  "backend": "fastatomstruct",
+  "xla_cpu_version": "2026.6.23"
+}

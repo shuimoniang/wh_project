@@ -1,0 +1,60 @@
+{
+  "input": "results/pilot/beta_li3ps4_648K_mace_1729",
+  "stop_frame_exclusive": 101,
+  "sample_stride_frames": 10,
+  "framework_atom_count": 16,
+  "element": "P",
+  "first_frame_miller_indices": [
+    [
+      0,
+      4,
+      0
+    ],
+    [
+      2,
+      -2,
+      0
+    ],
+    [
+      2,
+      2,
+      0
+    ],
+    [
+      0,
+      2,
+      2
+    ],
+    [
+      0,
+      2,
+      -2
+    ],
+    [
+      3,
+      4,
+      4
+    ],
+    [
+      3,
+      4,
+      -4
+    ],
+    [
+      3,
+      -4,
+      -4
+    ]
+  ],
+  "first_frame_unweighted_motif_intensities": [
+    1.0,
+    0.7908343791284106,
+    0.7908343791284101,
+    0.7779157097407913,
+    0.7779157097407909,
+    0.6873869145296471,
+    0.6873869145296468,
+    0.6873869145296462
+  ],
+  "measure": "sum of eight initial framework intensities relative to frame zero"
+}

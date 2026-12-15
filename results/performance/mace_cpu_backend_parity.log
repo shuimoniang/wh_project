@@ -1,0 +1,12 @@
+fastatomstruct: Anonymous performance telemetry is enabled.
+  Collected per call: operation name, atom/frame count, CPU type, thread/process count, elapsed time.
+  No atomic coordinates, elements, or structure data are ever transmitted.
+  Opt out:  set FASTATOMSTRUCT_NO_TELEMETRY=1  or call  fastatomstruct.disable_telemetry()
+  Suppress: set FASTATOMSTRUCT_SUPPRESS_TELEMETRY_NOTICE=1  or call  fastatomstruct.suppress_telemetry_notice()
+  See docs for details: https://ag-salinga.zivgitlabpages.uni-muenster.de/fastatomstruct/telemetry.html
+/tmp/umlip-torch-stack/e3nn/o3/_wigner.py:10: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  _Jd, _W3j_flat, _W3j_indices = torch.load(os.path.join(os.path.dirname(__file__), 'constants.pt'))
+/tmp/umlip-torch-stack/mace/calculators/mace.py:199: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  torch.load(f=model_path, map_location=device)
+WARNING:root:Default dtype float32 does not match model dtype float64, converting models to float32.
+cuequivariance or cuequivariance_torch is not available. Cuequivariance acceleration will be disabled.

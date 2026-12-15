@@ -1,0 +1,9 @@
+{
+  "trajectory": "results/pilot/beta_li3ps4_648K_mace_1729",
+  "status": "diagnostic_requires_correlation_convergence",
+  "start_frame": 50,
+  "stop_frame_exclusive": 101,
+  "cadence_fs": 20.0,
+  "sampled_frames": 26,
+  "max_lag_ps": 0.14
+}

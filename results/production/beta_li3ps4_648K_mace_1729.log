@@ -1,0 +1,12 @@
+{"start_step": 0, "end_step": 500, "elapsed_seconds_with_sampling": 479.2212550556287, "temperature_K": [363.26009837922936, 713.2716521802513]}
+{"start_step": 500, "end_step": 1000, "elapsed_seconds_with_sampling": 471.11971605103463, "temperature_K": [566.4916689883895, 769.2705297028456]}
+{"start_step": 1000, "end_step": 1500, "elapsed_seconds_with_sampling": 472.3795940647833, "temperature_K": [550.6147866471609, 716.0953258559226]}
+{"start_step": 1500, "end_step": 2000, "elapsed_seconds_with_sampling": 471.0342143503949, "temperature_K": [579.96676779034, 750.0297588521921]}
+{"start_step": 2000, "end_step": 2500, "elapsed_seconds_with_sampling": 469.97592113213614, "temperature_K": [547.5295862309848, 757.5485273738369]}
+{"start_step": 2500, "end_step": 3000, "elapsed_seconds_with_sampling": 470.8141401880421, "temperature_K": [541.6746079272939, 830.8470849415074]}
+{"start_step": 3000, "end_step": 3500, "elapsed_seconds_with_sampling": 468.65935954172164, "temperature_K": [566.179180232071, 737.0003323873091]}
+{"start_step": 3500, "end_step": 4000, "elapsed_seconds_with_sampling": 470.57662985799834, "temperature_K": [569.215643772014, 722.443560176939]}
+{"start_step": 4000, "end_step": 4500, "elapsed_seconds_with_sampling": 472.82999442284927, "temperature_K": [569.9571636466965, 725.4121233348429]}
+{"start_step": 4500, "end_step": 5000, "elapsed_seconds_with_sampling": 469.1045254236087, "temperature_K": [566.8261763811369, 758.5189142547482]}
+{"start_step": 5000, "end_step": 5500, "elapsed_seconds_with_sampling": 464.9905494931154, "temperature_K": [558.8636791453868, 732.1282779417626]}
+{"start_step": 5500, "end_step": 6000, "elapsed_seconds_with_sampling": 464.9038227428682, "temperature_K": [568.1488917231359, 754.1941436512518]}
