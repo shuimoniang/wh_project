@@ -1,0 +1,74 @@
+{
+  "run": "results/extensions/beta_li3ps4_548K_mace_3141",
+  "temperature_K": 548,
+  "equilibration_steps": 10000,
+  "total_steps": 210000,
+  "temperature_mean_K": 547.7495071945158,
+  "temperature_sample_sd_K": 39.199206416032986,
+  "status": "inconsistent_blocks",
+  "numeric_flags": [
+    "inconsistent_blocks"
+  ],
+  "candidate_D_cm2_s": 1.6852340895816652e-05,
+  "block_status": "inconsistent_blocks",
+  "blocks": [
+    {
+      "start_frame": 1000,
+      "end_frame": 7666,
+      "D_candidate_cm2_s": 1.6875838221265168e-05,
+      "log_slope": 0.8281707261400953,
+      "D_c_candidate_cm2_s": 1.8654074824022115e-05,
+      "log_slope_c": 0.7891926381314865,
+      "D_perpendicular_candidate_cm2_s": 1.5986719919886657e-05,
+      "log_slope_perpendicular": 0.8528151579662173
+    },
+    {
+      "start_frame": 7667,
+      "end_frame": 14333,
+      "D_candidate_cm2_s": 1.4998534319298314e-05,
+      "log_slope": 0.7862481729521305,
+      "D_c_candidate_cm2_s": 1.790321199307375e-05,
+      "log_slope_c": 0.7957320037649722,
+      "D_perpendicular_candidate_cm2_s": 1.3546195482410612e-05,
+      "log_slope_perpendicular": 0.780123195668256
+    },
+    {
+      "start_frame": 14334,
+      "end_frame": 21000,
+      "D_candidate_cm2_s": 2.3361622640806554e-05,
+      "log_slope": 0.8716401246038542,
+      "D_c_candidate_cm2_s": 2.6838566009682425e-05,
+      "log_slope_c": 0.8813569467957397,
+      "D_perpendicular_candidate_cm2_s": 2.1623150956368638e-05,
+      "log_slope_perpendicular": 0.8657183204859175
+    }
+  ],
+  "long_range_fraction_per_10ps": [
+    0.14583333333333334,
+    0.10416666666666667,
+    0.20833333333333334,
+    0.14583333333333334,
+    0.020833333333333332,
+    0.25,
+    0.10416666666666667,
+    0.0625,
+    0.10416666666666667,
+    0.10416666666666667,
+    0.10416666666666667,
+    0.1875,
+    0.16666666666666666,
+    0.20833333333333334,
+    0.16666666666666666,
+    0.16666666666666666,
+    0.3125,
+    0.125,
+    0.1875,
+    0.22916666666666666
+  ],
+  "structure_diagnostic": {
+    "stride_fs": 50.0,
+    "median_framework_coherent_ratio": 0.6105691626896353,
+    "max_persistent_shell_change_ps": 0.0,
+    "structural_risk_flag": false
+  }
+}

@@ -13,3 +13,7 @@
 [MACE 1729](../results/recheck/queue47/evidence/beta_li3ps4_573K_mace_1729/diagnostics.json)框架相干度中位数 0.582，[十个时间段](../results/recheck/beta573/windows_1729.csv)均无结构告警。三个等长块的 D 分别为 1.942、2.987、3.285 ×10⁻⁵ cm²/s，最大与最小之比 1.69。全程候选值 2.418×10⁻⁵ cm²/s 因分块不一致暂不采用。待同组所有种子结构判读完成后，按协议安排全组三条延长至 200 ps。
 
 [CHGNet 3141](../results/recheck/queue47/evidence/beta_li3ps4_573K_chgnet_3141/diagnostics.json)通过数值检查，框架相干度中位数为 0.071，P、S 分别为 0.513、0.088，未检出持续换邻。[三种子全部 30 段](../results/recheck/beta573/chgnet_windows_1729_2718_3141.csv)的框架相干度均低于 0.35，不发布 D。
+
+[MACE 2718](../results/recheck/queue47/evidence/beta_li3ps4_573K_mace_2718/diagnostics.json)的框架相干度中位数为 0.610，未出现持续换邻，[两个种子共二十段](../results/recheck/beta573/windows_1729_2718.csv)均无结构告警。均温 573.98 K，三个等长块的指数为 1.060、0.963、0.870。[预设网格](../results/recheck/queue47/evidence/beta_li3ps4_573K_mace_2718/offsets.csv)中 4/10 段满足长程位移要求，平移起点后仍有 991/1000 种满足两段达标。单种子 D 为 2.714×10⁻⁵ cm²/s，暂缺第二个合格种子。
+
+[MACE 3141](../results/recheck/queue47/evidence/beta_li3ps4_573K_mace_3141/diagnostics.json)框架相干度中位数 0.607，[三条共三十段](../results/recheck/beta573/windows_1729_2718_3141.csv)均无结构告警。三个等长块的指数为 0.892、0.929、0.683，候选 D 分别为 2.179、2.787、1.474 ×10⁻⁵ cm²/s，分块未通过。全程候选值 2.442×10⁻⁵ cm²/s 不采用。仅 2718 通过，573 K 暂不能形成成组误差。本轮不追加延长。

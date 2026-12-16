@@ -1,0 +1,30 @@
+{
+  "id": "qi_zig2_650K_mace_2718",
+  "risk": false,
+  "numeric": "numeric_checks_pass",
+  "candidate_90_cm2_s": 2.8446271531520157e-05,
+  "log_slope_90": 0.9088501203744022,
+  "candidate_100_cm2_s": 3.0647887190683704e-05,
+  "log_slope_100": 0.9706129985089033,
+  "stride_fs": 50.0,
+  "median_framework_coherent_ratio": 0.6781915665493584,
+  "max_persistent_shell_change_ps": 0.0,
+  "structural_risk_flag": false,
+  "initial_momentum_error": 0.0,
+  "direct_msd_error_A2": 8.526512829121202e-14,
+  "mean_K": 650.2182236148808,
+  "flags": [],
+  "block_alpha": [
+    0.8792011086118076,
+    0.9443271932363594,
+    0.9558243225649723
+  ],
+  "block_D": [
+    3.220022170886263e-05,
+    2.8952474300742128e-05,
+    3.347317618439618e-05
+  ],
+  "ions_crossing_cell": 18,
+  "mean_5A_fraction": 0.24499999999999997,
+  "intervals_5A": 6
+}

@@ -1,0 +1,16 @@
+run_id,status,reconstruction_error,scaled_difference
+qi_zig2_500K_chgnet_1729,released_per_seed,0.0,0.0
+qi_zig2_500K_chgnet_2718,released_per_seed,0.0,0.0
+qi_zig2_500K_chgnet_3141,released_per_seed,0.0,0.0
+qi_zig2_600K_chgnet_1729,released_per_seed,0.0,2.7755575615628914e-17
+qi_zig2_600K_chgnet_2718,released_per_seed,0.0,5.551115123125783e-17
+qi_zig2_600K_chgnet_3141,released_per_seed,0.0,6.938893903907228e-17
+qi_zig2_700K_chgnet_1729,released_per_seed,0.0,2.7755575615628914e-17
+qi_zig2_700K_chgnet_2718,released_per_seed,0.0,2.7755575615628914e-17
+qi_zig2_700K_chgnet_3141,released_per_seed,0.0,4.163336342344337e-17
+qi_zig2_800K_chgnet_1729,released_per_seed,0.0,2.7755575615628914e-17
+qi_zig2_800K_chgnet_2718,released_per_seed,0.0,5.551115123125783e-17
+qi_zig2_800K_chgnet_3141,structural_review_required,0.0,2.7755575615628914e-17
+qi_zig2_900K_chgnet_1729,released_per_seed,0.0,2.7755575615628914e-17
+qi_zig2_900K_chgnet_2718,released_per_seed,0.0,5.551115123125783e-17
+qi_zig2_900K_chgnet_3141,released_per_seed,0.0,2.7755575615628914e-17

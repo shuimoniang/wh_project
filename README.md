@@ -1,5 +1,17 @@
 # 固态电解质锂离子扩散 uMLIP 基准
 
+## 最新结果 · 90 条主轨迹与 9 条补温轨迹
+
+[中文总结与九张分析图](report/summary.md) · [离线 HTML，下载后打开](report/summary.html) · [作图数据与复现说明](results/post_physics/README.md) · [主实验数据表](results/stage90/README.md) · [650 K 补充实验](report/zig650.md)
+
+99 条轨迹中有 32 条通过单种子检查，其中 27 条形成 10 组可与 AIMD 比较的扩散系数。三温活化能仍为候选结果。下图只列合格组，[排除清单](results/post_physics/excluded.csv)保留其余 72 条的诊断结果。
+
+![扩散预测与 AIMD 对照](results/post_physics/fig4.svg)
+
+仓库包含分析脚本、测试、图表、质检记录和派生数据。模型权重、原始模拟轨迹及大型迁移归档留在计算环境。离线报告可直接阅读，从原始坐标重算需先恢复相应输入。
+
+### 历史预览
+
 [第 84 条轨迹阶段的九张分析图](preview84/README.md) · [PDF 图册](preview84/atlas.pdf)
 
 **当前优先交付**　[离线图文报告](report/summary.html) · [Markdown 总结](report/summary.md) · [更新后的任务顺序](GOAL.md) · [详细实验记录](report/final_report.md)
@@ -15,9 +27,21 @@
 | 权重、环境与端到端测试 | [软件与短测](docs/smoke_reproduction.md) |
 | 运行、续跑与初步分析 | [预实验说明](docs/pilot_reproduction.md) · [协议](docs/protocol.md) |
 | VASP 对照与计时 | [计时协议](docs/timing_protocol.md) |
-| 矩阵与参考数值 | [实验清单](results/experiment_manifest.csv) · [文献 Arrhenius](results/reference/arrhenius/published_arrhenius.svg) |
+| 矩阵与参考数值 | [第 90 批数据表与字段说明](results/stage90/README.md) · [迁移时清单](results/experiment_manifest.csv) · [文献 Arrhenius](results/reference/arrhenius/published_arrhenius.svg) |
 | 结构检查与证据日志 | [逐 Gate 证据](docs/gate_log.md) |
 | 报告、验收与人工复核 | [阶段研究记录](report/final_report.md) · [第 8.3 节验收](report/final_acceptance.md) · [组员交接](report/team_handoff.md) |
+
+## 在迁移工作区复算第 88 批
+
+在含 activate-umlip.sh 和 project-work 的工作区根目录运行。需要已迁移的轨迹、质检记录、历史快照和分析环境。每次执行都会在 results/recheck 下创建新目录，不启动 GPU 实验。
+
+```bash
+bash project-work/migration/verify_model_assets.sh
+source activate-umlip.sh analysis
+bash scripts/replay_report.sh 88
+```
+
+入口会核对基线和七组延长的统计表、六份历史表、四份当前复算表、两份计时表和九张核心图。另核对时长与拟合窗口分解、同种子初始动量与活化能、直接求和的逐种子 D 及成组误差共五份表。历史图保留原采样长度与批次，不能用于替代当前判定。详见[阶段报告](report/summary.md)。
 
 ## 安装分析依赖与运行测试
 
@@ -66,7 +90,7 @@ echo "06e99d4454aa2a8641982f6de20bc2bfad9232f62f3ec78416283f814384b7e8  $crysf_d
 
 仓库保留实验清单、CSV 表格、SVG 图、JSON 分析与运行配置、日志及短测和计时样本。可从 [正式汇总表](results/production_tables/)、[质控结果](results/production_qc/)、[预实验图](results/pilot/figures/) 和 [参考结果](results/reference/) 开始查看。
 
-长预实验和正式模拟的 `results/pilot/*/chunk-*/`、`results/production/*/chunk-*/` 随计算持续增长，原始轨迹与恒温器检查点保存在集群项目目录。同一批历史轨迹需从集群原目录复制对应的完整运行目录。重新模拟及分析请参考 [预实验命令](docs/pilot_reproduction.md)、[正式运行与质控命令](docs/production_reproduction.md) 和 [实验清单](results/experiment_manifest.csv)。说明中记录的 `/tmp` 环境、解释器路径和 CPU 绑定需按运行机器调整。运行锁、临时分段和 Python 缓存由运行环境生成。
+长预实验和正式模拟的 `results/pilot/*/chunk-*/`、`results/production/*/chunk-*/` 随计算持续增长，原始轨迹与恒温器检查点保存在集群项目目录。同一批历史轨迹需从集群原目录复制对应的完整运行目录。重新模拟及分析请参考 [预实验命令](docs/pilot_reproduction.md)、[正式运行与质控命令](docs/production_reproduction.md) 和 [第 90 批数据表与字段说明](results/stage90/README.md) · [迁移时清单](results/experiment_manifest.csv)。说明中记录的 `/tmp` 环境、解释器路径和 CPU 绑定需按运行机器调整。运行锁、临时分段和 Python 缓存由运行环境生成。
 
 ### 模拟原始数据完整性
 

@@ -1,5 +1,21 @@
 # 四模块复核与交接
 
+**2026-12-16 本轮结束，按要求暂停。** 主实验 90/90 条，另有 Qi Zig_2 650 K 补充实验 9/9 条。主实验纳入已有七组延长后，27 条通过逐种子检查，形成 8 组成组对照。补充实验 5 条通过，新增 2 组。未通过的轨迹和原始证据保留。 见[本轮总结及候选拟合](../report/summary.md)。三温相态与机制可比性、跨材料有效重复、两轮复核及交接仍待完成。以下阶段记录按原时间保留。
+
+**第 90 批**　[90 条主轨迹](../results/stage90/README.md)已全部满长，三十个条件各有三个不同种子。纳入七组延长后，27 条逐种子通过，八个条件达到成组比较门槛，其中六个条件有三个合格种子。[五温同初态对照](../results/recheck/post89/fivetemps/motion.csv)覆盖第二材料全部 45 条基线轨迹。650 K 九条另列。本轮按工作区交接记录不追加延长，不启动最终两轮复核。下文为历史进度。
+
+**第 89 批**　[主实验判定](../results/recheck/combined89/current/tables/diffusion_results.csv)已有 89 条满长，498 K MACE 3141 正在计算。573 K MACE 三条仅 2718 通过，已准备全组延长。八项成组误差与第 88 批一致。[补充组](zig650.md)已判读三条，尚未纳入配对拟合。两轮最终复核未完成。
+
+**第 88 批数据入口**　[中文阶段总结](summary.md)与[七份数据表](../results/stage88/README.md)收录 88 条满长和两条待启动记录。旧批次仅用于追溯。活化能表区分单模型结果和配对缺口，未通过轨迹的发布值留空。
+
+**第 88 批拟合复核**　[27 条合格轨迹](../results/recheck/direct88/seeds.csv)的 60,027 个主窗 MSD 点已从原始坐标直接求和，并重新拟合 D、验证[八组成组误差](../results/recheck/direct88/groups.csv)。在分析环境执行 `OPENBLAS_NUM_THREADS=1 python -m scripts.direct_window_audit results/recheck/combined88/current 新目录`。75 项测试通过。该专项检查不替代最终两轮独立复核。
+
+**第 88 批**　主实验 88/90，剩余 β 相 498、573 K 的 MACE 3141。498 K 两个已完成种子均未通过分块和长程位移检查。基线 22 条通过，七组延长纳入后 27 条通过。八项误差与第 87 批一致。复算用 `python -m scripts.rebuild_snapshot 88 新目录`，再用 `python -m scripts.seed_coverage results/recheck/combined88/current/tables 新目录` 检查入选种子与误差表。70 项测试通过，两轮独立复核待完成。
+
+**第 87 批**　主实验 87/90。CHGNet 与 M3GNet 各 30 条均已跑满，剩余三条属于 MACE。β 相 CHGNet 全部 15 条均有结构告警。573 K MACE 2718 通过单种子检查。七组延长纳入后共 27 条逐种子合格，八项成组误差与第 85 批第二版一致。650 K 补充组已完成 MACE 1729，单列在 report/zig650.md。复算使用 `python -m scripts.rebuild_snapshot 87 新目录`。独立复核未完成。
+
+**第 85 批第二版**　主轨迹 85/90。498 K MACE 1729 分块和长程位移未通过。548 K MACE 三条延长至 200 ps，仅 1729 合格，暂不计算成组误差。七组延长已重建，八项误差不变。650 K 补充实验已启动。使用 `python -m scripts.rebuild_snapshot 85 新目录 --revision 2` 重建，下一批 advance_batch 需带 `--prior-revision 2`。67 项测试通过，独立复核待完成。
+
 **第 84 批**　84/90 条满长。β 相 573 K 新增 CHGNet 3141 结构告警和 MACE 1729 分块不一致。548 K MACE 2718 延长后仍未通过分块检查，待 3141 完成后统一判读。基线和六组延长均已重建，八项误差与第 82 批逐字节一致，66 项测试通过。可运行 `python -m scripts.rebuild_snapshot 84 新目录` 复算。两轮独立复核仍待完成。
 
 **第 82 批**　82/90 条满长。M3GNet 两材料共 30 条全部完成，28 条数值通过，全部有结构告警。六组延长和基线均已重建，八项误差未变。64 项测试通过。分析环境执行 `python -m scripts.rebuild_snapshot 82 新目录` 后运行 `python -m scripts.m3_full_matrix results/recheck/batch82 新目录`。需要五温各三种子的分段表，缺失时用 `python -m scripts.beta_windows --temperature 温度 --model m3gnet 1729 2718 3141` 分别重建 498、548、573、598、648 K。

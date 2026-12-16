@@ -2,7 +2,7 @@
 
 | 模块 | 优先实现、版本与许可 | 适配和检查 |
 |---|---|---|
-| 势 | 官方 MACE、CHGNet、M3GNet ASE calculators。MACE 与 M3GNet 原版 MIT，CHGNet BSD-3-Clause。分别记录软件和权重条款。 | 显式传入目标权重。先试现存 M3GNet 0.2.4，另外两者安装隔离依赖。记录版本和文件哈希，检查元素映射和真实结构 E/F。 |
+| 势 | 官方 MACE、CHGNet、M3GNet ASE calculators。安装包 MACE 为 MIT，M3GNet 0.2.4 为 BSD 3-Clause，CHGNet 0.3.8 见 [CHGNet 许可全文](../migration/licenses/CHGNet.txt)。分别记录软件和权重条款。 | 显式传入目标权重。先试现存 M3GNet 0.2.4，另外两者安装隔离依赖。记录版本和文件哈希，检查元素映射和真实结构 E/F。 |
 | 结构和轨迹 I/O | ASE 3.26.0（LGPL-2.1-or-later），pymatgen 2025.6.14（MIT）核对结构 | ASE `read/iread/write`，cellpar 转晶胞，POSCAR/XYZ/ASE trajectory。原始 XYZ 若缺晶胞须从官方元数据确认。两套坐标约定用已知非正交晶胞测试。 |
 | 弛豫、积分、恒温 | ASE 3.26.0 的 FIRE、VelocityVerlet 和 Nose–Hoover chain | 先用共同固定晶胞及统一初速；主对照原则上沿用参考弛豫构型。验证稳态温度，短 NVE 检查时间步误差。 |
 | PBC 和 MSD | MDAnalysis 2.10 系列（LGPL-2.1-or-later）`NoJump`、`EinsteinMSD`，tidynamics 1.1.2（BSD-3-Clause）FFT | 固定非正交晶胞先测试逐帧 NoJump，也用 ASE `find_mic` 复核相邻位移。先展开后分块/抽样。若直接使用 tidynamics，保持每离子 FFT 和求平均，另测小轨迹直接时间起点平均。 |

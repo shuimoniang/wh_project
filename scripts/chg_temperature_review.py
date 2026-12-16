@@ -11,7 +11,10 @@ from .summarize_diffusion import read_csv
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("root", type=Path, nargs="?", default=Path("results/recheck/combined42"))
-    root = parser.parse_args().root
+    parser.add_argument("--out", type=Path)
+    args = parser.parse_args()
+    root = args.root
+    out = args.out or root
     tables = root / "current/tables"
     rows = [r for r in read_csv(tables / "benchmark_errors.csv")
             if r["model"] == "chgnet" and r["reference_id"] == "qi_zig2"]
@@ -31,7 +34,7 @@ def main():
         candidates = [arrhenius(temps, ds)["Ea_eV"] for ds in product(*values)]
         output.append(["/".join(map(str, temps)), ea["Ea_eV"], ea["slope_standard_error_eV"],
                        ref["Ea_eV"], ref["slope_standard_error_eV"], min(candidates), max(candidates)])
-    with (root / "chg_temperature.csv").open("w", newline="") as stream:
+    with (out / "chg_temperature.csv").open("w", newline="") as stream:
         writer = csv.writer(stream)
         writer.writerow("T_K Ea_eV SE_eV reference_eV reference_SE_eV seed_min_eV seed_max_eV".split())
         writer.writerows(output)

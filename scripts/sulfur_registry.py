@@ -1,4 +1,5 @@
 """Distance to nearest initial sulfur site, independent of sulfur labels."""
+import argparse
 import csv
 import json
 from pathlib import Path
@@ -28,6 +29,9 @@ def sulfur_pairs(frame):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--out", type=Path)
+    out = parser.parse_args().out
     root = Path("results/recheck/batch34")
     with (root / "tables/diffusion_results.csv").open() as f:
         rows = list(csv.DictReader(f))
@@ -51,7 +55,7 @@ def main():
                        diag["max_persistent_shell_change_ps"],
                        np.median(values), np.median(values[:50]), np.median(values[50:]),
                        np.quantile(values, .9), np.median(changes)])
-    with (root.parent / "sulfur_registry34.csv").open("w", newline="") as stream:
+    with ((out or root.parent) / "sulfur_registry34.csv").open("w", newline="") as stream:
         writer = csv.writer(stream)
         writer.writerow("model T_K seed order shell_ps median_A early_A late_A p90_A pair_W1_A".split())
         writer.writerows(output)

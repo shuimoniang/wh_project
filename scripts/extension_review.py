@@ -62,14 +62,16 @@ def review(seed, model="chgnet", temperature=700):
     base = Path("results/recheck/batch41/qc" if model == "mace" and temperature == 700 else "results/recheck/qc")
     if temperature in (498, 548, 573):
         base = Path("results/recheck/batch58/qc" if temperature == 548 else "results/remaining_qc")
+    if temperature == 650:
+        base = Path("results/zig650_qc")
     original = json.loads((base/name/"production_qc.json").read_text())
     qc_root = Path("results/extension_qc" if model == "chgnet" else "results/mace_extension_qc")
     if model == "mace" and temperature == 700:
         qc_root = Path("results/mace700_extension_qc")
     if model == "mace" and temperature == 500:
         qc_root = Path("results/mace500_extension_qc")
-    if model == "chgnet" and temperature == 800:
-        qc_root = Path("results/chg800_extension_qc")
+    if model == "chgnet" and temperature in (650, 800):
+        qc_root = Path(f"results/chg{temperature}_extension_qc")
     if temperature in (498, 548, 573):
         qc_root = Path(f"results/beta{temperature}_extension_qc")
     full = json.loads((qc_root/name/"production_qc.json").read_text())

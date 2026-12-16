@@ -1,0 +1,15 @@
+migration/weights/2023-12-03-mace-128-L1_epoch-199.model: OK
+migration/weights/MP-2021.2.8-EFS/checkpoint: OK
+migration/weights/MP-2021.2.8-EFS/m3gnet.data-00000-of-00001: OK
+migration/weights/MP-2021.2.8-EFS/m3gnet.index: OK
+migration/weights/MP-2021.2.8-EFS/m3gnet.json: OK
+migration/weights/chgnet_0.3.0_e29f68s314m37.pth.tar: OK
+OK migration/weights/2023-12-03-mace-128-L1_epoch-199.model
+mace-torch 0.3.15 migration/licenses/MACE.md matched installed license
+OK /home/lijm2024/ysc/wh_project/env-torch/lib/python3.10/site-packages/chgnet/pretrained/0.3.0/chgnet_0.3.0_e29f68s314m37.pth.tar
+chgnet 0.3.8 migration/licenses/CHGNet.txt matched installed license
+OK /home/lijm2024/ysc/wh_project/env-tf/lib/python3.13/site-packages/m3gnet/models/MP-2021.2.8-EFS/checkpoint
+OK /home/lijm2024/ysc/wh_project/env-tf/lib/python3.13/site-packages/m3gnet/models/MP-2021.2.8-EFS/m3gnet.data-00000-of-00001
+OK /home/lijm2024/ysc/wh_project/env-tf/lib/python3.13/site-packages/m3gnet/models/MP-2021.2.8-EFS/m3gnet.index
+OK /home/lijm2024/ysc/wh_project/env-tf/lib/python3.13/site-packages/m3gnet/models/MP-2021.2.8-EFS/m3gnet.json
+m3gnet 0.2.4 migration/licenses/M3GNet.txt matched installed license

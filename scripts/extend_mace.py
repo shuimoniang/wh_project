@@ -11,7 +11,7 @@ from .validate_campaign import validate
 
 
 def prepare(temp, seed, archive, model="mace"):
-    if model not in ("mace", "chgnet") or (model == "chgnet" and temp != 800):
+    if model not in ("mace", "chgnet") or (model == "chgnet" and temp not in (650, 800)):
         raise ValueError((model, temp))
     cohort = "beta_li3ps4" if temp in (498, 548, 573) else "qi_zig2"
     name = f"{cohort}_{temp}K_{model}_{seed}"
@@ -21,7 +21,7 @@ def prepare(temp, seed, archive, model="mace"):
     if temp == 500:
         evidence = Path("results/recheck/mace500-long")
     if model == "chgnet":
-        evidence = Path("results/recheck/chg800-long")
+        evidence = Path(f"results/recheck/chg{temp}-long")
     record = lookup(evidence / "provenance.csv", "run_id", name)
     parent = Path(record["directory"])
     weight = Path("migration/weights/2023-12-03-mace-128-L1_epoch-199.model")
@@ -32,6 +32,15 @@ def prepare(temp, seed, archive, model="mace"):
         structure = Path(f"data/beta_li3ps4_cells/beta_li3ps4_{temp}K.extxyz")
         review = lookup(Path("results/recheck/batch58/reviews.csv") if temp == 548 else evidence/"parent_reviews.csv", "run_id", name)
         if review["structure_review"] != "pass" or parent.parent != Path("results/gpu_runs"):
+            raise ValueError(name)
+    if temp == 650:
+        if model != "chgnet" or parent != Path("results/gpu_runs") / name:
+            raise ValueError(name)
+        decision = lookup(evidence / "parent_reviews.csv", "run_id", name)
+        qc = json.loads((Path("results/zig650_qc") / name / "production_qc.json").read_text())
+        if (decision["structure_review"] != "pass" or not Path(decision["evidence"]).is_file()
+                or qc["structure_diagnostic"]["structural_risk_flag"]
+                or Path(qc["run"]) != parent or qc["total_steps"] != 110000):
             raise ValueError(name)
     expected = dict(model=model, temperature_K=temp, seed=seed, step_fs=1, stride=10, chunk=500,
                     tdamp_fs=100, coordinate_mode="continuous", structure=str(structure),
@@ -79,6 +88,7 @@ if __name__ == "__main__":
     group.add_argument("--beta548", action="store_true")
     group.add_argument("--group500", action="store_true")
     group.add_argument("--group700", action="store_true")
+    group.add_argument("--chg650", action="store_true")
     group.add_argument("--chg800", action="store_true")
     args = parser.parse_args()
     with Path("results/trajectory_archive.sha256").open() as f:
@@ -86,6 +96,8 @@ if __name__ == "__main__":
     lock_path = Path("results/.mace700-extension.lock" if args.group700 else "results/.mace-extension.lock")
     if args.group500:
         lock_path = Path("results/.mace500-extension.lock")
+    if args.chg650:
+        lock_path = Path("results/.chg650-extension.lock")
     if args.chg800:
         lock_path = Path("results/.chg800-extension.lock")
     if args.beta498:
@@ -105,8 +117,10 @@ if __name__ == "__main__":
             temperatures = (548,)
         if args.beta573:
             temperatures = (573,)
+        if args.chg650:
+            temperatures = (650,)
         for temp in ((800,) if args.chg800 else temperatures):
-            jobs = [prepare(temp, s, archive, "chgnet" if args.chg800 else "mace") for s in (1729,2718,3141)]
+            jobs = [prepare(temp, s, archive, "chgnet" if args.chg800 or args.chg650 else "mace") for s in (1729,2718,3141)]
             for job in jobs:
                 print(job.output, completed_steps(job.output), flush=True)
                 if not args.prepare_only:

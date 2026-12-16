@@ -1,4 +1,5 @@
 """Plot all completed batch34 core conditions, including withheld runs."""
+import argparse
 import csv
 from pathlib import Path
 
@@ -6,7 +7,10 @@ import matplotlib.pyplot as plt
 
 
 def main():
-    root = Path("results/recheck")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--out", type=Path)
+    out = parser.parse_args().out
+    root = out or Path("results/recheck")
     with (root / "sulfur_registry34.csv").open() as stream:
         rows = list(csv.DictReader(stream))
     assert len({(r["model"], r["T_K"], r["seed"]) for r in rows}) == len(rows) == 23

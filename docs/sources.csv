@@ -20,5 +20,5 @@ grannfield_aimd,dataset,https://doi.org/10.6084/m9.figshare.26089474,2026-12-14,
 fastatomstruct_cpu,software,https://pypi.org/project/fastatomstruct/2.3.0/,2026-12-14,2.3.0,see package,same-weight float32 CPU parity and timing on three project structures
 he,paper,https://doi.org/10.1038/ncomms15893,2026-12-14,2017,see article,material and correlation methods verified; matching structure pending
 mace,official checkpoint,https://github.com/ACEsuit/mace-foundations/releases/tag/mace_mp_0,2026-12-14,mace_mp_0,see release,original medium release asset checked
-chgnet,software,https://github.com/CederGroupHub/chgnet,2026-12-14,checkpoint 0.3.0,BSD-3-Clause,official implementation and model paper
-m3gnet,software,https://github.com/materialyzeai/m3gnet,2026-12-14,local 0.2.4,MIT,original code and local MP-2021.2.8-EFS shard listing
+chgnet,software,https://github.com/CederGroupHub/chgnet,2026-12-14,package 0.3.8 / checkpoint 0.3.0,see migration/licenses/CHGNet.txt,installed LICENSE matched including enhancements clause
+m3gnet,software,https://github.com/materialyzeai/m3gnet,2026-12-14,local 0.2.4,BSD-3-Clause,installed LICENSE matches migration/licenses/M3GNet.txt; MP-2021.2.8-EFS checkpoint tracked separately

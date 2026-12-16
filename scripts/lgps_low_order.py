@@ -1,7 +1,7 @@
-"""Same-seed 500 K LGPS framework trajectories, including equilibration."""
+"""Same-seed LGPS framework trajectories, including equilibration."""
 import csv
 import json
-import sys
+import argparse
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -35,23 +35,29 @@ def trace(run, initial, seed=1729, temperature=500):
                np.abs(sulfur_pairs(f)-pairs).mean(), retained]
 
 
-def main(out, root):
+def main(out, root, temperature=500, seed=1729):
+    tag = "order500" if (temperature, seed) == (500, 1729) else f"order{temperature}_{seed}"
+    if (out / (tag + ".svg")).exists():
+        raise FileExistsError(tag)
     models = ["mace", "chgnet", "m3gnet"]
     colors = ["#2469ac", "#147d65", "#ad4d22"]
     fig, axes = plt.subplots(3, 1, figsize=(8.8, 6), sharex=True, layout="constrained")
-    with (out/"order500.csv").open("x", newline="") as f:
+    with (out/(tag + ".csv")).open("x", newline="") as f:
         writer = csv.writer(f)
         writer.writerow("model time_ps order median_site_A pair_W1_A retained".split())
         initial = None
         for model, color in zip(models, colors):
-            name = f"qi_zig2_500K_{model}_1729"
+            name = f"qi_zig2_{temperature}K_{model}_{seed}"
             qc = json.loads((root/"qc"/name/"production_qc.json").read_text())
             run = Path(qc["run"])
-            if run.name != name or qc["total_steps"] != 110000:
+            if (run.name != name or qc["total_steps"] != 110000 or qc["temperature_K"] != temperature
+                    or qc["equilibration_steps"] != 10000):
                 raise ValueError(name)
             if initial is None:
                 initial = sample(run, 0)
-            rows = list(trace(run, initial))
+            rows = list(trace(run, initial, seed, temperature))
+            if any(r[0] != model for r in rows):
+                raise ValueError(name)
             writer.writerows(rows)
             values = np.asarray([row[1:] for row in rows])
             print(model, "last half medians", np.median(values[121:, 1:], axis=0),
@@ -65,8 +71,14 @@ def main(out, root):
     axes[0].axhline(.35, color="gray", ls="--")
     axes[0].legend(ncol=3, loc="lower center", bbox_to_anchor=(.5, 1), frameon=False)
     axes[-1].set_xlabel("Simulation time (ps)   /   shaded: equilibration")
-    fig.savefig(out/"order500.svg")
+    fig.savefig(out/(tag + ".svg"))
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]), Path(sys.argv[2]))
+    parser = argparse.ArgumentParser()
+    parser.add_argument("out", type=Path)
+    parser.add_argument("root", type=Path)
+    parser.add_argument("--temperature", type=int, choices=(500, 600, 650, 700, 800, 900), default=500)
+    parser.add_argument("--seed", type=int, choices=(1729, 2718, 3141), default=1729)
+    args = parser.parse_args()
+    main(args.out, args.root, args.temperature, args.seed)

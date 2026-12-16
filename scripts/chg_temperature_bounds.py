@@ -22,14 +22,17 @@ def bounds(temperatures, intervals):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("root", type=Path, nargs="?", default=Path("results/recheck/combined42"))
-    root = parser.parse_args().root
+    parser.add_argument("--out", type=Path)
+    args = parser.parse_args()
+    root = args.root
+    out = args.out or root
     reference = {int(row["temperature_K"]): row for row in
                  read_csv(root / "current/tables/benchmark_errors.csv")
                  if row["model"] == "chgnet" and row["reference_id"] == "qi_zig2"}
-    rows = read_csv(root / "chg_temperature.csv")
+    rows = read_csv(out / "chg_temperature.csv")
     fig, ax = plt.subplots(figsize=(8.3, 4.2), layout="constrained")
     labels = []
-    with (root / "chg_bounds.csv").open("w", newline="") as stream:
+    with (out / "chg_bounds.csv").open("w", newline="") as stream:
         writer = csv.writer(stream)
         writer.writerow("T_K seed_min_eV seed_max_eV read_min_eV read_max_eV intervals_overlap".split())
         for i, row in enumerate(rows):
@@ -52,7 +55,7 @@ def main():
     ax.set_xlabel("Apparent activation energy (eV)")
     ax.grid(axis="x", alpha=.2)
     ax.legend(loc="lower center", bbox_to_anchor=(.5, 1), ncol=2, frameon=False)
-    fig.savefig(root / "chg_bounds.svg")
+    fig.savefig(out / "chg_bounds.svg")
 
 
 if __name__ == "__main__":

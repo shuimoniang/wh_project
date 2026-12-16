@@ -1,0 +1,10 @@
+run_id,stage,reference_id,temperature_K,model,seed,structure,step_fs,equilibration_steps,target_total_steps,checkpoint_steps,state,run_manifest
+qi_zig2_650K_mace_1729,production_candidate,qi_zig2,650,mace,1729,data/qi_zig2_relaxed.cif,1,10000,110000,110000,target_reached_pending_qc,results/gpu_runs/qi_zig2_650K_mace_1729/run.json
+qi_zig2_650K_mace_2718,production_candidate,qi_zig2,650,mace,2718,data/qi_zig2_relaxed.cif,1,10000,110000,110000,target_reached_pending_qc,results/gpu_runs/qi_zig2_650K_mace_2718/run.json
+qi_zig2_650K_mace_3141,production_candidate,qi_zig2,650,mace,3141,data/qi_zig2_relaxed.cif,1,10000,110000,6000,checkpointed_partial,results/gpu_runs/qi_zig2_650K_mace_3141/run.json
+qi_zig2_650K_chgnet_1729,production_candidate,qi_zig2,650,chgnet,1729,data/qi_zig2_relaxed.cif,1,10000,110000,110000,target_reached_pending_qc,results/gpu_runs/qi_zig2_650K_chgnet_1729/run.json
+qi_zig2_650K_chgnet_2718,production_candidate,qi_zig2,650,chgnet,2718,data/qi_zig2_relaxed.cif,1,10000,110000,110000,target_reached_pending_qc,results/gpu_runs/qi_zig2_650K_chgnet_2718/run.json
+qi_zig2_650K_chgnet_3141,production_candidate,qi_zig2,650,chgnet,3141,data/qi_zig2_relaxed.cif,1,10000,110000,76000,checkpointed_partial,results/gpu_runs/qi_zig2_650K_chgnet_3141/run.json
+qi_zig2_650K_m3gnet_1729,production_candidate,qi_zig2,650,m3gnet,1729,data/qi_zig2_relaxed.cif,1,10000,110000,110000,target_reached_pending_qc,results/gpu_runs/qi_zig2_650K_m3gnet_1729/run.json
+qi_zig2_650K_m3gnet_2718,production_candidate,qi_zig2,650,m3gnet,2718,data/qi_zig2_relaxed.cif,1,10000,110000,110000,target_reached_pending_qc,results/gpu_runs/qi_zig2_650K_m3gnet_2718/run.json
+qi_zig2_650K_m3gnet_3141,production_candidate,qi_zig2,650,m3gnet,3141,data/qi_zig2_relaxed.cif,1,10000,110000,110000,target_reached_pending_qc,results/gpu_runs/qi_zig2_650K_m3gnet_3141/run.json

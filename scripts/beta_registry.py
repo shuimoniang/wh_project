@@ -51,10 +51,11 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("seeds", nargs="+", type=int)
     parser.add_argument("--temperature", type=int, choices=(498, 548, 573, 598, 648), default=648)
+    parser.add_argument("--out", type=Path)
     args = parser.parse_args()
     if len(set(args.seeds)) != len(args.seeds):
         parser.error("Repeated seed")
-    root = Path(f"results/recheck/beta{args.temperature}")
+    root = args.out or Path(f"results/recheck/beta{args.temperature}")
     root.mkdir(parents=True, exist_ok=True)
     tag = "registry_" + "_".join(map(str, args.seeds))
     fig, axes = plt.subplots(len(args.seeds), 1, figsize=(9, 3*len(args.seeds)),

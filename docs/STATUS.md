@@ -1,5 +1,7 @@
 # 当前状态
 
+**2026-12-16 本轮结束，按要求暂停。** 主实验 90/90 条，另有 Qi Zig_2 650 K 补充实验 9/9 条。主实验纳入已有七组延长后，27 条通过逐种子检查，形成 8 组成组对照。补充实验 5 条通过，新增 2 组。未通过的轨迹和原始证据保留。 见[本轮总结及候选拟合](../report/summary.md)。三温相态与机制可比性、跨材料有效重复、两轮复核及交接仍待完成。以下阶段记录按原时间保留。
+
 **2026-12-16 02:12 更新**　MACE 600 K 的两个原先入选种子在延长至 200 ps 后均未通过分块检验。[1729](../results/recheck/batch34/mace600-1729.csv) 的分块偏差超限，[2718](../results/recheck/mace600-2718.csv) 的第二块指数为 0.789，20–50 ps 主窗指数为 0.794，均低于 0.8。2718 的 10–25 ps 固定窗指数为 0.947，但不能以固定窗替换预设主窗。第三条尚在计算，即使通过也只有一个有效重复。此前共同三温的 D、Ea 和误差仅保留为历史采样情景，暂缓据此排名。当前 C3、C5、C6 回到 PARTIAL，需另有满足重复和结构要求的共同温点。保留 C4 对原始轨迹、计算方法和不确定性的核验。
 
 ## 当前 /goal 执行优先级（2026-12-16 用户更新，优先于下文旧顺序）
@@ -283,3 +285,114 @@ bash collect-zig650-late.sh evidence >>checks/zig650.evidence.finish.log 2>&1
 ### 2026-12-16 15:58 CST 第 84 批
 
 results/recheck/post82/decision84.csv 两条均暂缓，报告已重建。β 573 K MACE 1729 分块失败，已准备 configs/extension_beta573.json 和工作区 extend-beta573.sh，尚未启动。待三个种子齐全且结构审核通过后，在分析环境将对应批次 reviews.csv 复制为 results/recheck/beta573-long/parent_reviews.csv，运行 python -m scripts.validate_campaign configs/campaign_all90.json results/remaining_qc > results/recheck/beta573-long/provenance.csv。核实三条来源后从工作区运行 timeout -k 30s 4h bash extend-beta573.sh，独立收集 QC 到 results/beta573_extension_qc。548 K 3141 延长仍在运行。
+
+### 2026-12-16 16:34 CST 断线后核对及第 85 批第二版
+
+断线后核对 GPU、进程、队列与设备锁，未重复启动。results/recheck/post84/disconnect/ 留有当时的轨迹进度。85 条主轨迹对应 85 个不同目录，均已有 QC 和判读。548 K 三个种子全部延长结束，自动生成的 extension.csv 与另行重建的 verified.csv 一致。650 K 首条已启动。第 84 批报告保存在 report/summary_batch84.html。第 85 批原版六组延长保留，第二版七组，结果在 results/recheck/combined85v2/current。下一批务必使用 python -m scripts.advance_batch results/recheck/batch85 新清单 新判读 --prior-revision 2 继承七组。498 K 与 573 K 延长均待三种子齐全且结构通过后启动，按前述 573 K 方式分别执行。
+
+### 2026-12-16 17:26 CST 第 87 批
+
+results/recheck/post85/inventory87.csv 与 decision87.csv 经 advance_batch --prior-revision 2 纳入七组延长，rebuild87 已比对两套结果。主队列 CHGNet 完成，MACE 498 K 2718 计算中，后续 573 K 3141、498 K 3141。补充组 MACE 1729 判读为 pass/pass，见 results/recheck/zig650/decisions.csv。追加判读时保留该行。548 K 延长直接复算见 results/recheck/beta548-long/direct.csv。第 85 批网页已另存 report/summary_batch85.html。
+
+### 2026-12-16 17:55 CST 第 88 批
+
+results/recheck/post87/inventory88.csv 和 decision88.csv 纳入 498 K MACE 2718，88 条满长。第 88 批七组延长重建一致，results/recheck/rebuild88/coverage.csv 核对全部条件的入选种子。剩余 MACE 两条估计共 1.50 GPU 小时，650 K 余 5.37 GPU 小时，均未计等卡。17:55 只有一张卡空闲，MACE 等待，650 K CHGNet 已运行。已核实原 MACE 队列 PID 1871300 与接续 PID 4118367 同时存活，接续进程等待截止与锁释放。保留两张空闲卡的启动条件不变。
+
+### 2026-12-16 18:25 CST 复算与队列接续
+
+第 88 批已校验 88 份来源清单，见 results/recheck/post88/provenance.csv。scripts.released_msd 直接核对全部 27 条入选轨迹，188 个滞后时间检查点和 27 个主窗斜率通过。18:13 原队列退出后 MACE 限时接续至 22:13:49，CHGNet 主队列已完成。补充组 CHGNet 1729 完成，结构通过、分块失败，已追加到 results/recheck/zig650/decisions.csv。18:24 空卡两张，MACE 接续和 650 K 队列均在等待。650 K 后续需要单独评估 CHGNet 三种子延长，不能并入主 90 条。
+
+### 2026-12-16 18:25 CST 同种子敏感性与补温延长准备
+
+分析环境下创建空目录后执行 `python -m scripts.matched_initial_fit results/recheck/combined87/current 新目录` 可重建 results/recheck/paired87/{initial,matched}.csv。15 条初始动量均已复算，五温同种子 CHGNet 表观 Ea 为 0.1186 eV。650 K 两种势的方向检查见 report/zig650_uncertainty.md。72 项测试通过。
+
+650 K CHGNet 1729 分块不一致。已备 configs/extension_chg650.json 和工作区根目录 extend-chg650.sh，未启动。三个 CHGNet 种子全满长并通过结构判读后，按下节 zig650_parents --freeze 命令保留父轨迹证据。validate_campaign 针对主矩阵固定要求 90 条，不能用于九条补充组。约需 3 GPU 小时，不计空卡等待。遵守补温队列连续五次四张空闲卡要求，限时执行。先核对是否已有同名任务，保留已有文件。
+
+延长结果仅合入补充组，保留原 100 ps 表和主矩阵。18:25 节点仅两张空闲 GPU，主任务和补温任务均在等待。主接续进程 4118367 至 22:13，补温进程 2499637 至 21:13，已另排补温接续。
+
+### 2026-12-16 18:26 CST 补充组延长前的来源核验
+
+分析环境运行 `python -m scripts.zig650_parents`，已核实 CHGNet 1729，2718 和 3141 尚缺。尚未启动延长。三条均完成且结构判读通过后，核对 results/recheck/zig650/decisions.csv 并执行以下命令。补充组使用独立 QC 目录。启动前仍需核对节点、既有进程、配额与限时。
+
+```bash
+# 工作区根目录
+( source activate-umlip.sh analysis && python -m scripts.zig650_parents --freeze ) &&
+timeout -k 30s 6h bash extend-chg650.sh
+# 三个延长段均完成后
+source activate-umlip.sh analysis
+export OPENBLAS_NUM_THREADS=1
+w=results/recheck/chg650-long
+python -m scripts.collect_production_qc configs/extension_chg650.json results results/chg650_extension_qc
+python -m scripts.experiment_inventory configs/extension_chg650.json results "$w/extension.csv"
+python -m scripts.extension_review --model chgnet --temperature 650 1729 2718 3141 > "$w/halves.csv"
+python -m scripts.extension_offsets results/chg650_extension_qc/qi_zig2_650K_chgnet_*/production_qc.json > "$w/offsets.csv"
+python -m scripts.crossing_review --model chgnet --temperature 650 1729 2718 3141
+```
+
+新入口已用 CHGNet 800 K 1729 的 200 ps 真实轨迹核对，results/recheck/post88/chg800-check.csv 与原 cross1729.csv 逐字节一致。该验证仅检验续算边界分析代码，不计入 650 K 实验。
+
+### 2026-12-16 18:35 CST 补充组独立快照
+
+分析环境下执行 `python -m scripts.zig650_snapshot results/recheck/zig650/reviewed2` 已核对两条满长记录，保存独立清单、判读、来源与 QC。重新执行时指定新目录。九条齐全并全部判读后才生成 tables，正式基线可用 results/recheck/zig650/baseline。78 项测试通过。第 88 批主实验全拟合窗直接求和结果见 results/recheck/direct88。
+
+650 K 的延长组必须继续与主矩阵分开。全组判读后，依次执行以下命令，保持 baseline 与 current 可分别比较。下列第 88 批路径对应当前 LGPS 主结果，若主分析有变动则选择相应审定版本。
+
+```bash
+source activate-umlip.sh analysis
+export OPENBLAS_NUM_THREADS=1
+z=results/recheck/zig650
+w=results/recheck/chg650-long
+python -m scripts.zig650_snapshot "$z/baseline"
+python -m scripts.zig650_compare results/recheck/combined88/current/tables "$z/baseline_compare.csv" --supplement "$z/baseline/tables"
+# 仅在三个延长种子均完成并有独立 decisions.csv 后执行
+python -m scripts.extension_snapshot "$z/baseline" "$w/extension.csv" results/chg650_extension_qc "$w/decisions.csv" "$z/current"
+python -m scripts.summarize_diffusion "$z/current/inventory.csv" "$z/current/qc" "$z/current/reviews.csv" results/reference/arrhenius/published_diffusion.csv "$z/current/tables"
+python -m scripts.zig650_compare results/recheck/combined88/current/tables "$z/current_compare.csv" --supplement "$z/current/tables"
+```
+
+### 2026-12-16 18:41 CST 第 88 批复现检查
+
+从工作区根目录执行 source activate-umlip.sh analysis 后运行 bash scripts/replay_report.sh 88。独立目录 results/recheck/replay-88-0nqWi1mv 中的基线、七组延长、六份历史表、四份当前复算表及八张图均通过比对。SVG 忽略时间和生成的标识符，嵌入图像和几何数据参与比较。79 项测试通过。本次只覆盖阶段报告的核心图表，未覆盖所有交付项，不计作最终两轮独立复核。
+
+### 2026-12-16 18:45 CST 软件来源与计时核对
+
+bash project-work/migration/verify_model_assets.sh 从工作区根目录核验六份权重文件及三个安装包的许可文件。纠正 docs/sources.csv 和 docs/reuse_matrix.md 中 M3GNet 0.2.4 的旧许可标注，CHGNet 以随包全文为准。未修改归档许可或权重。scripts.hardware_runtime 重建四组单核匹配计时及六组 GPU 排程短测，结果在 results/recheck/post88/timing/hardware.csv。复现入口已增加两份计时表比对，results/recheck/replay-88-uC8DBRth 实测通过。80 项测试通过。阶段性检查不替代最终两轮独立复核。
+
+### 2026-12-16 18:47 CST 时长与滞后窗口的敏感性
+
+第 88 批共 21 条延长轨迹，逐条核对父轨迹清单和两端协议候选值，保留失败条件。以对数变化绝对值比较，16 条时长效应较大。仅作敏感性分析。在分析环境执行以下命令，新目录须为空。
+
+```bash
+out=$(mktemp -d results/recheck/duration-XXXXXXXX)
+python -m scripts.duration_window_effect results/recheck/batch88 results/recheck/combined88/current "$out/duration_window.csv"
+python -m scripts.plot_duration_window "$out/duration_window.csv" "$out/duration_window.svg"
+cmp "$out/duration_window.csv" results/recheck/post88/duration_window.csv
+```
+
+### 2026-12-16 19:09 CST 低温主队列夜间接续
+
+19:08 核实仅 GPU 2、5 空闲。主队列 PID 4118367 和证据收集 PID 4118716 在运行。剩余 β 相 573、498 K 的 MACE 3141 预计合计 1.50 GPU 小时，等卡时间已超过一小时，原队列到 22:13:49 为止。为保留此前授权的两张空卡且利用夜间可能释放的设备，另安排一次与补充队列同截止时间的有界接续。工作区根目录的 bash resume-beta-night.sh mace（PID 507193）及 bash resume-beta-night.sh evidence（PID 507194）已提交，不重复执行。检查日志 checks/remaining-mace.night.log 与 checks/remaining-evidence.night.log。计算与分析分别在 22:13:49、22:43:49 以后，确认原进程退出且锁释放才接续。原轨迹及质检均齐全时自动跳过，启动前核验 results/recheck/post88/night-inputs.sha256，使用原设备互斥与断点恢复逻辑。最晚 12 月 17 日 07:13:12 结束计算，07:43:12 结束证据收集。不涉及新种子或延长组，未占用额外 GPU。
+
+### 2026-12-16 19:13 CST 第 88 批核心复现扩展
+
+已运行 bash scripts/replay_report.sh 88，输出 results/recheck/replay-88-0k06wwpx。基线和七组延长统计一致。新增五份表逐字节一致，包括直接求和复算的 27 条轨迹与八项误差、五温种子初始动量和拟合、21 条延长轨迹的时长与窗口分解。现核对九幅 SVG 核心图。未重复运行 MD。仍未完成全部生产与最终两轮复核。
+
+### 2026-12-16 19:43 CST 用户授权启用原预留的两张卡
+
+已核实原等待子进程 401878、415961 仅有 sleep 子进程，在退出并释放原队列锁后启动新队列。主队列 577633（beta-card5.sh mace，checks/beta-card5.log）与补充队列 577634（zig-card2.sh，checks/zig-card2.log）最晚均至 12 月 17 日 07:13:12。主队列已写入 β 573 K MACE 3141 首个 500 步块。补充队列启动前 GPU 2 被其他进程占用，已设置空闲即运行。既有夜间接续等待同一队列锁，不会并发写入。保留原 CPU 质检及证据进程。恢复时先核实进程和锁，勿再次运行一次性切换脚本 start-two-cards.sh。
+
+### 2026-12-16 20:31 CST 第 89 批与补充同初态检查
+
+第 89 批七组延长在 results/recheck/post88/replay89 重建，八项误差与第 88 批逐字节一致。573 K 的三势三种子等时比较见该目录 triplets573.csv。650 K 首组三条输入与判读见 results/recheck/zig650/reviewed3，逐帧图复算见 report/zig650.md。仅一条合格，未作三势排名。
+
+573 K 三条父轨迹均为 110000 步，初始动量复算误差为零。已核对 results/recheck/beta573-long/{provenance,parent_reviews}.csv 并在 torch 环境执行 python -m scripts.extend_mace --beta573 --prepare-only，三个独立分支已保存各自父轨迹块哈希。仅准备了已有前缀，尚无新增延长步数。CPU 质检进程已启动，等待 210000 步的完成标志，最迟 12 月 17 日 07:43:12 结束。检查 collector.log 和 .collector.lock 避免重复采集。
+
+20:31:50 已提交限时 extend-beta573.sh，日志 checks/extend-beta573.log。权重校验通过，正在等待至少三张空闲卡，外层截至 12 月 17 日 07:13:12，内层计算最多 3 小时。该队列持有 results/recheck/beta573-long/queue.lock，请勿重复启动。
+
+### 2026-12-16 20:56 CST 用户明确要求本轮完成后暂停，覆盖前述延长计划
+
+本轮仅主矩阵 90 条及已排的 Qi Zig_2 650 K 九条。不要再提交 573、498、650 K 的延长实验，也不要启动完整独立复核。保留已有 21 条延长证据。20:31 提交的额外 573 K 队列仅处于等卡阶段，已确认并停止等待脚本和对应 QC 进程，保留准备文件。GPU 2、5 保持原任务，用户另授权共享 GPU 3、4，各运行 CHGNet 3141 和 M3GNet 3141，日志 checks/zig-card3.log、checks/zig-card4.log。所有任务仅至 110000 步。完成后只做必要质检和总结更新，保留未通过项。
+
+### 2026-12-16 21:27 CST 主矩阵满长
+
+主实验 90 条达到目标长度，90 个独立目录。results/recheck/post89/all_lengths.csv 与 inventory90.csv 一致。七组延长不增加种子数。results/stage90 七张表校验和通过。五温同初态对照由分析环境中 python -m scripts.beta_five_temperature results/recheck/batch90 新目录 生成，见 results/recheck/post89/fivetemps。15 组同初态比较均观察到锂、硫和磷的短时 MSD 按 MACE、CHGNet、M3GNet 依次上升，框架相干度依次下降。650 K 补充实验另列。按 20:56 交接记录仅作当前批次必要质检和汇总。

@@ -1,0 +1,10 @@
+run_id,reference_id,model,temperature_K,seed,D_cm2_s,status,numerical_status,structural_risk,structure_review,transport_review,qc,review_evidence
+qi_zig2_650K_mace_1729,qi_zig2,mace,650,1729,2.9670651638448353e-05,released_per_seed,numeric_checks_pass,False,pass,pass,results/recheck/zig650/current/qc/qi_zig2_650K_mace_1729/production_qc.json,report/zig650.md
+qi_zig2_650K_mace_2718,qi_zig2,mace,650,2718,3.0647887190683704e-05,released_per_seed,numeric_checks_pass,False,pass,pass,results/recheck/zig650/current/qc/qi_zig2_650K_mace_2718/production_qc.json,report/zig650.md
+qi_zig2_650K_mace_3141,qi_zig2,mace,650,3141,3.110574482204749e-05,released_per_seed,numeric_checks_pass,False,pass,pass,results/recheck/zig650/current/qc/qi_zig2_650K_mace_3141/production_qc.json,report/zig650.md
+qi_zig2_650K_chgnet_1729,qi_zig2,chgnet,650,1729,,inconsistent_blocks,inconsistent_blocks,False,pass,block_review,results/recheck/zig650/current/qc/qi_zig2_650K_chgnet_1729/production_qc.json,report/zig650.md
+qi_zig2_650K_chgnet_2718,qi_zig2,chgnet,650,2718,5.594443009082276e-05,released_per_seed,numeric_checks_pass,False,pass,pass,results/recheck/zig650/current/qc/qi_zig2_650K_chgnet_2718/production_qc.json,report/zig650.md
+qi_zig2_650K_chgnet_3141,qi_zig2,chgnet,650,3141,6.261988004568999e-05,released_per_seed,numeric_checks_pass,False,pass,pass,results/recheck/zig650/current/qc/qi_zig2_650K_chgnet_3141/production_qc.json,report/zig650.md
+qi_zig2_650K_m3gnet_1729,qi_zig2,m3gnet,650,1729,,structural_review_required,numeric_checks_pass,True,structure_risk,hold,results/recheck/zig650/current/qc/qi_zig2_650K_m3gnet_1729/production_qc.json,report/zig650.md
+qi_zig2_650K_m3gnet_2718,qi_zig2,m3gnet,650,2718,,structural_review_required,numeric_checks_pass,True,structure_risk,hold,results/recheck/zig650/current/qc/qi_zig2_650K_m3gnet_2718/production_qc.json,report/zig650.md
+qi_zig2_650K_m3gnet_3141,qi_zig2,m3gnet,650,3141,,inconsistent_blocks,inconsistent_blocks,True,structure_risk,hold,results/recheck/zig650/current/qc/qi_zig2_650K_m3gnet_3141/production_qc.json,report/zig650.md

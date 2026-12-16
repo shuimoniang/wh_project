@@ -1,0 +1,13 @@
+system,K,source,seed,skip_ps,spacing_fs,frames,duration_ps,raw,evidence,status
+CrySF,650,aimd,unknown,0,30,134,3.99,data/reference/crysf_lgps_650K/XDATCAR,results/pilot/crysf_lgps_650K_chgnet_1729_matched_3p99ps,pilot
+CrySF,650,mace,1729,2,30,134,3.99,results/pilot/crysf_lgps_650K_mace_1729,results/pilot/crysf_lgps_650K_mace_1729_matched_3p99ps,pilot
+CrySF,650,chgnet,1729,2,30,134,3.99,results/pilot/crysf_lgps_650K_chgnet_1729,results/pilot/crysf_lgps_650K_chgnet_1729_matched_3p99ps,pilot
+CrySF,650,m3gnet,1729,2,30,134,3.99,results/pilot/crysf_lgps_650K_m3gnet_1729,results/pilot/crysf_lgps_650K_m3gnet_1729_matched_3p99ps,pilot
+CrySF,650,aimd,unknown,0,30,334,9.99,data/reference/crysf_lgps_650K/XDATCAR,results/pilot/crysf_lgps_650K_chgnet_1729_matched_9p99ps,pilot
+CrySF,650,chgnet,1729,2,30,334,9.99,results/pilot/crysf_lgps_650K_chgnet_1729,results/pilot/crysf_lgps_650K_chgnet_1729_matched_9p99ps,pilot
+CrySF,650,m3gnet,1729,2,30,334,9.99,results/pilot/crysf_lgps_650K_m3gnet_1729,results/pilot/crysf_lgps_650K_m3gnet_1729_matched_9p99ps,pilot
+beta,598,mace,1729,10,1000,101,100,results/gpu_runs/beta_li3ps4_598K_mace_1729,results/recheck/batch90/qc/beta_li3ps4_598K_mace_1729/production_qc.json,insufficient_long_range_displacements
+beta,598,chgnet,1729,10,1000,101,100,results/gpu_runs/beta_li3ps4_598K_chgnet_1729,results/recheck/batch90/qc/beta_li3ps4_598K_chgnet_1729/production_qc.json,numeric_checks_pass
+beta,598,m3gnet,1729,10,1000,101,100,results/gpu_runs/beta_li3ps4_598K_m3gnet_1729,results/recheck/batch90/qc/beta_li3ps4_598K_m3gnet_1729/production_qc.json,numeric_checks_pass
+CrySF_order,650,aimd,unknown,0,30,330,9.87,data/reference/crysf_lgps_650K/XDATCAR,results/post_physics/order.csv,early_transient
+CrySF_order,650,m3gnet,1729,0,30,330,9.87,results/pilot/crysf_lgps_650K_m3gnet_1729,results/post_physics/order.csv,early_transient

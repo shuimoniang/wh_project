@@ -1,4 +1,5 @@
 """Plot every released common-temperature curve and audit the fit windows."""
+import argparse
 import csv
 import json
 from pathlib import Path
@@ -8,6 +9,9 @@ import numpy as np
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--out", type=Path)
+    out = parser.parse_args().out
     root = Path("results/recheck/chg700-long")
     with (root / "snapshot/tables/diffusion_results.csv").open() as stream:
         rows = list(csv.DictReader(stream))
@@ -42,8 +46,8 @@ def main():
             if j == 0:
                 ax.set_ylabel("Li MSD (Å²)")
             ax.legend(frameon=False, fontsize=8, loc="upper left")
-    fig.savefig(root / "core_msd.svg")
-    with (root / "windows.csv").open("w", newline="") as stream:
+    fig.savefig((out or root) / "core_msd.svg")
+    with ((out or root) / "windows.csv").open("w", newline="") as stream:
         writer = csv.writer(stream)
         writer.writerow("id low_ps high_ps D_cm2_s alpha max_relative_window_shift".split())
         writer.writerows(output)

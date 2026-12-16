@@ -1,4 +1,5 @@
 """Validate released common-temperature MSD and fit diagnostics directly from ULM."""
+import argparse
 import csv
 import json
 from pathlib import Path
@@ -7,6 +8,9 @@ from .direct_msd_check import verify
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--out", type=Path)
+    out = parser.parse_args().out
     root = Path("results/recheck/chg700-long")
     with (root / "snapshot/tables/diffusion_results.csv").open() as stream:
         rows = list(csv.DictReader(stream))
@@ -22,7 +26,7 @@ def main():
         output.extend(verify(qc))
     if len({r[0] for r in output}) != 14:
         raise ValueError("Expected 14 distinct accepted series")
-    with (root / "direct_msd.csv").open("w", newline="") as stream:
+    with ((out or root) / "direct_msd.csv").open("w", newline="") as stream:
         writer = csv.writer(stream)
         writer.writerow("run lag_ps origins total_A2 parallel_A2 perpendicular_A2 max_abs_error_A2 max_frame_fraction".split())
         writer.writerows(output)
