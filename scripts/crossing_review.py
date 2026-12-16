@@ -21,10 +21,13 @@ def split(xyz, lag):
 
 
 def review(seed, temperature=800, model="mace"):
-    name = f"qi_zig2_{temperature}K_{model}_{seed}"
+    cohort = "beta_li3ps4" if temperature in (498, 548, 573) else "qi_zig2"
+    name = f"{cohort}_{temperature}K_{model}_{seed}"
     run = Path("results/extensions") / name
     qc = Path("results/mace_extension_qc" if temperature in (600, 800) else f"results/mace{temperature}_extension_qc")
-    if model == "chgnet" and temperature == 800:
+    if model == "mace" and temperature in (498, 548, 573):
+        qc = Path(f"results/beta{temperature}_extension_qc")
+    elif model == "chgnet" and temperature == 800:
         qc = Path("results/chg800_extension_qc")
     elif model != "mace":
         raise ValueError((model, temperature))
@@ -49,9 +52,10 @@ def review(seed, temperature=800, model="mace"):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("seeds", type=int, nargs="+")
-    parser.add_argument("--temperature", type=int, choices=(500, 600, 700, 800), default=800)
+    parser.add_argument("--temperature", type=int, choices=(498, 500, 548, 573, 600, 700, 800), default=800)
     args = parser.parse_args()
-    with (Path(f"results/recheck/mace{args.temperature}-long") / ("cross_" + "_".join(map(str,args.seeds))+".csv")).open("w") as f:
+    group = f"beta{args.temperature}" if args.temperature in (498, 548, 573) else f"mace{args.temperature}"
+    with (Path(f"results/recheck/{group}-long") / ("cross_" + "_".join(map(str,args.seeds))+".csv")).open("w") as f:
         writer = csv.writer(f)
         writer.writerow("seed low_ps high_ps D_all D_within change_pct cross_fraction_low cross_fraction_high".split())
         for seed in args.seeds:

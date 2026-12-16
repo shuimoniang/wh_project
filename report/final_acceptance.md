@@ -1,5 +1,9 @@
 # 第 8.3 节验收记录（进行中）
 
+**第 84 批**　84/90 条满长。β 相 573 K 新增 CHGNet 3141 结构告警和 MACE 1729 分块不一致。548 K MACE 2718 延长后仍未通过分块检查，待 3141 完成后统一判读。基线和六组延长均已重建，八项误差与第 82 批逐字节一致，66 项测试通过。可运行 `python -m scripts.rebuild_snapshot 84 新目录` 复算。两轮独立复核仍待完成。
+
+**第 82 批**　82/90 条满长。M3GNet 两材料共 30 条全部完成，28 条数值通过，全部有结构告警。六组延长和基线均已重建，八项误差未变。64 项测试通过。分析环境执行 `python -m scripts.rebuild_snapshot 82 新目录` 后运行 `python -m scripts.m3_full_matrix results/recheck/batch82 新目录`。需要五温各三种子的分段表，缺失时用 `python -m scripts.beta_windows --temperature 温度 --model m3gnet 1729 2718 3141` 分别重建 498、548、573、598、648 K。
+
 **第 81 批**　81/90 条满长。LGPS 第六组延长已纳入，500 K MACE 三个种子均仅有一段满足长程位移检查。β 548、598、648 K 各九条同初态对照已重建。八项误差未变化，跨势配对 Ea 仍缺。650 K 补温等待空闲卡，接续时限见 docs/STATUS.md。分析环境复算命令如下。
 
 ```bash

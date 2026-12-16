@@ -48,7 +48,7 @@ def validate_parent(run, meta, model, temperature, seed):
 
 
 def review(seed, model="chgnet", temperature=700):
-    cohort = "beta_li3ps4" if temperature == 548 else "qi_zig2"
+    cohort = "beta_li3ps4" if temperature in (498, 548, 573) else "qi_zig2"
     name = f"{cohort}_{temperature}K_{model}_{seed}"
     run = Path("results/extensions") / name
     meta = json.loads((run/"run.json").read_text())
@@ -60,8 +60,8 @@ def review(seed, model="chgnet", temperature=700):
             raise ValueError(p)
     frame, pos = read_positions(run, "continuous", 21001)
     base = Path("results/recheck/batch41/qc" if model == "mace" and temperature == 700 else "results/recheck/qc")
-    if temperature == 548:
-        base = Path("results/recheck/batch58/qc")
+    if temperature in (498, 548, 573):
+        base = Path("results/recheck/batch58/qc" if temperature == 548 else "results/remaining_qc")
     original = json.loads((base/name/"production_qc.json").read_text())
     qc_root = Path("results/extension_qc" if model == "chgnet" else "results/mace_extension_qc")
     if model == "mace" and temperature == 700:
@@ -70,8 +70,8 @@ def review(seed, model="chgnet", temperature=700):
         qc_root = Path("results/mace500_extension_qc")
     if model == "chgnet" and temperature == 800:
         qc_root = Path("results/chg800_extension_qc")
-    if temperature == 548:
-        qc_root = Path("results/beta548_extension_qc")
+    if temperature in (498, 548, 573):
+        qc_root = Path(f"results/beta{temperature}_extension_qc")
     full = json.loads((qc_root/name/"production_qc.json").read_text())
     if Path(original["run"]) != parent or Path(full["run"]) != run:
         raise ValueError("QC path mismatch")

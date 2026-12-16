@@ -1,5 +1,7 @@
 # 固态电解质锂离子扩散 uMLIP 基准
 
+[第 84 条轨迹阶段的九张分析图](preview84/README.md) · [PDF 图册](preview84/atlas.pdf)
+
 **当前优先交付**　[离线图文报告](report/summary.html) · [Markdown 总结](report/summary.md) · [更新后的任务顺序](GOAL.md) · [详细实验记录](report/final_report.md)
  
 > GPU 迁移快照请先读 [交接文档](HANDOFF_GPU.md) 和 [续接任务](GOAL.md)。原始轨迹、权重和未提交改动随包保留。

@@ -1,0 +1,4 @@
+scenario,comparison_pair,temperature_K,status
+without_650,chgnet/mace,700/800,insufficient_common_temperatures
+without_650,chgnet/m3gnet,,insufficient_common_temperatures
+without_650,m3gnet/mace,,insufficient_common_temperatures

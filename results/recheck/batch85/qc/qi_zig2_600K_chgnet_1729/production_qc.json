@@ -1,0 +1,62 @@
+{
+  "run": "results/production/qi_zig2_600K_chgnet_1729",
+  "temperature_K": 600.0,
+  "equilibration_steps": 10000,
+  "total_steps": 110000,
+  "temperature_mean_K": 599.9608142453183,
+  "temperature_sample_sd_K": 70.31120861595733,
+  "status": "numeric_checks_pass",
+  "numeric_flags": [],
+  "candidate_D_cm2_s": 5.405925497892004e-05,
+  "block_status": "passes_within_trajectory_diagnostic",
+  "blocks": [
+    {
+      "start_frame": 1000,
+      "end_frame": 4333,
+      "D_candidate_cm2_s": 6.451002969746126e-05,
+      "log_slope": 1.040406208451175,
+      "D_c_candidate_cm2_s": 0.00010037716626410607,
+      "log_slope_c": 1.0698747405327802,
+      "D_perpendicular_candidate_cm2_s": 4.657646141413891e-05,
+      "log_slope_perpendicular": 1.0103759205991383
+    },
+    {
+      "start_frame": 4334,
+      "end_frame": 7667,
+      "D_candidate_cm2_s": 6.550277586142503e-05,
+      "log_slope": 1.1560719993490685,
+      "D_c_candidate_cm2_s": 0.00011126969434228624,
+      "log_slope_c": 1.229969752329316,
+      "D_perpendicular_candidate_cm2_s": 4.261931662099438e-05,
+      "log_slope_perpendicular": 1.07219362298471
+    },
+    {
+      "start_frame": 7668,
+      "end_frame": 11000,
+      "D_candidate_cm2_s": 5.9503054269427896e-05,
+      "log_slope": 1.0657861015389825,
+      "D_c_candidate_cm2_s": 0.00010371682485715772,
+      "log_slope_c": 1.2211711923561637,
+      "D_perpendicular_candidate_cm2_s": 3.7396168975563053e-05,
+      "log_slope_perpendicular": 0.9079541522985672
+    }
+  ],
+  "long_range_fraction_per_10ps": [
+    0.5,
+    0.55,
+    0.4,
+    0.3,
+    0.6,
+    0.3,
+    0.3,
+    0.5,
+    0.6,
+    0.25
+  ],
+  "structure_diagnostic": {
+    "stride_fs": 50.0,
+    "median_framework_coherent_ratio": 0.5739712001903153,
+    "max_persistent_shell_change_ps": 0.0,
+    "structural_risk_flag": false
+  }
+}

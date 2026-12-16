@@ -1,0 +1,4 @@
+id,segment,windows,registered_hits,shifted_windows,offsets_ge2_of_1000,min,median,max
+beta_li3ps4_548K_mace_2718,first,10,1,9,140,0,1.0,3
+beta_li3ps4_548K_mace_2718,second,10,1,9,69,0,0.0,2
+beta_li3ps4_548K_mace_2718,full,20,2,19,405,0,1.0,4

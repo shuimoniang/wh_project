@@ -1,0 +1,65 @@
+{
+  "run": "results/gpu_runs/beta_li3ps4_498K_mace_1729",
+  "temperature_K": 498.0,
+  "equilibration_steps": 10000,
+  "total_steps": 110000,
+  "temperature_mean_K": 497.17414334348217,
+  "temperature_sample_sd_K": 35.62445969680928,
+  "status": "inconsistent_blocks",
+  "numeric_flags": [
+    "inconsistent_blocks",
+    "insufficient_long_range_displacements"
+  ],
+  "candidate_D_cm2_s": 9.280905443037635e-06,
+  "block_status": "inconsistent_blocks",
+  "blocks": [
+    {
+      "start_frame": 1000,
+      "end_frame": 4333,
+      "D_candidate_cm2_s": 1.4558060071939094e-05,
+      "log_slope": 0.8721185213270402,
+      "D_c_candidate_cm2_s": 1.6720493643504897e-05,
+      "log_slope_c": 0.8709735048744891,
+      "D_perpendicular_candidate_cm2_s": 1.3476843286156194e-05,
+      "log_slope_perpendicular": 0.8728289001222123
+    },
+    {
+      "start_frame": 4334,
+      "end_frame": 7667,
+      "D_candidate_cm2_s": 8.902188627219725e-06,
+      "log_slope": 0.7246645557461235,
+      "D_c_candidate_cm2_s": 1.3581407050560985e-05,
+      "log_slope_c": 0.8563632691608165,
+      "D_perpendicular_candidate_cm2_s": 6.562579415549092e-06,
+      "log_slope_perpendicular": 0.6262722911451891
+    },
+    {
+      "start_frame": 7668,
+      "end_frame": 11000,
+      "D_candidate_cm2_s": 7.691610241856963e-06,
+      "log_slope": 0.7041206061710623,
+      "D_c_candidate_cm2_s": 1.1326001580120181e-05,
+      "log_slope_c": 0.7602659378513377,
+      "D_perpendicular_candidate_cm2_s": 5.874414572725364e-06,
+      "log_slope_perpendicular": 0.6571814997026895
+    }
+  ],
+  "long_range_fraction_per_10ps": [
+    0.0625,
+    0.08333333333333333,
+    0.08333333333333333,
+    0.10416666666666667,
+    0.020833333333333332,
+    0.020833333333333332,
+    0.0625,
+    0.0625,
+    0.10416666666666667,
+    0.020833333333333332
+  ],
+  "structure_diagnostic": {
+    "stride_fs": 50.0,
+    "median_framework_coherent_ratio": 0.6831096774785596,
+    "max_persistent_shell_change_ps": 0.0,
+    "structural_risk_flag": false
+  }
+}

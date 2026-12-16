@@ -1,0 +1,32 @@
+[
+  [
+    "chg700-long/extension.csv",
+    "results/extension_qc",
+    "chg700-long/decisions.csv"
+  ],
+  [
+    "combined38/mace600.csv",
+    "results/mace_extension_qc",
+    "combined38/decisions.csv"
+  ],
+  [
+    "mace800-long/extension.csv",
+    "results/mace_extension_qc",
+    "mace800-long/decisions.csv"
+  ],
+  [
+    "mace700-long/extension.csv",
+    "results/mace700_extension_qc",
+    "mace700-long/decisions.csv"
+  ],
+  [
+    "chg800-long/extension.csv",
+    "results/chg800_extension_qc",
+    "chg800-long/decisions.csv"
+  ],
+  [
+    "mace500-long/extension.csv",
+    "results/mace500_extension_qc",
+    "mace500-long/decisions.csv"
+  ]
+]

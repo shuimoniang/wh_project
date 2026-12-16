@@ -89,6 +89,11 @@ def advance(base, inventory, additions, groups):
         reviews.append({k: decision[k] for k in reviews[0]})
     write_csv(baseline/"reviews.csv", list(reviews[0]), reviews)
     summarize(baseline)
+    render_groups(baseline, combined, groups)
+    print(baseline, combined/"current", len(new), len(extra))
+
+
+def render_groups(baseline, combined, groups):
     combined.mkdir()
     (combined/"groups.json").write_text(json.dumps(groups, indent=2) + "\n")
     source = baseline
@@ -98,7 +103,7 @@ def advance(base, inventory, additions, groups):
         source = target
     summarize(source)
     execute("plot_production_transport", source/"tables", REFERENCE, source)
-    print(baseline, source, len(new), len(extra))
+
 
 
 if __name__ == "__main__":
@@ -107,7 +112,13 @@ if __name__ == "__main__":
     parser.add_argument("inventory", type=Path)
     parser.add_argument("additions", type=Path)
     parser.add_argument("--group", nargs=3, action="append", default=[])
+    parser.add_argument("--prior-revision", type=int, default=1)
     args = parser.parse_args()
-    prior = ROOT / args.base.name.replace("batch", "combined") / "groups.json"
+    if args.prior_revision < 1:
+        parser.error("Revision must be positive")
+    suffix = "" if args.prior_revision == 1 else f"v{args.prior_revision}"
+    prior = ROOT / (args.base.name.replace("batch", "combined") + suffix) / "groups.json"
+    if suffix and not prior.is_file():
+        parser.error("Missing prior revision")
     groups = json.loads(prior.read_text()) if prior.exists() else DEFAULT_GROUPS
     advance(args.base, args.inventory, args.additions, groups + args.group)

@@ -275,3 +275,11 @@ bash finish-zig650.sh >>checks/zig650.finish.log 2>&1
 bash collect-zig650-late.sh qc >>checks/zig650.qc.finish.log 2>&1
 bash collect-zig650-late.sh evidence >>checks/zig650.evidence.finish.log 2>&1
 ```
+
+### 2026-12-16 午后，650 K 剔除对照
+
+在分析环境运行 `python -m scripts.zig650_compare results/recheck/combined82/current/tables results/recheck/post82/without650.csv`。45 条 Qi 主轨迹中 CHGNet/MACE 共同温点仅 700、800 K，其余两对无共同温点。九条补充轨迹完成并经逐条判读、汇总后，使用届时最新主表目录及新输出路径，追加 `--supplement results/recheck/zig650/current/tables`，并列展示剔除和保留 650 K 的结果。任何候选拟合仍需核查相态与机制。66 项 CPU 测试通过。
+
+### 2026-12-16 15:58 CST 第 84 批
+
+results/recheck/post82/decision84.csv 两条均暂缓，报告已重建。β 573 K MACE 1729 分块失败，已准备 configs/extension_beta573.json 和工作区 extend-beta573.sh，尚未启动。待三个种子齐全且结构审核通过后，在分析环境将对应批次 reviews.csv 复制为 results/recheck/beta573-long/parent_reviews.csv，运行 python -m scripts.validate_campaign configs/campaign_all90.json results/remaining_qc > results/recheck/beta573-long/provenance.csv。核实三条来源后从工作区运行 timeout -k 30s 4h bash extend-beta573.sh，独立收集 QC 到 results/beta573_extension_qc。548 K 3141 延长仍在运行。

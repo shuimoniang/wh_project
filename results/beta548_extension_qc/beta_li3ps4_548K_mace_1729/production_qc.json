@@ -1,0 +1,72 @@
+{
+  "run": "results/extensions/beta_li3ps4_548K_mace_1729",
+  "temperature_K": 548,
+  "equilibration_steps": 10000,
+  "total_steps": 210000,
+  "temperature_mean_K": 549.5068186876177,
+  "temperature_sample_sd_K": 40.36231651551762,
+  "status": "numeric_checks_pass",
+  "numeric_flags": [],
+  "candidate_D_cm2_s": 2.1320682212253542e-05,
+  "block_status": "passes_within_trajectory_diagnostic",
+  "blocks": [
+    {
+      "start_frame": 1000,
+      "end_frame": 7666,
+      "D_candidate_cm2_s": 1.936083872105032e-05,
+      "log_slope": 0.8572134902933264,
+      "D_c_candidate_cm2_s": 1.8856327727042773e-05,
+      "log_slope_c": 0.772430454124654,
+      "D_perpendicular_candidate_cm2_s": 1.9613094218054108e-05,
+      "log_slope_perpendicular": 0.9051859778181165
+    },
+    {
+      "start_frame": 7667,
+      "end_frame": 14333,
+      "D_candidate_cm2_s": 1.8801599818454158e-05,
+      "log_slope": 0.8630718707208983,
+      "D_c_candidate_cm2_s": 2.3024359807870847e-05,
+      "log_slope_c": 0.8715387823745017,
+      "D_perpendicular_candidate_cm2_s": 1.6690219823745803e-05,
+      "log_slope_perpendicular": 0.8573366903922286
+    },
+    {
+      "start_frame": 14334,
+      "end_frame": 21000,
+      "D_candidate_cm2_s": 1.994867328971408e-05,
+      "log_slope": 0.8392579893902745,
+      "D_c_candidate_cm2_s": 2.079801610504507e-05,
+      "log_slope_c": 0.7610913674140144,
+      "D_perpendicular_candidate_cm2_s": 1.9524001882048613e-05,
+      "log_slope_perpendicular": 0.8880330588497937
+    }
+  ],
+  "long_range_fraction_per_10ps": [
+    0.10416666666666667,
+    0.125,
+    0.1875,
+    0.20833333333333334,
+    0.125,
+    0.125,
+    0.3125,
+    0.041666666666666664,
+    0.25,
+    0.10416666666666667,
+    0.0625,
+    0.14583333333333334,
+    0.2708333333333333,
+    0.1875,
+    0.10416666666666667,
+    0.16666666666666666,
+    0.20833333333333334,
+    0.08333333333333333,
+    0.25,
+    0.1875
+  ],
+  "structure_diagnostic": {
+    "stride_fs": 50.0,
+    "median_framework_coherent_ratio": 0.6271913958960503,
+    "max_persistent_shell_change_ps": 0.0,
+    "structural_risk_flag": false
+  }
+}

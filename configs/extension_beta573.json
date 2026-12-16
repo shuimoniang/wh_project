@@ -1,0 +1,28 @@
+{
+  "pilot_target_steps": {},
+  "models": [
+    "mace"
+  ],
+  "seeds": [
+    1729,
+    2718,
+    3141
+  ],
+  "start_step_fs": 1,
+  "equilibration_steps": 10000,
+  "production_steps": 200000,
+  "production_continuations": {
+    "beta_li3ps4_573K_mace_1729": "extensions/beta_li3ps4_573K_mace_1729",
+    "beta_li3ps4_573K_mace_2718": "extensions/beta_li3ps4_573K_mace_2718",
+    "beta_li3ps4_573K_mace_3141": "extensions/beta_li3ps4_573K_mace_3141"
+  },
+  "production_cohorts": {
+    "beta_li3ps4": {
+      "temperature_K": [
+        573
+      ],
+      "structure": "data/beta_li3ps4_cells/beta_li3ps4_{temperature}K.extxyz",
+      "reference": "prx_li3ps4"
+    }
+  }
+}

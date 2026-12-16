@@ -13,11 +13,11 @@ from .validate_campaign import validate
 def prepare(temp, seed, archive, model="mace"):
     if model not in ("mace", "chgnet") or (model == "chgnet" and temp != 800):
         raise ValueError((model, temp))
-    cohort = "beta_li3ps4" if temp == 548 else "qi_zig2"
+    cohort = "beta_li3ps4" if temp in (498, 548, 573) else "qi_zig2"
     name = f"{cohort}_{temp}K_{model}_{seed}"
     evidence = Path("results/recheck/mace700-long" if temp == 700 else "results/recheck/batch32")
-    if temp == 548:
-        evidence = Path("results/recheck/beta548-long")
+    if temp in (498, 548, 573):
+        evidence = Path(f"results/recheck/beta{temp}-long")
     if temp == 500:
         evidence = Path("results/recheck/mace500-long")
     if model == "chgnet":
@@ -28,9 +28,9 @@ def prepare(temp, seed, archive, model="mace"):
     if model == "chgnet":
         weight = None
     structure = Path("data/qi_zig2_relaxed.cif")
-    if temp == 548:
-        structure = Path("data/beta_li3ps4_cells/beta_li3ps4_548K.extxyz")
-        review = lookup(Path("results/recheck/batch58/reviews.csv"), "run_id", name)
+    if temp in (498, 548, 573):
+        structure = Path(f"data/beta_li3ps4_cells/beta_li3ps4_{temp}K.extxyz")
+        review = lookup(Path("results/recheck/batch58/reviews.csv") if temp == 548 else evidence/"parent_reviews.csv", "run_id", name)
         if review["structure_review"] != "pass" or parent.parent != Path("results/gpu_runs"):
             raise ValueError(name)
     expected = dict(model=model, temperature_K=temp, seed=seed, step_fs=1, stride=10, chunk=500,
@@ -74,6 +74,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--prepare-only", action="store_true")
     group = parser.add_mutually_exclusive_group()
+    group.add_argument("--beta498", action="store_true")
+    group.add_argument("--beta573", action="store_true")
     group.add_argument("--beta548", action="store_true")
     group.add_argument("--group500", action="store_true")
     group.add_argument("--group700", action="store_true")
@@ -86,15 +88,23 @@ if __name__ == "__main__":
         lock_path = Path("results/.mace500-extension.lock")
     if args.chg800:
         lock_path = Path("results/.chg800-extension.lock")
+    if args.beta498:
+        lock_path = Path("results/.beta498-extension.lock")
     if args.beta548:
         lock_path = Path("results/.beta548-extension.lock")
+    if args.beta573:
+        lock_path = Path("results/.beta573-extension.lock")
     with lock_path.open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         temperatures = (700,) if args.group700 else (600, 800)
         if args.group500:
             temperatures = (500,)
+        if args.beta498:
+            temperatures = (498,)
         if args.beta548:
             temperatures = (548,)
+        if args.beta573:
+            temperatures = (573,)
         for temp in ((800,) if args.chg800 else temperatures):
             jobs = [prepare(temp, s, archive, "chgnet" if args.chg800 else "mace") for s in (1729,2718,3141)]
             for job in jobs:

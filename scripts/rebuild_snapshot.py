@@ -15,9 +15,16 @@ def compare(source, frozen):
             raise ValueError(f"Mismatch in {frozen}/{name}")
 
 
-def rebuild(number, out):
+def scenario(number, revision):
+    if revision < 1:
+        raise ValueError("Revision must be positive")
+    suffix = "" if revision == 1 else f"v{revision}"
+    return ROOT / f"combined{number}{suffix}"
+
+
+def rebuild(number, out, revision=1):
     base = ROOT / f"batch{number}"
-    combined = ROOT / f"combined{number}"
+    combined = scenario(number, revision)
     if len(completed(read_csv(base/"inventory.csv"))) != number:
         raise ValueError("Unexpected completion count")
     out.mkdir(parents=True, exist_ok=False)
@@ -46,5 +53,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("number", type=int)
     parser.add_argument("out", type=Path)
+    parser.add_argument("--revision", type=int, default=1)
     args = parser.parse_args()
-    rebuild(args.number, args.out)
+    rebuild(args.number, args.out, args.revision)
