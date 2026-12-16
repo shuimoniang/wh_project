@@ -1,0 +1,6 @@
+01bfe22100139f424713cf921144e5509cbe353d67aa9fa1be9c6e1e0ed35845  migration/weights/2023-12-03-mace-128-L1_epoch-199.model
+2d9fb0ec49675f0f2466265206ebc44c6f841318f85b552e6dacb3cab994c184  migration/weights/MP-2021.2.8-EFS/checkpoint
+3d6d4bd777eb7af8efe7ccae0804ffbc58cdb9aac946db08b01e7e5f41eb70eb  migration/weights/MP-2021.2.8-EFS/m3gnet.data-00000-of-00001
+7b6cdf0924e0ba9ac8d66c2905bf49ab3365e56def73de90b154d1506cfcc6ce  migration/weights/MP-2021.2.8-EFS/m3gnet.index
+1aff67d1a07d460185d6e97286147a3e508cf323a532a70412832f374695ff72  migration/weights/MP-2021.2.8-EFS/m3gnet.json
+d14ab7c0f093efe64b60a7bcd540bca10e74fb7f46c86108a079af60524659d1  migration/weights/chgnet_0.3.0_e29f68s314m37.pth.tar

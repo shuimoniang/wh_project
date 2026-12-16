@@ -1,5 +1,25 @@
 # 当前状态
 
+**2026-12-16 02:12 更新**　MACE 600 K 的两个原先入选种子在延长至 200 ps 后均未通过分块检验。[1729](../results/recheck/batch34/mace600-1729.csv) 的分块偏差超限，[2718](../results/recheck/mace600-2718.csv) 的第二块指数为 0.789，20–50 ps 主窗指数为 0.794，均低于 0.8。2718 的 10–25 ps 固定窗指数为 0.947，但不能以固定窗替换预设主窗。第三条尚在计算，即使通过也只有一个有效重复。此前共同三温的 D、Ea 和误差仅保留为历史采样情景，暂缓据此排名。当前 C3、C5、C6 回到 PARTIAL，需另有满足重复和结构要求的共同温点。保留 C4 对原始轨迹、计算方法和不确定性的核验。
+
+## 当前 /goal 执行优先级（2026-12-16 用户更新，优先于下文旧顺序）
+
+第一阶段先跑通真实数据的完整研究流程并生成中文总结报告。保留正在运行的授权 GPU 任务，优先补齐直接影响报告的缺口。串联结构与参考、三种预训练势、MD、MSD、D、Ea、AIMD 误差、效率与结构机制分析，生成可重建的核心图表和可独立阅读的报告。在报告生成前只做数据完整性、去重和避免误报所需的基本检查。已有可靠成果直接复用。对缺失、未收敛或温区不一致的项目明确标注，不等所有重复与复核结束才出报告。
+
+第二阶段在首版总结报告交付后集中进行重复验证、敏感性分析、补充实验及两轮独立复核，更新总结、验收表与四人交接。保持第 8.3 节 C1–C7、P1–P4 的最终标准。保留原始轨迹和失败证据，不重复完整轨迹，尊重节点、配额、时限和代理限制。下文保留迁移时的详细要求与历史顺序。
+
+ 
+> 本文件为源机早期记录。2026-12-15 21:10:13 的移交状态请见 [HANDOFF_GPU.md](../HANDOFF_GPU.md) 和 [冻结清单](../results/experiment_manifest.csv)。
+
+## 2026-12-15 20:44 快照
+
+- [矩阵](../results/experiment_manifest.csv) 已提交 2,894,500 / 9,900,000 步，21 条达到 110 ps。LGPS 三温双种子 17/18，MACE 700 K 种子 1729 已完成 101,500 步。初始预算截止 21:00。剩余计划按当前 CPU 速率估计 819.4 核时，未授权扩容。此节点无可见 GPU。
+- [首批精度](../results/production_tables/benchmark_errors.csv) 已发布 MACE 600、800 K 和 CHGNet 600 K 双种子对照。CHGNet 700 K 种子分散，800 K 分块异常，M3GNet 骨架风险均保留。共同温区不足，模型 Ea 未发布。
+- 同核效率复测完成，验收通过 C1、C2、C7、P3。详见 [研究报告](../report/final_report.md)。[独立数值复查](../results/direct_msd_check.csv) 已完成首批 21 条。未完成最终两轮复核。
+
+## 早期执行记录（由历史快照保留）
+
+
 2026-12-15 · 已取得 CrySF 的 650 K LGPS 原始 AIMD 三势同构型短窗对照，并锁定 Zig_2 优先批次。600、700、800 K 的 MACE 与 CHGNet 首批正式轨迹已启动，完整验收见 `docs/acceptance_matrix.csv`。
 
 - 已完成 Qi Zig_2 弛豫构型重建、逐坐标复核和六个文献 AIMD 图点登记。数据在 `data/`，证据与复现参数见 `docs/gate_log.md`。
@@ -20,3 +40,238 @@
 - β-Li₃PS₄ 648 K 三势 1 ps 的 P–S 四邻全部保持。M3GNet 的 S 子晶格相干强度低、PS₄ 转角及畸变较大。已为释放的 CPU 排入 β-Li₃PS₄ 首批正式条件、Zig_2 CHGNet 700 K 第三种子与 900 K 首条轨迹，沿用同一截止时间。
 - 执行会话再次终止后，八核任务与正式质控已迁入本机用户级临时服务。截止仍为 21:00（Asia/Shanghai）。阶段性同晶胞单核速度图分开报告每步与每物理 ps，并保留区块四分位范围和测量限制。
 - 650 K 原始轨迹逐离子对照显示，M3GNet 两个种子的 Li 位移分布整体偏大。按各轨迹剔除位移贡献最高的五个 Li 后，两个种子的其余 Li 平均 MSD 仍约为 AIMD 的 6.6 倍。结果以 1.20 ps 短窗运动为限。
+
+## 2026-12-15 22:03 CST nf5468
+
+迁移后按 [复核记录](../report/transfer_review.md) 和 results/recheck/reviewed/ 继续。25/90 满长均有 QC，9 条可列逐种子值。configs/campaign_gpu.json 映射原有两项及新增 16 项，仅使用 production_candidate 计数。源机 700 K 1729 后续块未确认，不替代。GPU 使用本节点用户授权，保留两张空闲卡，未发现 sbatch/qsub/bsub。磁盘余约 321 GB。
+两队列从 22:02–03 运行，根目录 checks/{mace,chgnet}-production.log，results/recheck/*production*.gpu 和 *.start/*.end。GPU 生产首个快照已提交 1500 和 500 步。每 500 步原子提交。严禁并发重启。先核对进程、目录、权限及剩余预算。下列为根目录原启动命令，恢复时 timeout 必须缩短至剩余授权时间，已满长条目从参数删除，保持相同 CPU affinity 和软件环境。先在 project-work 以分析环境运行 python -m scripts.experiment_inventory configs/campaign_gpu.json results results/recheck/current-$(date +%s).csv 生成新快照并核对。
+
+```bash
+timeout -k 30s 8h bash gpu-local.sh mace 1 production 700_3141 600_3141 800_3141 900_1729 900_2718 500_1729 500_2718 900_3141 500_3141
+timeout -k 30s 9h bash gpu-local.sh chgnet 0 production 800_3141 600_3141 900_2718 500_1729 500_2718 900_3141 500_3141
+```
+
+results/recheck/budget.csv 由 python -m scripts.gpu_budget 从 gpu_inventory.csv 及两材料各四块 50 步测量生成。首块含首次求值，去掉后取三块中位，含 10 fs 采样。显存为每模型跨两材料采样峰值。剩余约 53.51 GPU 小时为按未完成步数折算，不能直接接续 CPU。若三条部分轨迹均需隔离替换，另约 1.41 GPU 小时。未计延长、重启及排队。按 24 GPU 小时复核，首批队列上限合计 17，另计诊断。无购买。C3–6、P1、P2、P4 和最终两轮仍待完成。
+
+22:08 CST。两 GPU 队列 MACE 13000、CHGNet 7500 步，自动 QC 收集器日志 results/recheck/collector.log。已核查 30 项初始状态和恢复块，25 项测试通过。25 条完整轨迹的固定窗复算及 11 个重复条件的时长敏感性见 report/transfer_review.md。优先延长 MACE 600 K 和 CHGNet 700 K，每条件三种子各增加 100 ps，按短测新增约 4.83 GPU 小时，前提是可验证连续恢复。不得在 CPU 原目录追加 CUDA 块。无有效共同三温，暂不发布模型 Ea。
+
+22:11 CST。16 个 CPU 检查点在 CUDA 重放通过。700 K CHGNet 三种子延长队列已启动，使用 MACE 所在 GPU，不额外占用空闲卡。两主队列上限 8+9 小时，延长按 4 小时额外保守记账，另计短测。根目录 checks/extend-700.log，首个检查点通过，见 results/recheck/extension-start-gpu.csv。早期 extension-start-audit.csv 的分钟估计混入 CPU 时间，已废弃。独立收集器配置 configs/extension_700.json，日志 results/recheck/extension-collector.log。独立分支的完整复制前缀不重复计入主矩阵。分支尚无 run.json 时，清单 0 表示尚未启动 CUDA 段。恢复前确认原进程已退出、预算仍足、对应 GPU 仍分配给本项目并保留两张空闲卡。根目录按原 4 小时截止时间恢复如下，若已超时须重新核准预算。
+
+```bash
+left=$((1797343853+14400-$(date +%s)))
+if ((left>0)); then timeout -k 30s "${left}s" bash extend-700.sh >>checks/extend-700.log 2>&1; fi
+```
+
+22:13 CST。32 组参考拟合及 β 相权重敏感性见 results/recheck/windows。27 项测试通过。参考 Ea 不计入模型 C5。原始表格与主拟合判据保持不变。
+
+22:16 CST。三条运行中轨迹的 5550 个 CUDA 保存帧已审计，见 report/transfer_review.md。六条 β 相 M3GNet 的固定晶位分析和几何体积分数对照已写入 report/final_report.md，数据在 results/recheck/beta_sites。结构风险未解除。
+
+22:17:12 CST。两个外层会话返回 143，但宿主进程核查确认 timeout PID 1013580、1014706 及 Python PID 1013637、1014726 仍存活，GPU 3、2 上持有显存，4、5 空闲。以宿主进程、锁和新提交块为准，不得因外层会话退出重复启动。
+
+22:19 CST。M3GNet 三项半步长敏感性诊断与 CHGNet 共用 GPU 2，原两张空闲卡保留。外层 timeout 1h，起点 1797344290。日志 ../checks/halfstep.log。确认进程终止及配额后可从根目录执行 left=$((1797344290+3600-$(date +%s))) 并仅在 left>0 时 timeout -k 30s "${left}s" bash halfstep.sh >>checks/halfstep.log 2>&1。按并发任务保守计，主队列 17h、延长 4h、诊断 1h 上限合计 22h，另计短测。半步长不纳入独立重复。归档初帧无 E/F，保留空标签；使用迁移后 CPU 和 CUDA 同坐标重算的 results/recheck/initial-*.npz。复算 900 K 的同 CPU 成对证据及后续完成的 GPU 对照用分析环境 python -m scripts.halfstep_review，先核验电子势输出及初始动量，结果随已提交块数变化。
+
+22:41 CST。全部三条 0.5 fs GPU 诊断达到 30000 步，正常结束，独立记录在 results/gpu_halfstep。results/recheck/halfstep-complete.csv 包含 900 K CPU 对照及三项跨平台对照。四组均保留低有序度。不能重复启动 halfstep.sh。
+
+22:50 CST。MACE 700 K 3141 满长并通过结构、通道和数值复核。26 条满长，新增结果见 results/recheck/mace700/tables。下一次汇总必须用 results/recheck/mace700/reviews.csv 或其后继版本，并用 configs/campaign_gpu.json 重新生成清单。保留原目录作为时间切片。MACE 三温描述性拟合命令 python -m scripts.mace_three_temperature。MACE 600 K 3141 正在计算。700 K 1729 未计入满长，源机结果仍待核实。
+
+22:53 CST。新增空闲卡后，在保留两张空闲卡前提下启动 β 648 K 两条续算，已用独立副本从 MACE 26000 和 CHGNet 47500 分支，后者排队。日志 ../checks/resume-beta.log，限时 7200 s，开始于 1797346331。仅在进程已停且额度允许时，从根目录执行 left=$((1797346331+7200-$(date +%s))) 并在 left>0 时 timeout -k 30s "${left}s" bash resume-beta.sh >> checks/resume-beta.log 2>&1。最坏预留 23 GPU 小时长任务加上 0.379 半步长及短测，保守复核线仍为 24 GPU 小时。
+
+当前唯一完整注册配置为 configs/campaign_mixed.json，在新增 CUDA run.json 前保持父目录计数，之后切换到通过逐文件验证的分支。原 configs/campaign_gpu.json 仅保留此前快照用途。原收集器仅收集纯 GPU 新种子与原始 CPU 满长条目。β 续算使用 configs/beta_resume.json 独立收集器与 results/beta_resume_qc，确认完成和来源后再合并至新 QC 快照。当前 reviews 基线 results/recheck/mace700/reviews.csv。scripts.validate_campaign 检查设备切换链条，scripts.audit_boundary 对比两侧 2 ps。28 项单测通过。
+
+23:13 CST。27 条满长均已自动 QC，五项 D 误差，11 条逐种子值。当前基线为 results/recheck/chg800/reviews.csv、configs/campaign_mixed.json，合并时检查 results/beta_resume_qc。CHGNet 800 K 3141 合格，1729 的失败仍保留。MACE 和 CHGNet 当前均在 600 K 3141，β 相 MACE 648 K 续算和 700 K CHGNet 延长正在运行。
+
+2026-12-16 00:53 CST。32 条满长全部 QC，当前基线 results/recheck/batch32/{inventory.csv,qc,reviews.csv,tables}，configs/campaign_mixed.json。两条 β 648 K 续算完成并独立 QC，已合并。CHGNet 700 K 2718 延长后合并分块通过，20–50 ps 候选 6.121×10⁻⁵，原首段仍分块失败。3141 尚在运行，不合并放行。MACE 延长分支使用 configs/extension_mace.json，质量控制 results/mace_extension_qc，根目录日志 checks/extend-mace.log。仅在确认任务已停、至少三卡空闲且剩余配额充足时，用 left=$((1797353476+17100-$(date +%s))) 并在 left>0 时 timeout -k 30s "${left}s" bash extend-mace.sh >>checks/extend-mace.log 2>&1。尚无额外授权，按 24 物理 GPU 小时复核。
+
+01:15 CST。第 33 条 MACE 900 K 1729 达到 110000 步，数值分块与结构均有警报。10 fs 复核见 report/transfer_review.md。32 项单元测试通过。scripts.extension_review 兼容 600/800 K MACE（--model mace --temperature 600 或 800）；CHGNet 2718 复算与旧文件逐字节相同。新场景须保留 100 ps 表，延长三种子独立审核后方能生成新汇总。
+
+2026-12-16 01:40 CST。首版 report/summary.md 固定 batch34。第二阶段已启动 β 648 K MACE 2718、3141 顺序补算，独占一张此前空闲卡，保留两张。根目录启动命令 timeout 7200 bash beta648.sh mace 0 beta648，日志 checks/beta648.log。全局清单使用 configs/campaign_beta648.json，新增两条的 QC 任务使用 configs/beta648_pair.json 和 results/beta648_qc，结果未计入首版。不得在作业仍存活时重启。
+
+2026-12-16 第二阶段增补。见 report/chg700-long.md 和 results/recheck/chg700-long/snapshot/tables。仅 CHGNet 700 K 改用 200 ps 后，共同 600/700/800 K 的 Ea 为 CHGNet 0.1011、MACE 0.1904、Qi 0.1900 eV。保留 batch34 等长基线、2718 前半异常及种子敏感性，暂不升级整体验收。
+
+2026-12-16 01:54 CST。600 K 半步长诊断已完成，根目录 halfstep600.sh 不要重复执行。results/recheck/halfstep-core.csv 三个温点各有两种设置。results/recheck/sulfur_registry34.csv 从 23 条等长轨迹得到，保留未通过种子。复算命令见 report/summary.md。
+
+2026-12-16 01:55 CST。β-MACE 648 K 之后排入 598 和 548 K，按种子 1729、2718、3141 交替温度。两温均有零应变参考，预计 4.46 GPU 小时、约 0.65 GiB。仅当 648 K 3141 满长且有三张空闲卡时取其中一张，7 小时含等待。日志 ../checks/beta-lower.log。全局清单 configs/campaign_beta3T.json；两温 QC 从 configs/beta_lower.json 收到 results/beta_lower_qc。确认原进程已停且仍在时间范围内，从工作区根目录恢复
+```bash
+left=$(( $(cat checks/beta-lower.start) + 25200 - $(date +%s) ))
+if (( left > 0 )); then timeout -k 30s "${left}s" bash beta-lower.sh >>checks/beta-lower.log 2>&1; fi
+source activate-umlip.sh analysis
+python -m scripts.collect_production_qc configs/beta_lower.json results results/beta_lower_qc
+```
+
+2026-12-16 02:26 CST。核对 timeout 进程与 GPU，0–3 正在运行，4、5 空闲。以最近每 500 步耗时和剩余步数线性估算，不含环境切换与排队，未计作已完成。MACE LGPS 约 37 万步需 2.4 h，剩余限时约 3.6 h。CHGNet LGPS 约 35 万步需 3.5 h，剩余约 4.6 h。MACE 600/800 K 延长约 36 万步需 2.5 h，剩余约 3.2 h。β 648 K 剩约 10.3 万步需 0.7 h，剩余约 1.2 h。随后 β 598/548 K 六条需约 4.5 h，含等待剩余约 6.5 h。工作区 checks 日志持续写入。β 几何分解和方法限制见 report/beta648.md，当前基线 batch36。
+
+2026-12-16 02:28 CST。首版与后续追加记录保存在 report/summary_batch36_history.md，当前报告以 report/summary.md 为准。从项目目录执行 python3 -m scripts.export_summary（系统 Python 的 markdown-it-py 4.0.0）将四张 SVG 内嵌到 report/summary.html。原始表和附录沿用项目相对路径。
+
+2026-12-16 02:54 CST。最新结果目录 results/recheck/combined38/current，batch38 等长清单叠加 CHGNet 700 和 MACE 600 两个完整三种子延长组。后者仅 3141 通过，当前误差表六项，正式配对 Ea 表仅表头。复算见 report/mace600.md。MACE 800 K 1729 延长正在计算。后续应在新主轨迹清单上重新应用既有完整延长组。
+
+2026-12-16 02:55 CST。第二阶段 β 548/598/648 K 补齐三势主矩阵。以 configs/campaign_beta_models.json 为最新全局清单。configs/beta_follow_{0,1}.txt 共 13 项，已与 results/recheck/beta-follow-start.csv 的 90 项对照，恰为该温区 8 条 CHGNet 和 5 条 M3GNet 未启动条目。原有 MACE 队列不变。两组等待本次 nf5468 运行的 MACE 主队列和延长队列各自结束，并仅在至少三张空闲卡时取一张，组间设备锁互斥。每组限时 10 h 含等待，开始 1797360931，预计实际占用 7.19 和 6.66 GPU h。每 500 步存档。完成时写入 results/beta_follow_qc，需另做科学判读。只在同一节点原队列已停、仍有剩余时间时，从工作区根目录按实际中断的组号恢复。两组日志 checks/beta-follow-{0,1}.log。新节点不能复用等待标识。
+
+```bash
+group=0
+left=$(( $(cat checks/beta-follow.start) + 36000 - $(date +%s) ))
+if (( left > 0 )); then timeout -k 30s "${left}s" bash beta-follow.sh "$group" >>"checks/beta-follow-$group.log" 2>&1; fi
+```
+
+03:10 CST。β 648 K MACE 3141 满长，结构风险，三条仅一条通过。batch39 为等长清单，combined39/current 计入两个已完成延长组。仍有六项成组对照，没有共同 Ea。β 598 K MACE 1729 已实际写入检查点。后续新增 GPU 任务使用 configs/campaign_beta_models.json。
+
+03:15 CST 全矩阵。最新主配置 configs/campaign_all90.json。新机未提供 SOURCE 挂载，源机是否另有新增块未知。700 K MACE 1729 从 pilot/qi_zig2_700K_mace_1729_rust 第 105500 步重放通过，在 gpu_runs/qi_zig2_700K_mace_1729 独立副本续算。严禁拼接源机后续或重复计数。900 K M3GNet 1729 已核对 pilot 归档 181 文件并通过 GPU 重放，见 results/recheck/replay-m3gnet900.csv，切换点 30000 步，排队时只补 80000 步。
+
+M3GNet 13 条等待 CHGNet 主队列结束，预计 5.63 GPU 小时，任务表 configs/m3_pending.txt，结果 results/m3_pending_qc。β 498、573 K 各三条 MACE、CHGNet 分别等待 M3GNet 队列和 β 548/598 K 队列末项 QC，约 4.46 和 8.43 GPU 小时，清单 configs/remaining_{mace,chgnet}.txt，结果 results/remaining_qc。接续时再选空闲卡，每任务独占单卡并留两张。等待也计入 10 h 和 15 h 外层限时。以下仅用于在当前节点确认对应进程已结束后按原时限恢复。按需要单独执行对应命令。
+
+```bash
+left=$(( $(cat checks/m3-pending.start) + 36000 - $(date +%s) ))
+if (( left > 0 )); then timeout -k 30s "${left}s" bash m3-pending.sh >>checks/m3-pending.log 2>&1; fi
+model=chgnet
+left=$(( $(cat checks/beta-remaining.start) + 54000 - $(date +%s) ))
+if (( left > 0 )); then timeout -k 30s "${left}s" bash beta-remaining.sh "$model" >>"checks/remaining-$model.log" 2>&1; fi
+```
+
+03:18 CST。batch40 计入 700 K MACE 1729 与 900 K M3GNet 的 30000 步归档前缀。前者补齐 4500 步后分块不一致，后者等待 GPU 队列。combined40/current 合并既有两组延长，六项误差不变。新机不再重启 700 K MACE 1729 主轨迹。下一步检查 500 K 第二种子和 800 K 延长组。
+
+03:27 CST。batch41 纳入 LGPS 500 K MACE 2718，数值未通过，combined41/current 的六项误差不变。用 scripts.advance_batch 传入上个 batch 目录、新冻结清单和逐条判读 CSV（格式见 results/recheck/low500/decision41.csv）。已纳入的延长组由上次 combined 目录内 groups.json 继承。新增经判读的三种子延长组可用 --group 参数依次给出相对 results/recheck 的清单、相对项目根的 QC 目录、相对 results/recheck 的判读文件。不要复用已有批次输出。
+
+700 K MACE 三条已建立独立 110000 步副本。1729 为混合设备前缀。根目录 extend-mace700.sh 队列等待，限时含等待 12h，实际计算最多 3h。QC 为 results/mace700_extension_qc。原进程确认终止且仍在限时内方可恢复。完成后再复算。
+```bash
+left=$(( $(cat checks/extend-mace700.start) + 43200 - $(date +%s) ))
+if (( left > 0 )); then timeout -k 45s "${left}s" bash extend-mace700.sh >>checks/extend-mace700.log 2>&1; fi
+source activate-umlip.sh analysis
+python -m scripts.collect_production_qc configs/extension_mace700.json results results/mace700_extension_qc
+python -m scripts.extension_review --model mace --temperature 700 1729 2718 3141
+```
+
+03:45 CST。batch42，combined42/current。500 K CHGNet 两个独立重复均通过，成组误差增加至七项。两模型共同温度仍为 700/800 K。results/recheck/combined42/chg_temperature.csv 只用于五温单模型敏感性。MACE 800 K 种子 1729 合并通过，后半段分块不足，详见 report/mace800.md。未将其与 100 ps 种子混算。
+
+03:57 CST。batch43 及 combined43/current 合并 β 598 K MACE 1729，单项长程位移不足，事后扫描不能替代原判定。report/beta598.md 记录 1000 种起点。七项误差与 combined42 一致，五温 CHGNet 敏感性图仍引用 combined42。β 548 K 已写入首批检查点。
+
+### 2026-12-16 04:23 nf5468
+
+CHGNet 800 K 三个种子结构通过，1729 分块超限。按协议统一延至 200 ps。父清单在 results/recheck/chg800-long/provenance.csv，两个 CPU 父段已核对回放记录，3141 为 CUDA。已复制并逐文件核对三个 110000 步前缀。等待 MACE 700 K 最后一条 QC 及至少三张空闲卡，选第三张起可锁定的卡。估计需约 3.3 GPU 小时，实际执行限 5 小时，含等待限 17 小时。仅在确认原进程终止且未完成后从工作区根目录恢复，使用原分支。
+
+```bash
+timeout -k 45s 17h bash extend-chg800.sh >>checks/extend-chg800.log 2>&1
+source activate-umlip.sh analysis
+OPENBLAS_NUM_THREADS=1 python -m scripts.collect_production_qc configs/extension_chg800.json results results/chg800_extension_qc --deadline $(($(date +%s)+63000))
+python -m scripts.extension_review --model chgnet --temperature 800 1729 2718 3141
+```
+
+### 2026-12-16 05:00 nf5468
+
+LGPS MACE 500 K 的 1729、2718、3141 均通过结构检查，但分块或主窗和长程位移不足。已核对并复制三条 110000 步轨迹至独立分支，见 results/recheck/mace500-long/provenance.csv。等待 CHGNet 800 K 延长 3141 QC 且至少三张空卡，保留前两张。预计约 2.2 GPU 小时，限 3 小时，含等待 21 小时。仅确认旧进程结束且尚有缺口后从工作区根目录恢复。原轨迹不改。
+
+```bash
+timeout -k 45s 21h bash extend-mace500.sh >>checks/extend-mace500.log 2>&1
+source activate-umlip.sh analysis
+OPENBLAS_NUM_THREADS=1 python -m scripts.collect_production_qc configs/extension_mace500.json results results/mace500_extension_qc --deadline $(($(date +%s)+77400))
+python -m scripts.extension_review --model mace --temperature 500 1729 2718 3141
+```
+
+### 2026-12-16 05:09:55 CST 排程复查
+
+nf5468 的外层 timeout 进程和四条计算进程均在，0、3 空闲。第 47 批后的 [剩余任务表](../results/recheck/queue47/budget.csv)按已提交的块核算 43 条主轨迹和 9 条已排队延长分支，合计约 61.74 GPU 小时。延长分支只计新增步，M3GNet 900 K 1729 扣除归档 30000 步。按材料和模型取正在运行的对应轨迹最近 12 块单步时间中位数，M3GNet 暂用 200 步试跑去掉首块的三块中位数。不含等待、分析或尚未决定的延长。若四卡持续工作且速度不变，约需 15.4 小时，实际受依赖和限时影响。
+
+|队列|剩余 GPU 小时|运行限制与风险|
+|---|---:|---|
+|LGPS CHGNet|1.27|至 07:03，结束后放行 M3GNet|
+|β MACE 548/598|3.47|至 08:55，余量小，末项质控影响后续 CHGNet|
+|β follow 0、1|11.17、10.86|均至 12:55，即使立即运行也有缺口|
+|M3GNet pending|5.63|至 13:12，受 LGPS 和争卡影响|
+|β remaining CHGNet、MACE|14.73、5.86|至 18:13，CHGNet 预计超时，MACE 依赖 M3GNet 末项质控|
+|MACE 700、CHGNet 800、MACE 500 延长|2.36、3.94、2.46|各自实际运行限 3、5、3 小时，后两组还需前组末项质控|
+
+沿用上文各队列的截止时间和恢复命令，不以预测代替实际终止状态。若末项未通过或未产生 QC，核对对应进程和日志后处理依赖。新快照与 CPU 证据收集可按下列命令分别执行。后者使用冻结的第 47 批待办表，限时至当日 18:33，持有独占锁。只在原收集进程已退出且剩余时间充足时恢复。检查 evidence.log 中的失败条目，保留失败证据。脚本不自动写审核结论，不占 GPU。
+
+```bash
+source activate-umlip.sh analysis
+out=$(mktemp -d results/recheck/estimate.XXXXXX)
+python -m scripts.queue_budget "$out"
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' python -u -m scripts.pending_evidence results/recheck/queue47 1797417229 >>results/recheck/queue47/evidence.log 2>&1
+```
+
+### 2026-12-16 05:13 CST 额外温点
+
+详见 docs/protocol.md 末节。已核对 Zig_2 650 K 的独立读图来源。原 32 个温度组合逐项保持，额外 26 个含该温点的组合单列。9 条独立任务均从零开始，原矩阵无重叠。启动前清单、输入散列与质控日志在 results/recheck/zig650。GPU 队列从 1797369192 起限 16 小时含等待，检查 checks/zig650.log 和实际进程，CPU 收集另留半小时。此前 61.74 GPU 小时的估算未含本补充。仅同节点确认对应进程退出、有未完成项且未到期才分别恢复。
+
+```bash
+start=$(cat checks/zig650.start)
+left=$((start + 57600 - $(date +%s)))
+if (( left > 0 )); then timeout -k 30s "${left}s" bash zig650.sh >>checks/zig650.log 2>&1; fi
+source activate-umlip.sh analysis
+OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' python -u -m scripts.collect_production_qc configs/zig650.json results results/zig650_qc --deadline "$((start+59400))" >>results/recheck/zig650/collector.log 2>&1
+```
+
+### 2026-12-16 08:01 CST 第 58 批
+
+主轨迹达到目标 58/90，四组延长结果独立覆盖。三份重建表 m3_order.csv、matched_motion.csv、geometry598.csv 与原表逐字节一致，输出在 results/recheck/check58。见 report/summary.html 与 report/team_handoff.md。β 548 K MACE 三条原轨迹已校验并隔离复制，等待 LGPS 500 K MACE 延长组末条质控落盘且至少三卡空闲后使用一卡补 300000 步，预计约 2.1 卡时。外层 18 小时含排队，内层 3 小时，质控另留半小时。初始清单 initial.csv 在生成延长分支运行清单前显示未启动，已有父轨迹 110000 步。start.csv 为首次配置缺字段的失败记录。
+
+只在原任务已退出且未完成时从工作区根目录恢复。两个终端共用原始截止时间。
+
+```bash
+start=$(cat checks/extend-beta548.start)
+left=$((start+64800-$(date +%s)))
+if (( left > 0 )); then timeout -k 45s "${left}s" bash extend-beta548.sh >>checks/extend-beta548.log 2>&1; fi
+```
+
+```bash
+start=$(cat checks/extend-beta548.start)
+source activate-umlip.sh analysis
+OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' python -u -m scripts.collect_production_qc configs/extension_beta548.json results results/beta548_extension_qc --deadline "$((start+66600))" >>results/recheck/beta548-long/collector.log 2>&1
+```
+
+三份质控齐备后，在分析环境执行
+```bash
+OPENBLAS_NUM_THREADS=1 python -m scripts.extension_review --model mace --temperature 548 1729 2718 3141
+```
+
+### 08:02:47 CST 剩余工作量
+
+分析环境执行 `python -m scripts.queue_budget 新建空目录 --expanded`。本次 [逐条估计](../results/recheck/check58/budget.csv)用同材料同模型 GPU 轨迹末 12 个已提交块的每步中位耗时。剩余 32 条主轨迹、9 条延长和 9 条补温合计约 42.25 GPU 小时，未含等待、加载、质控。补温不占主矩阵名额。更新后 54 项测试通过。
+
+β follow 0/1 各需约 5.50/5.32 GPU 小时，距离原 12:55 时限约 4.88 小时。两组末项 β 648 K CHGNet 3141、548 K CHGNet 3141 有截断风险。剩余 β CHGNet 组自身需 9.20 GPU 小时，若仍等待超过约 1 小时，也有超过原 18:13 时限的风险。先保留原进程与限时，终止后查实际连续块及进程再决定补算。M3GNet 约 4.22 GPU 小时，距原时限约 5.17 小时。延长 CHGNet 800、MACE 500、β 548 分别约 2.72、1.98、2.05 GPU 小时。650 K 补温另需约 6.75 GPU 小时，取决于空闲卡。现有 queue47 采集器仍只使用原 43 条主任务清单。
+
+08:17 CST。第 59、60 批均已用 rebuild_snapshot 重建匹配。第 60 批误差表与第 58 批逐字节一致。β 573 K CHGNet 1729 已开始，M3GNet 队列仍存活并等待空闲卡，预计结束时间随排队推迟。第 60 批冻结时的 3 条部分完成与 27 条待启动以 inventory60.csv 为准。
+
+### 08:48 CST 补温证据与后续质控
+
+第 60 批后估算清单 results/recheck/forecast60/budget.csv 含 30 条未完主轨迹、8 条延长、9 条补温，合计约 39.2 GPU 小时。650 K 补温清单与 before.csv 的九条一一核对。主矩阵仍由 queue47 进程独立收集。新增补温证据目录 results/recheck/forecast60/zig650/evidence，按运行 ID 收集单轨迹 MSD、初速度、局部结构、通道、位移分段与换邻记录，不自动发布 D。60 项测试通过。仅在采集进程退出且仍有时间时恢复，时限为补温原始启动后 17 小时，含质控及 CPU 分析。命令从工作区根目录执行。
+
+```bash
+start=$(cat checks/zig650.start)
+source activate-umlip.sh analysis
+w=results/recheck/forecast60
+OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' python -u -m scripts.pending_evidence "$w" "$((start+61200))" --supplemental >>"$w/zig650.log" 2>&1
+```
+
+CHGNet 800 K 另两条按 report/chg800-long.md 的命令自动收集到 results/recheck/chg800-long，需判读后再合并。
+
+### 11:03 CST 主队列到期接续
+
+nf5468 上核对三条外层进程 1807671、1807672、1868724。按 results/recheck/post67/budget.csv 的实测块速，11:01 时两条 β follow 与 M3GNet 队列分别还需 2.41、3.26、2.79 GPU 小时，超过剩余墙钟约 0.5、1.4、0.6 小时，尚未计入争卡。三条原时限不变。用户授权本节点留两卡，故为同一矩阵另排一次限时收尾，各自只在原截止后、原 PID 已退出、队列锁可用、末项质控尚未落盘时才从连续块接续。β follow 的绝对停止时间为 16:55:31，M3GNet 为 17:12:54，均包含等待。原任务约束、权重校验、卡锁及留两张规则继续生效。处于准备阶段的临时块不计数。每队列启动时冻结一次完整清单，保持所有原轨迹及失败证据。已核对三条等待日志 checks/*.finish.log。若原进程异常停止，先查原因，只有确认收尾进程也已结束且仍在时限内，才可从根目录按对应队列使用下列命令恢复，不刷新时限。
+
+```bash
+bash finish-lanes.sh beta-follow-0 >>checks/beta-follow-0.finish.log 2>&1
+bash finish-lanes.sh beta-follow-1 >>checks/beta-follow-1.finish.log 2>&1
+bash finish-lanes.sh m3-pending >>checks/m3-pending.finish.log 2>&1
+```
+
+### 13:16 CST 接续结果
+
+核对 checks/m3-pending.finish.log 首个提交块为 107500–108000，与旧日志最后一个完整块连续，498 K M3GNet 3141 已完成并收录于第 77 批。checks/beta-follow-0.finish.log 首块为 23500–24000，648 K CHGNet 3141 继续运行。另一队列的 548 K CHGNet 3141 原先尚未启动，首块从零开始。第 77 批剩余预算约 21.43 GPU 小时，其中 650 K 约 6.75 小时，需额外空闲卡。MACE 500 K 的两个已延长种子均未通过长程门槛。500 K 已无法凑齐两个合格种子，等待第三条记录后按协议整组入表。
+
+### 14:29 CST 第 81 批
+
+LGPS 500 K MACE 三个种子均完成 200 ps，均仅 1/20 段达到长程位移门槛。第 81 批加入第六个延长组，八项成组误差不变。β 已完成 36/45 条基线。剩余估计见 results/recheck/rebuild81/budget.csv。
+
+nf5468 的两条低温队列已于 13:17 核对，原外层进程 1871299、1871300，至 18:13:49。MACE 必须等待 β 573 K M3GNet 末项，六条预计约 4.51 GPU 小时，扣除等待不足以完成。已安排一次接续，先等待原 PID 退出及锁释放，完整条目自动跳过，两组均最迟 22:13:49 停。主矩阵证据采集器接续至 22:43:49。仅当对应接续进程已退出且仍在时限内，从工作区根目录恢复。
+
+```bash
+bash finish-remaining.sh remaining-mace >>checks/remaining-mace.finish.log 2>&1
+bash finish-remaining.sh remaining-chgnet >>checks/remaining-chgnet.finish.log 2>&1
+```
+
+650 K 原 16 小时队列 2499637 仍在等待，至 21:13:12。14:28 尚无启动轨迹，剩余约 6.75 小时，实测计算已需 6.75 GPU 小时，另需至少 18 分钟验证空闲卡及模型加载时间。根据现有节点授权另安排一次有界接续，限 10 小时含等待，最迟 12 月 17 日 07:13:12 结束该计算队列，QC 和证据分别至 07:43、08:13。原队列不变。新任务必须在原 PID 已退出、队列锁释放且原时限结束后才读取连续块清单。仍用原 zig650.sh，每条检查五次至少四卡空闲，保留原模型、种子、参考哈希与原判据。只对未完成任务续算。若已退出且仍有剩余时间，可按需单独恢复。
+
+```bash
+bash finish-zig650.sh >>checks/zig650.finish.log 2>&1
+bash collect-zig650-late.sh qc >>checks/zig650.qc.finish.log 2>&1
+bash collect-zig650-late.sh evidence >>checks/zig650.evidence.finish.log 2>&1
+```

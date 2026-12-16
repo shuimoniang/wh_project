@@ -1,0 +1,20 @@
+[
+  {
+    "id": "qi_zig2_700K_mace_2718",
+    "risk": false,
+    "numeric": "numeric_checks_pass",
+    "candidate_90_cm2_s": 3.5180659161776084e-05,
+    "log_slope_90": 0.9527831448348798,
+    "candidate_100_cm2_s": 3.5007357142033915e-05,
+    "log_slope_100": 0.9570907560521025
+  },
+  {
+    "id": "qi_zig2_700K_mace_3141",
+    "risk": false,
+    "numeric": "numeric_checks_pass",
+    "candidate_90_cm2_s": 3.088299892876952e-05,
+    "log_slope_90": 0.88991263905724,
+    "candidate_100_cm2_s": 2.9788886905524113e-05,
+    "log_slope_100": 0.8620616748147363
+  }
+]

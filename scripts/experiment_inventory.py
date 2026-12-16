@@ -35,6 +35,9 @@ def production_runs(campaign, results):
             identifier = f"{cohort}_{temp}K_{model}_{seed}"
             original = campaign.get("production_continuations", {}).get(identifier)
             run = results / original if original else results / "production" / identifier
+            prefix = campaign.get("migrated_prefixes", {}).get(identifier)
+            if prefix and not (run / "run.json").exists():
+                run = results / prefix["parent"]
             yield identifier, setup, temp, model, seed, run
 
 

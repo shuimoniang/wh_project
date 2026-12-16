@@ -1,0 +1,11 @@
+Tue Dec 15 21:57:42 CST 2026
+nf5468
+index, name, driver_version, memory.used [MiB], utilization.gpu [%]
+0, NVIDIA GeForce RTX 4090, 580.105.08, 10039 MiB, 7 %
+1, NVIDIA GeForce RTX 4090, 580.105.08, 9865 MiB, 0 %
+2, NVIDIA GeForce RTX 4090, 580.105.08, 0 MiB, 0 %
+3, NVIDIA GeForce RTX 4090, 580.105.08, 0 MiB, 0 %
+4, NVIDIA GeForce RTX 4090, 580.105.08, 0 MiB, 0 %
+5, NVIDIA GeForce RTX 4090, 580.105.08, 0 MiB, 0 %
+6, NVIDIA GeForce RTX 4090, 580.105.08, 42319 MiB, 0 %
+7, NVIDIA GeForce RTX 4090, 580.105.08, 45109 MiB, 0 %

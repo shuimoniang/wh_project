@@ -1,0 +1,3 @@
+li_index,site_from,site_to,cell_dx,cell_dy,cell_dz,depart_ps,arrive_ps,abs_displacement_c_A,displacement_ab_A
+14,50,46,-1,1,0,55.98,56.26,0.7722599999999993,3.7677952557452183
+47,63,16,0,0,0,4.73,5.01,2.7788699999999995,1.8838976278726083

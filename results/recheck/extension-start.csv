@@ -1,0 +1,4 @@
+run_id,stage,reference_id,temperature_K,model,seed,structure,step_fs,equilibration_steps,target_total_steps,checkpoint_steps,state,run_manifest
+qi_zig2_700K_chgnet_1729,production_candidate,qi_zig2,700,chgnet,1729,data/qi_zig2_relaxed.cif,1,10000,210000,110500,checkpointed_partial,results/extensions/qi_zig2_700K_chgnet_1729/run.json
+qi_zig2_700K_chgnet_2718,production_candidate,qi_zig2,700,chgnet,2718,data/qi_zig2_relaxed.cif,1,10000,210000,0,planned_unstarted,
+qi_zig2_700K_chgnet_3141,production_candidate,qi_zig2,700,chgnet,3141,data/qi_zig2_relaxed.cif,1,10000,210000,0,planned_unstarted,

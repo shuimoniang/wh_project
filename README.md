@@ -1,5 +1,9 @@
 # 固态电解质锂离子扩散 uMLIP 基准
 
+**当前优先交付**　[离线图文报告](report/summary.html) · [Markdown 总结](report/summary.md) · [更新后的任务顺序](GOAL.md) · [详细实验记录](report/final_report.md)
+ 
+> GPU 迁移快照请先读 [交接文档](HANDOFF_GPU.md) 和 [续接任务](GOAL.md)。原始轨迹、权重和未提交改动随包保留。
+
 这是「人工智能与材料」课程项目，比较零样本 MACE-MP-0、CHGNet、M3GNet 与 AIMD 的 Li 示踪扩散、结构保持与计算效率。目标和完整验收标准见 [GOAL_final.md](docs/GOAL_final.md)。实验进度和验收状态见下方索引。
 
 | 内容 | 入口 |
@@ -60,4 +64,8 @@ echo "06e99d4454aa2a8641982f6de20bc2bfad9232f62f3ec78416283f814384b7e8  $crysf_d
 
 仓库保留实验清单、CSV 表格、SVG 图、JSON 分析与运行配置、日志及短测和计时样本。可从 [正式汇总表](results/production_tables/)、[质控结果](results/production_qc/)、[预实验图](results/pilot/figures/) 和 [参考结果](results/reference/) 开始查看。
 
-长预实验和正式模拟的 `results/pilot/*/chunk-*/`、`results/production/*/chunk-*/` 合计接近 1 GiB，原始轨迹与恒温器检查点保存在集群项目目录。同一批历史轨迹需从集群原目录复制对应的完整运行目录。重新模拟及分析请参考 [预实验命令](docs/pilot_reproduction.md)、[正式运行与质控命令](docs/production_reproduction.md) 和 [实验清单](results/experiment_manifest.csv)。说明中记录的 `/tmp` 环境、解释器路径和 CPU 绑定需按运行机器调整。运行锁、临时分段和 Python 缓存由运行环境生成。
+长预实验和正式模拟的 `results/pilot/*/chunk-*/`、`results/production/*/chunk-*/` 随计算持续增长，原始轨迹与恒温器检查点保存在集群项目目录。同一批历史轨迹需从集群原目录复制对应的完整运行目录。重新模拟及分析请参考 [预实验命令](docs/pilot_reproduction.md)、[正式运行与质控命令](docs/production_reproduction.md) 和 [实验清单](results/experiment_manifest.csv)。说明中记录的 `/tmp` 环境、解释器路径和 CPU 绑定需按运行机器调整。运行锁、临时分段和 Python 缓存由运行环境生成。
+
+### 模拟原始数据完整性
+
+[断点文件索引](results/trajectory_archive.sha256) 按 [清单](results/experiment_manifest.csv) 对同一目录去重，涵盖正式与预实验共用的轨迹、每块统计、恒温器和运行配置。完整原始文件保存在本项目所在计算节点，克隆仓库后需另行取得忽略的长轨迹。索引不提供外部下载，也不含受许可约束的 VASP 赝势或模型文件。持有原始数据时在项目根目录执行 `sha256sum --quiet -c results/trajectory_archive.sha256`。更新清单时应同步运行 `python3 -m scripts.index_trajectory_archive results/experiment_manifest.csv results/trajectory_archive.sha256`。请在更新前核验旧索引，索引自身不代替备份。

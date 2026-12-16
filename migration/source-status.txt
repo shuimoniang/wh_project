@@ -1,0 +1,89 @@
+ M .gitignore
+ M README.md
+ M configs/transport_reviews.csv
+ M docs/STATUS.md
+ M docs/acceptance_matrix.csv
+ M docs/crysf_reference.md
+ M docs/decision_log.md
+ M docs/gate_log.md
+ M docs/pilot_reproduction.md
+ M docs/production_reproduction.md
+ M docs/smoke_reproduction.md
+ M docs/timing_protocol.md
+ M report/final_acceptance.md
+ M report/final_report.md
+ M results/experiment_manifest.csv
+ M results/pilot/qi_zig2_700K_chgnet_1729.log
+ M results/pilot/qi_zig2_700K_mace_1729_rust.log
+ M results/production/beta_li3ps4_498K_m3gnet_1729.log
+ M results/production/beta_li3ps4_548K_m3gnet_1729.log
+ M results/production/beta_li3ps4_648K_chgnet_1729.log
+ M results/production/beta_li3ps4_648K_m3gnet_1729.log
+ M results/production/beta_li3ps4_648K_mace_1729.log
+ M results/production/cpu-0-supervisor.log
+ M results/production/cpu-1-supervisor.log
+ M results/production/cpu-3-supervisor.log
+ M results/production/qi_zig2_900K_chgnet_1729.log
+ M results/production_qc/collector.log
+ M results/production_tables/benchmark_errors.csv
+ M results/production_tables/diffusion_results.csv
+ M results/runtime.csv
+ M scripts/run_pilot.py
+ M scripts/smoke_models.py
+ M scripts/summarize_diffusion.py
+ M scripts/summarize_runtime.py
+?? migration/
+?? report/production_review.md
+?? results/beta_sublattice.csv
+?? results/beta_sublattice90.csv
+?? results/beta_velocity/
+?? results/channel_diagnostics.csv
+?? results/checkpoint_audit.csv
+?? results/direct_msd_check.csv
+?? results/figures/
+?? results/local_structure/
+?? results/performance/matched.svg
+?? results/pilot/crysf_lgps_650K_chgnet_1729_reference_windows/
+?? results/pilot/figures/paired_19p98ps.svg
+?? results/pilot/green_kubo_sensitivity.csv
+?? results/pilot/matched_lag_review.csv
+?? results/production/beta_li3ps4_498K_m3gnet_2718.log
+?? results/production/beta_li3ps4_498K_m3gnet_2718/
+?? results/production/beta_li3ps4_548K_m3gnet_2718.log
+?? results/production/beta_li3ps4_548K_m3gnet_2718/
+?? results/production/beta_li3ps4_648K_m3gnet_2718.log
+?? results/production/beta_li3ps4_648K_m3gnet_2718/
+?? results/production_qc/beta_li3ps4_498K_m3gnet_1729/
+?? results/production_qc/beta_li3ps4_498K_m3gnet_2718/
+?? results/production_qc/beta_li3ps4_548K_m3gnet_1729/
+?? results/production_qc/beta_li3ps4_548K_m3gnet_2718/
+?? results/production_qc/beta_li3ps4_648K_m3gnet_1729/
+?? results/production_qc/beta_li3ps4_648K_m3gnet_2718/
+?? results/production_qc/qi_zig2_700K_chgnet_1729/
+?? results/published_arithmetic.csv
+?? results/remaining_cost.csv
+?? results/resume_plan.csv
+?? results/seed_audit.csv
+?? results/sensitivity90/
+?? results/trajectory_archive.sha256
+?? scripts/audit_resume.py
+?? scripts/audit_seed_qc.py
+?? scripts/beta_sublattice.py
+?? scripts/beta_velocity_review.py
+?? scripts/direct_msd_check.py
+?? scripts/finish_lgps_pair.sh
+?? scripts/index_trajectory_archive.py
+?? scripts/mace_prefix_review.py
+?? scripts/matched_lag_review.py
+?? scripts/plan_remaining.py
+?? scripts/plot_beta_species.py
+?? scripts/plot_local_structure.py
+?? scripts/plot_production_channels.py
+?? scripts/plot_temperature_msd.py
+?? scripts/production_channels.py
+?? scripts/production_local.py
+?? scripts/recheck_published.py
+?? scripts/refresh_inventory.sh
+?? scripts/remaining_cost.py
+?? tests/test_device.py
+?? tests/test_seed_gate.py

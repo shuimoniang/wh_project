@@ -1,0 +1,6 @@
+chgnet 573 1729 beta_li3ps4_573K_chgnet_1729
+chgnet 498 1729 beta_li3ps4_498K_chgnet_1729
+chgnet 573 2718 beta_li3ps4_573K_chgnet_2718
+chgnet 498 2718 beta_li3ps4_498K_chgnet_2718
+chgnet 573 3141 beta_li3ps4_573K_chgnet_3141
+chgnet 498 3141 beta_li3ps4_498K_chgnet_3141

@@ -24,3 +24,15 @@ env PYTHONPATH=/tmp/umlip-tf-legacy TF_USE_LEGACY_KERAS=1 TF_NUM_INTEROP_THREADS
 ```
 
 Torch 路线复用本机 Python 3.10.12、ASE 3.26.0、PyTorch 2.9.1、pymatgen 2025.6.14。M3GNet 路线复用 `ai4m` 的 TensorFlow 2.20.0、ASE 3.26.0、M3GNet 0.2.4 和随软件打包的 `MP-2021.2.8-EFS`。MACE 和 e3nn 使用可信发布件的旧 PyTorch 格式。当前环境允许 PyTorch 对这些发布件按 legacy 格式加载，其他来源权重不适用。
+
+### 单 GPU 节点预检（尚无 GPU 实测）
+
+只在已分配一张可见 GPU 且已获预算的环境中执行。沿用调度器的可见设备，不调用屏蔽 CUDA 的 CPU 队列。各环境须安装支持本节点驱动的 PyTorch 或 TensorFlow。以实际路径替换原权重和解释器。当前主机无 GPU，已验证拒绝启动，未验证实际 GPU 速度或数值一致性。
+
+```bash
+python3 -m scripts.smoke_models mace data/qi_zig2_relaxed.cif results/gpu_probe/mace --device cuda --checkpoint /tmp/umlip-ref/2023-12-03-mace-128-L1_epoch-199.model
+python3 -m scripts.smoke_models chgnet data/qi_zig2_relaxed.cif results/gpu_probe/chgnet --device cuda
+TF_USE_LEGACY_KERAS=1 /home/ubuntu/miniforge3/envs/ai4m/bin/python -m scripts.smoke_models m3gnet data/qi_zig2_relaxed.cif results/gpu_probe/m3gnet --device cuda
+```
+
+smoke.json 记录设备与框架，检查模型权重放置不代表全部算子均在 GPU 上运行。先比较同构型初始能量、力和温度稳定性，再对各材料实测稳态吞吐。run_pilot 支持 --device cuda 与默认后端组合。使用独立目录和新种子，禁止拼接 CPU 与 GPU 轨迹。CPU 数据保留原清单格式。GPU 工作流计时单独报告，不混入单核 C7 对比。

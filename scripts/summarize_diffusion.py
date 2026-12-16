@@ -33,12 +33,27 @@ def qualified_value(qc, adjudication):
         return None, phase
     if qc["status"] != "numeric_checks_pass":
         return None, qc["status"]
+    if phase == "structure_risk" or (qc.get("structure_diagnostic", {}).get("structural_risk_flag") and phase != "pass"):
+        return None, "structural_review_required"
     if phase != "pass" or hops != "pass" or not support:
         return None, "scientific_review_pending"
     value = qc["candidate_D_cm2_s"]
     if not math.isfinite(value) or value <= 0:
         raise ValueError("A released diffusion coefficient must be finite and positive")
     return value, "released_per_seed"
+
+
+def apply_seed_gate(rows, candidates):
+    """Use all completed positive estimates, including runs failing block checks."""
+    grouped = defaultdict(list)
+    for row in rows:
+        value = candidates.get(row["run_id"])
+        if value and math.isfinite(value) and value > 0:
+            grouped[row["reference_id"], row["model"], row["temperature_K"]].append(value)
+    for row in rows:
+        values = grouped[row["reference_id"], row["model"], row["temperature_K"]]
+        if values and max(values) / min(values) > 1.5 and row["D_cm2_s"] is not None:
+            row.update(D_cm2_s=None, status="seed_spread_requires_extension")
 
 
 def group_records(rows):
@@ -99,7 +114,10 @@ def main():
     for row in read_csv(args.adjudications):
         if row["run_id"] in reviews:
             raise ValueError(f"Duplicate review for {row['run_id']}")
+        if row["evidence"] and not Path(row["evidence"]).is_file():
+            raise ValueError(f"Review evidence missing: {row['evidence']}")
         reviews[row["run_id"]] = row
+    candidates = {}
     data = []
     for row in read_csv(args.inventory):
         if row["stage"] != "production_candidate":
@@ -115,6 +133,8 @@ def main():
             or row["state"] != "target_reached_pending_qc"
         ):
             raise ValueError(f"QC summary does not describe the completed planned run {run_id}")
+        if qc:
+            candidates[run_id] = qc.get("candidate_D_cm2_s")
         review = reviews.get(run_id, {})
         value, status = qualified_value(qc, review)
         data.append({
@@ -122,6 +142,10 @@ def main():
             "reference_id": row["reference_id"],
             "model": row["model"], "temperature_K": int(row["temperature_K"]), "seed": int(row["seed"]),
             "D_cm2_s": value, "status": status if qc or review else row["state"],
+            "numerical_status": qc["status"] if qc else "",
+            "structural_risk": qc["structure_diagnostic"]["structural_risk_flag"] if qc else "",
+            "structure_review": review.get("structure_review", ""),
+            "transport_review": review.get("transport_review", ""),
             "qc": str(qc_path) if qc else "", "review_evidence": review.get("evidence", ""),
         })
     reference_rows = {
@@ -130,6 +154,7 @@ def main():
         if row["reference_grade"] in {"A", "B"}
     }
     reference = {key: float(row["D_cm2_s"]) for key, row in reference_rows.items()}
+    apply_seed_gate(data, candidates)
     groups = group_records(data)
     errors = []
     for (cohort, model, temp), values in sorted(groups.items()):

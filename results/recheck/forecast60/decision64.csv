@@ -1,0 +1,4 @@
+run_id,structure_review,transport_review,evidence,qc_root
+beta_li3ps4_573K_chgnet_1729,structure_risk,hold,report/beta573.md,results/remaining_qc
+beta_li3ps4_548K_chgnet_2718,structure_risk,hold,report/beta548.md,results/beta_follow_qc
+beta_li3ps4_548K_m3gnet_3141,structure_risk,hold,report/beta548.md,results/beta_follow_qc

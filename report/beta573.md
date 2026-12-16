@@ -1,0 +1,9 @@
+# β-Li₃PS₄ 573 K
+
+[CHGNet 1729](../results/recheck/queue47/evidence/beta_li3ps4_573K_chgnet_1729/diagnostics.json)通过输运数值检查，框架相干度中位数 0.070，P、S 子晶格分别为 0.491、0.085。[十个时段](../results/recheck/beta573/chgnet_windows_1729.csv)均低于 0.35。P–S 第一峰 2.075 Å，逐皮秒采样近邻保留率 100%。保留结构告警，不发布 D，不纳入误差或 Ea。仍需其他种子检验。分段图表来自 `python -m scripts.beta_windows --temperature 573 --model chgnet 1729`。
+
+[首条 M3GNet 1729](../results/recheck/queue47/evidence/beta_li3ps4_573K_m3gnet_1729/diagnostics.json)输运数值检查通过，P–S 第一峰在 2.075 Å，逐皮秒采样近邻保留率 100%。但框架相干度中位数为 0.050，[所有十段](../results/recheck/beta573/m3gnet_windows_1729.csv)均低于 0.35。暂不采用该条 D。分析命令为 `python -m scripts.beta_windows --temperature 573 --model m3gnet 1729`。
+
+[CHGNet 2718](../results/recheck/queue47/evidence/beta_li3ps4_573K_chgnet_2718/diagnostics.json)框架相干度中位数 0.076，数值通过，但[两个种子全部二十段](../results/recheck/beta573/chgnet_windows_1729_2718.csv)仍有结构告警，不发布 D。
+
+[M3GNet 2718](../results/recheck/queue47/evidence/beta_li3ps4_573K_m3gnet_2718/diagnostics.json)全程相干度中位数 0.052，数值通过。[两个种子 20 段](../results/recheck/beta573/m3gnet_windows_1729_2718.csv)均有结构告警。[10 fs 近邻追踪](../results/recheck/post77/573-shell.csv)显示 P 13 与 P 45 的四硫近邻集合分别从 23.67、39.09 ps 至末帧未恢复初态，跨度 86.33、70.91 ps。其间各自出现 11、5 种集合，不能理解为同一种新配位持续了整个时段。保留结构风险。复算用 `python -m scripts.shell_events results/gpu_runs/beta_li3ps4_573K_m3gnet_2718`。

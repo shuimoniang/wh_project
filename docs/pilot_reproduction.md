@@ -74,3 +74,19 @@ MPLBACKEND=Agg python3 scripts/plot_pilot_msd.py \
   results/pilot/beta_li3ps4_648K_m3gnet_1729_analysis/msd.csv \
   /tmp/umlip-m3gnet-early.svg
 ```
+
+### β-Li3PS4 648 K 速度自相关诊断
+
+对三个模型分别从 1 ps 预实验的后半段采样。下例用新的输出目录复算。
+
+```bash
+for model in mace chgnet m3gnet; do
+  for stride in 1 2 3; do
+    PYTHONPATH=/tmp/umlip-torch-stack python3 -m scripts.analyze_green_kubo \
+      results/pilot/beta_li3ps4_648K_${model}_1729 /tmp/gk_${model}_${stride} \
+      --skip-frames 50 --stop-frame 101 --sample-stride "$stride" --max-lag-ps 0.15
+  done
+done
+```
+
+见 results/pilot/green_kubo_sensitivity.csv。10 fs 采样时，积分截止从 0.06 延至 0.15 ps，三模型相对框架的积分均下降约 26–45%。短窗无法确认长时平台，不用作 D 或排序。

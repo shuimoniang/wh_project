@@ -1,0 +1,30 @@
+{
+  "id": "qi_zig2_900K_chgnet_3141",
+  "risk": false,
+  "numeric": "numeric_checks_pass",
+  "candidate_90_cm2_s": 0.0001105846013678945,
+  "log_slope_90": 0.9729282268811422,
+  "candidate_100_cm2_s": 0.00011731093072321718,
+  "log_slope_100": 1.003652885940703,
+  "stride_fs": 50.0,
+  "median_framework_coherent_ratio": 0.36589753292833394,
+  "max_persistent_shell_change_ps": 0.25,
+  "structural_risk_flag": false,
+  "initial_momentum_error": 0.0,
+  "direct_msd_error_A2": 1.9895196601282805e-13,
+  "mean_K": 899.589810313485,
+  "flags": [],
+  "block_alpha": [
+    0.9741089042175022,
+    0.9764403956573846,
+    1.0974486166908306
+  ],
+  "block_D": [
+    0.00011689811989861182,
+    0.0001040317911836362,
+    0.00014548156607316915
+  ],
+  "ions_crossing_cell": 20,
+  "mean_5A_fraction": 0.795,
+  "intervals_5A": 10
+}

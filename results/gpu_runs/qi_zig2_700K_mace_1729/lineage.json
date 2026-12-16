@@ -1,0 +1,10 @@
+{
+  "cpu_directory": "results/pilot/qi_zig2_700K_mace_1729_rust",
+  "cpu_manifest_sha256": "50d149a5ee78db929597d5553ac62c3366a0e1f7067cc906fca8e80bb582ea12",
+  "cpu_backend": "fastatomstruct",
+  "cpu_end_step": 105500,
+  "cuda_first_step": 105501,
+  "target_step": 110000,
+  "replay_sha256": "bfeefb0622773d4290de9df90702946b1160bd0efc08a635a98543e4869d15c8",
+  "archive_sha256": "0a5b1edfaec61af8ffadfbf5917697658dda118388189f88811f045826560958"
+}

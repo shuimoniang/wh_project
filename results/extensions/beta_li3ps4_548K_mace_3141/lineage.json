@@ -1,0 +1,9 @@
+{
+  "parent": "results/gpu_runs/beta_li3ps4_548K_mace_3141",
+  "parent_device": "cuda",
+  "parent_backend": "default",
+  "parent_manifest_sha256": "848ffd6ff4067d9ced463c983907fcc02705d601769260854f6b747082f567ea",
+  "parent_end_step": 110000,
+  "target_step": 210000,
+  "index_sha256": "080ac34eef791dc72fd98571d2fa679c165fcd45c67ebe952305c094b6991c10"
+}

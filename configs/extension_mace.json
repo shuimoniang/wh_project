@@ -1,0 +1,32 @@
+{
+  "models": [
+    "mace"
+  ],
+  "seeds": [
+    1729,
+    2718,
+    3141
+  ],
+  "start_step_fs": 1,
+  "equilibration_steps": 10000,
+  "production_steps": 200000,
+  "production_continuations": {
+    "qi_zig2_800K_mace_3141": "extensions/qi_zig2_800K_mace_3141",
+    "qi_zig2_600K_mace_1729": "extensions/qi_zig2_600K_mace_1729",
+    "qi_zig2_800K_mace_1729": "extensions/qi_zig2_800K_mace_1729",
+    "qi_zig2_600K_mace_2718": "extensions/qi_zig2_600K_mace_2718",
+    "qi_zig2_800K_mace_2718": "extensions/qi_zig2_800K_mace_2718",
+    "qi_zig2_600K_mace_3141": "extensions/qi_zig2_600K_mace_3141"
+  },
+  "production_cohorts": {
+    "qi_zig2": {
+      "temperature_K": [
+        600,
+        800
+      ],
+      "structure": "data/qi_zig2_relaxed.cif",
+      "reference": "qi_zig2"
+    }
+  },
+  "pilot_target_steps": {}
+}

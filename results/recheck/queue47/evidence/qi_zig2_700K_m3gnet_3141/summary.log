@@ -1,0 +1,32 @@
+{
+  "id": "qi_zig2_700K_m3gnet_3141",
+  "risk": true,
+  "numeric": "inconsistent_blocks",
+  "candidate_90_cm2_s": 8.474050092064918e-05,
+  "log_slope_90": 0.9669317232985639,
+  "candidate_100_cm2_s": 8.080839816873243e-05,
+  "log_slope_100": 0.9432312841910926,
+  "stride_fs": 50.0,
+  "median_framework_coherent_ratio": 0.14282705032846646,
+  "max_persistent_shell_change_ps": 0.15,
+  "structural_risk_flag": true,
+  "initial_momentum_error": 0.0,
+  "direct_msd_error_A2": 1.2079226507921703e-13,
+  "mean_K": 702.1667354866961,
+  "flags": [
+    "inconsistent_blocks"
+  ],
+  "block_alpha": [
+    0.9909848683567566,
+    0.9103446373905224,
+    0.7390410254875124
+  ],
+  "block_D": [
+    9.768068392996306e-05,
+    8.418999001174762e-05,
+    5.969923608733772e-05
+  ],
+  "ions_crossing_cell": 20,
+  "mean_5A_fraction": 0.665,
+  "intervals_5A": 10
+}

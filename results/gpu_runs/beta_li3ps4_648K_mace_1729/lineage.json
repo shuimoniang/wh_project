@@ -1,0 +1,10 @@
+{
+  "cpu_directory": "results/production/beta_li3ps4_648K_mace_1729",
+  "cpu_manifest_sha256": "07b5167ed89bfb9b6e39aeee4dd6b843123f805cc4691a2fde7b000d5cc640de",
+  "cpu_backend": "fastatomstruct",
+  "cpu_end_step": 26000,
+  "cuda_first_step": 26001,
+  "target_step": 110000,
+  "replay_sha256": "bfeefb0622773d4290de9df90702946b1160bd0efc08a635a98543e4869d15c8",
+  "archive_sha256": "0a5b1edfaec61af8ffadfbf5917697658dda118388189f88811f045826560958"
+}

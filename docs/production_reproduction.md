@@ -85,3 +85,64 @@ PYTHONPATH=/tmp/umlip-torch-stack MPLBACKEND=Agg python3 -m scripts.plot_product
 PYTHONPATH=/tmp/umlip-torch-stack OPENBLAS_NUM_THREADS=1 nice python3 -m scripts.collect_production_qc \
   configs/campaign.json results results/production_qc
 ```
+
+对 β-Li3PS4 跑满的 110 ps 轨迹，速度自相关复核沿用预实验命令，替换为对应 production 目录和新输出路径，使用 --skip-frames 1000 --stop-frame 11001 --max-lag-ps 3。比较三个采样间隔、框架与实验室参考系、三个不重叠时间段内的积分平台。3 ps 为首轮检查上限，未确认收敛不得直接取终点。
+
+运行 `python3 -m scripts.audit_seed_qc results/production_qc > /tmp/seed_audit.csv` 核查 20 ps 骨架和 Li MSD、近邻持续变化、三段对数斜率及同温种子离散度。表中 candidate_only_cm2_s 仅用于诊断。汇总时任何同条件已完成正值，包括分块不一致的种子，均进入 1.5 倍离散度判据。原有失败原因保留。
+
+### 生产局部结构复核
+在 ASE 3.26.0 环境执行以下命令。新目录会按已完成的 QC 逐轨迹提取 11–110 ps 每隔 1 ps 的帧。已有 summary 文件跳过，复算时使用新的输出目录。作图默认读取 results/local_structure。
+
+```bash
+export PYTHONPATH=/tmp/umlip-torch-stack OPENBLAS_NUM_THREADS=1 MPLBACKEND=Agg
+python3 -m scripts.production_local results/local_structure
+python3 -m scripts.plot_local_structure
+```
+
+每个中心每个采样帧等权。RDF 半径 4 Å，分箱 0.05 Å。身份保留指采样时与初始四个近邻集合一致，允许中间交换后回归。严格持续性另用 production_qc 的 50 fs 诊断。角度只统计集合相同的中心帧对。
+
+方向图使用 `python3 -m scripts.production_channels` 后接 `MPLBACKEND=Agg python3 -m scripts.plot_production_channels`，运行前先更新 production_tables。绘图重新读取每条 transport.json，逐条验证三窗中的主窗比值与通道表一致。
+
+### 原始生产轨迹的独立数值复算
+
+执行 `PYTHONPATH=/tmp/umlip-torch-stack OPENBLAS_NUM_THREADS=1 python3 -m scripts.direct_msd_check`。仅适用于 1 fs 连续坐标、每 10 步写帧、每 500 步分块的 110 ps 队列。独立读取 ASE ULM，使用 10–110 ps 连续坐标和所有可用时间起点。对 0.01、5、10、20、25、30 ps 延迟直接计算质量加权骨架漂移修正位移，与 FFT 三方向结果比较。同时在已有完整 MSD 表上用 NumPy 一次多项式重新拟合 10–25 ps 主窗，按 Å² 到 cm² 和 ps 到 s 分开换算。未直接求和所有拟合延迟。
+
+### β-Li₃PS₄ 速度与位移同窗复算
+运行 `PYTHONPATH=/tmp/umlip-torch-stack OPENBLAS_NUM_THREADS=1 python3 -m scripts.beta_velocity_review`。从已质控的 110 ps 原始分块读取动量，检查固定元素顺序、节拍和帧数，采用 ASE 单位与原子质量换算速度。results/beta_velocity/summary.csv 中 block 0 为 10–110 ps 全生产段，1–3 为连续不重叠三段，块内 MSD 使用 5–10 ps 回归。全段列出 1–3 ps 割线和 10–25 ps 回归。每条曲线给出两参考系从零到 3 ps 的累计积分，30 fs 节拍的 1 和 2 ps 取最近网格点。未从三组采样中挑选最接近主窗的一组。
+
+在六条 MACE 核心轨迹均已提交至少 100000 步后，用 `PYTHONPATH=/tmp/umlip-torch-stack OPENBLAS_NUM_THREADS=1 python3 -m scripts.mace_prefix_review` 复核。结果位于 results/sensitivity90，独立于正式发布流程。若存在 sensitivity.json 则复用前缀结果，重新读取当前 100 ps 质控表。scaled90_D、fixed90_D、fixed100_D 单位为 cm²/s，最后一列统计九个非重叠区间中至少四分之一 Li 净位移达到 5 Å 的区间数。
+
+### 断点审计与核心轨迹续跑
+
+先按上文刷新实验清单，随后运行 `PYTHONPATH=/tmp/umlip-torch-stack python3 -m scripts.audit_resume results/experiment_manifest.csv > /tmp/checkpoint_audit.csv`。脚本只读。每个已启动正式条件取清单对应的最后完整块，比对结构、MACE 权重、速度温度和三链恒温器状态，记录清单与断点哈希。estimated_minutes 只含每核最近最多 20 块的单步耗时中位数乘缺失步数，未含排队、环境初始化与 QC。结构和模型参数的最终一致性由 run_pilot 再检查。
+
+仅在追加 CPU 时间获得授权、原服务退出且 CPU 7 可用后，设置 APPROVED_DEADLINE_EPOCH 为授权截止的 Unix 时间戳。仅恢复剩余 LGPS 核心 MACE 种子 1729 的命令如下。沿用原始 pilot 目录以保留历史热浴状态。
+
+```bash
+(
+  set -eu
+  run=results/pilot/qi_zig2_700K_mace_1729_rust
+  test -f "$run/run.json"
+  exec 9>results/production/.cpu-7.lock
+  flock -n 9
+  seconds=$(( ${APPROVED_DEADLINE_EPOCH:?} - $(date +%s) ))
+  test "$seconds" -gt 0
+  timeout --kill-after=15s "$seconds" env CUDA_VISIBLE_DEVICES=-1 FASTATOMSTRUCT_NO_TELEMETRY=1 \
+    OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 \
+    PYTHONPATH=/tmp/umlip-fastatomstruct:/tmp/umlip-torch-stack taskset -c 7 python3 -m scripts.run_pilot \
+    mace data/qi_zig2_relaxed.cif "$run" --steps 110000 --seed 1729 --temperature 700 \
+    --backend fastatomstruct --checkpoint /tmp/umlip-ref/2023-12-03-mace-128-L1_epoch-199.model >> "$run.log" 2>&1
+)
+```
+
+恢复后核对 chunk-000110000，再以该 run 路径按正式质控步骤生成 results/production_qc/qi_zig2_700K_mace_1729，重建清单与逐种子复核。未通过结构或输运复核前不加入误差表。
+
+运行 `python3 -m scripts.beta_sublattice --prefix90` 检查 β-Li₃PS₄ 的 M3GNet 三温两种子等长 90 ps，去掉参数则读取达到 110 ps 且已有 QC 的轨迹。两种模式均舍弃前 10 ps，在连续坐标上按 1 ps 间隔采样。P/S 相干强度分别以各自初始八个最强倒格矢归一。子晶格 MSD 分解包含交叉项并断言逐项求和恢复总量。90 ps 文件不填写 50 fs 持续交换列，1 ps 身份采样不能排除短暂交换。5 Å 跨度是振动平均后的探索性计数，不作为相变判据。
+
+β-Li₃PS₄ 648 K 两个 M3GNet 种子跑满后，用 `MPLBACKEND=Agg python3 -m scripts.plot_beta_species` 重建 results/figures/beta648_species.svg 及两份逐元素 CSV。每条曲线使用同一轨迹 10–110 ps 共 101 个时刻，所有可用时间起点求平均。各面板随物种分别设置纵轴范围。
+
+使用 `MPLBACKEND=Agg python3 -m scripts.plot_temperature_msd` 从已汇总的 production_tables/diffusion_results.csv 逐行读取对应 msd.csv，绘制三个核心温度 0–30 ps 位移曲线及独立 CrySF 原始轨迹分析。虚线由逐种子发布状态决定，单种子实线不自动进入双种子误差表。
+
+### 剩余矩阵的逐条件恢复清单
+
+[恢复计划](../results/resume_plan.csv) 由 `python3 -m scripts.plan_remaining > results/resume_plan.csv` 生成。生成前须依次刷新 experiment_manifest.csv 和 remaining_cost.csv。生成器只输出文本。按 CPU 分组、组内按文件行序串行；已启动的条件保持原 CPU 和原路径，其他条件先安排主体系有效势核心第三种子，再按实测耗时平衡各核负载。每行 bash_command 是独立 Bash 命令，读取外部授权的 APPROVED_DEADLINE_EPOCH，拒绝未设置或过期的截止时刻。须在恢复已登记的环境和权重、拿到追加时间且旧工作进程退出后使用。不要将 CSV 文件直接作为 shell 脚本执行。清单只补足 110 ps 目标，不包括因统计异常而另需规划的延长。每批后运行 QC，依据结构复核决定是否继续同条件及以何种方式追加诊断。

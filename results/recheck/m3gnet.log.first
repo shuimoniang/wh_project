@@ -1,0 +1,105 @@
+OK /home/lijm2024/ysc/wh_project/env-tf/lib/python3.13/site-packages/m3gnet/models/MP-2021.2.8-EFS/checkpoint
+OK /home/lijm2024/ysc/wh_project/env-tf/lib/python3.13/site-packages/m3gnet/models/MP-2021.2.8-EFS/m3gnet.data-00000-of-00001
+OK /home/lijm2024/ysc/wh_project/env-tf/lib/python3.13/site-packages/m3gnet/models/MP-2021.2.8-EFS/m3gnet.index
+OK /home/lijm2024/ysc/wh_project/env-tf/lib/python3.13/site-packages/m3gnet/models/MP-2021.2.8-EFS/m3gnet.json
+2026-12-15 22:00:46.347027: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-12-15 22:00:46.400895: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI AVX512_BF16 AVX512_FP16 AVX_VNNI AMX_TILE AMX_INT8 AMX_BF16 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-15 22:00:47.844072: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797343248.933135 1008228 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 46577 MB memory:  -> device: 0, name: NVIDIA GeForce RTX 4090, pci bus id: 0000:45:00.0, compute capability: 8.9
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/lijm2024/ysc/wh_project/project-work/scripts/smoke_models.py", line 134, in <module>
+    main()
+    ~~~~^^
+  File "/home/lijm2024/ysc/wh_project/project-work/scripts/smoke_models.py", line 90, in main
+    structure.calc = calculator(args.model, args.checkpoint, device=args.device)
+                     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lijm2024/ysc/wh_project/project-work/scripts/smoke_models.py", line 40, in calculator
+    calc = build_calculator(model, checkpoint, backend, device)
+  File "/home/lijm2024/ysc/wh_project/project-work/scripts/smoke_models.py", line 72, in build_calculator
+    raise RuntimeError("M3GNet trainable variables were not placed on GPU")
+RuntimeError: M3GNet trainable variables were not placed on GPU
+WARNING:tensorflow:Detecting that an object or model or tf.train.Checkpoint is being deleted with unrestored values. See the following logs for the specific values in question. To silence these warnings, use `status.expect_partial()`. See https://www.tensorflow.org/api_docs/python/tf/train/Checkpoint#restorefor details about the status object returned by the restore function.
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).featurizer.atom_network.embedding.embeddings
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.0.bond_network.weight_func.kernel
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.0.atom_network.weight_update.kernel
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.1.bond_network.weight_func.kernel
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.1.atom_network.weight_update.kernel
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.2.bond_network.weight_func.kernel
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.2.atom_network.weight_update.kernel
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).feature_adjust.update_func.pipe.layers.0.kernel
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).three_interactions.0.update_network.pipe.layers.0.kernel
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).three_interactions.0.update_network.pipe.layers.0.bias
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).three_interactions.0.update_network2.pipe.layers.0.kernel
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).three_interactions.0.update_network2.gate.layers.0.kernel
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).three_interactions.1.update_network.pipe.layers.0.kernel
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).three_interactions.1.update_network.pipe.layers.0.bias
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).three_interactions.1.update_network2.pipe.layers.0.kernel
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).three_interactions.1.update_network2.gate.layers.0.kernel
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).three_interactions.2.update_network.pipe.layers.0.kernel
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).three_interactions.2.update_network.pipe.layers.0.bias
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).three_interactions.2.update_network2.pipe.layers.0.kernel
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).three_interactions.2.update_network2.gate.layers.0.kernel
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.0.bond_network.update_func.pipe.layers.0.kernel
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.0.bond_network.update_func.pipe.layers.0.bias
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.0.bond_network.update_func.pipe.layers.1.kernel
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.0.bond_network.update_func.pipe.layers.1.bias
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.0.bond_network.update_func.gate.layers.0.kernel
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.0.bond_network.update_func.gate.layers.0.bias
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.0.bond_network.update_func.gate.layers.1.kernel
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.0.bond_network.update_func.gate.layers.1.bias
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.0.atom_network.bond_dense.pipe.layers.0.kernel
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.0.atom_network.bond_dense.pipe.layers.0.bias
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.0.atom_network.bond_dense.pipe.layers.1.kernel
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.0.atom_network.bond_dense.pipe.layers.1.bias
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.0.atom_network.bond_dense.gate.layers.0.kernel
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.0.atom_network.bond_dense.gate.layers.0.bias
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.0.atom_network.bond_dense.gate.layers.1.kernel
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.0.atom_network.bond_dense.gate.layers.1.bias
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.1.bond_network.update_func.pipe.layers.0.kernel
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.1.bond_network.update_func.pipe.layers.0.bias
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.1.bond_network.update_func.pipe.layers.1.kernel
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.1.bond_network.update_func.pipe.layers.1.bias
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.1.bond_network.update_func.gate.layers.0.kernel
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.1.bond_network.update_func.gate.layers.0.bias
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.1.bond_network.update_func.gate.layers.1.kernel
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.1.bond_network.update_func.gate.layers.1.bias
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.1.atom_network.bond_dense.pipe.layers.0.kernel
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.1.atom_network.bond_dense.pipe.layers.0.bias
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.1.atom_network.bond_dense.pipe.layers.1.kernel
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.1.atom_network.bond_dense.pipe.layers.1.bias
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.1.atom_network.bond_dense.gate.layers.0.kernel
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.1.atom_network.bond_dense.gate.layers.0.bias
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.1.atom_network.bond_dense.gate.layers.1.kernel
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.1.atom_network.bond_dense.gate.layers.1.bias
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.2.bond_network.update_func.pipe.layers.0.kernel
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.2.bond_network.update_func.pipe.layers.0.bias
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.2.bond_network.update_func.pipe.layers.1.kernel
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.2.bond_network.update_func.pipe.layers.1.bias
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.2.bond_network.update_func.gate.layers.0.kernel
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.2.bond_network.update_func.gate.layers.0.bias
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.2.bond_network.update_func.gate.layers.1.kernel
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.2.bond_network.update_func.gate.layers.1.bias
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.2.atom_network.bond_dense.pipe.layers.0.kernel
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.2.atom_network.bond_dense.pipe.layers.0.bias
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.2.atom_network.bond_dense.pipe.layers.1.kernel
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.2.atom_network.bond_dense.pipe.layers.1.bias
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.2.atom_network.bond_dense.gate.layers.0.kernel
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.2.atom_network.bond_dense.gate.layers.0.bias
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.2.atom_network.bond_dense.gate.layers.1.kernel
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).graph_layers.2.atom_network.bond_dense.gate.layers.1.bias
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).final.layers.0.atom_network.update_func.pipe.layers.0.kernel
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).final.layers.0.atom_network.update_func.pipe.layers.0.bias
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).final.layers.0.atom_network.update_func.pipe.layers.1.kernel
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).final.layers.0.atom_network.update_func.pipe.layers.1.bias
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).final.layers.0.atom_network.update_func.pipe.layers.2.kernel
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).final.layers.0.atom_network.update_func.pipe.layers.2.bias
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).final.layers.0.atom_network.update_func.gate.layers.0.kernel
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).final.layers.0.atom_network.update_func.gate.layers.0.bias
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).final.layers.0.atom_network.update_func.gate.layers.1.kernel
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).final.layers.0.atom_network.update_func.gate.layers.1.bias
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).final.layers.0.atom_network.update_func.gate.layers.2.kernel
+WARNING:tensorflow:Value in checkpoint could not be found in the restored object: (root).final.layers.0.atom_network.update_func.gate.layers.2.bias

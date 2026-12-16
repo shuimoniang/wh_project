@@ -1,0 +1,31 @@
+OK migration/weights/2023-12-03-mace-128-L1_epoch-199.model
+/home/lijm2024/ysc/wh_project/env-torch/lib/python3.10/site-packages/e3nn/o3/_wigner.py:10: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  _Jd, _W3j_flat, _W3j_indices = torch.load(os.path.join(os.path.dirname(__file__), 'constants.pt'))
+/home/lijm2024/ysc/wh_project/env-torch/lib/python3.10/site-packages/mace/calculators/mace.py:199: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  torch.load(f=model_path, map_location=device)
+WARNING:root:Default dtype float32 does not match model dtype float64, converting models to float32.
+cuequivariance or cuequivariance_torch is not available. Cuequivariance acceleration will be disabled.
+{
+  "device": "cuda",
+  "framework": "2.9.1+cu128",
+  "cuda": "12.8",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "model": "mace",
+  "structure": "data/qi_zig2_relaxed.cif",
+  "atom_count": 50,
+  "seed": 1729,
+  "timestep_fs": 1,
+  "target_temperature_K": 700,
+  "initial_energy_eV": -216.58746337890625,
+  "initial_max_abs_force_eV_per_A": 0.19082030653953552,
+  "warmup_steps": 10,
+  "timed_steps": 40,
+  "trajectory_stride_steps": 1,
+  "elapsed_seconds_including_trajectory_writes": 1.0336039252579212,
+  "timed_steps_temperature_range_K": [
+    232.05381760702866,
+    452.3712265163625
+  ],
+  "final_temperature_K": 266.1927458333091
+}
+{"model": "mace", "device": "cuda", "energy_difference_eV_atom": 1.220703125e-06, "force_component_RMSE_eV_A": 6.22414743038015e-07, "force_max_abs_eV_A": 2.5033950805664062e-06, "seconds_per_step": 0.025840098131448032}

@@ -1,0 +1,9 @@
+..............................................{"start_step": 0, "end_step": 6, "elapsed_seconds_with_sampling": 0.012901142239570618, "temperature_K": [398.32895732404506, 419.75536043506423]}
+{"start_step": 6, "end_step": 12, "elapsed_seconds_with_sampling": 0.009439637884497643, "temperature_K": [331.6177976548161, 380.2096354838174]}
+{"start_step": 0, "end_step": 6, "elapsed_seconds_with_sampling": 0.012695278972387314, "temperature_K": [398.32895732404506, 419.75536043506423]}
+{"start_step": 6, "end_step": 12, "elapsed_seconds_with_sampling": 0.012399440631270409, "temperature_K": [331.6177976548161, 380.2096354838173]}
+......
+----------------------------------------------------------------------
+Ran 52 tests in 0.597s
+
+OK

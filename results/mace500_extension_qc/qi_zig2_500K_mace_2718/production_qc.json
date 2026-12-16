@@ -1,0 +1,74 @@
+{
+  "run": "results/extensions/qi_zig2_500K_mace_2718",
+  "temperature_K": 500,
+  "equilibration_steps": 10000,
+  "total_steps": 210000,
+  "temperature_mean_K": 499.7054639705006,
+  "temperature_sample_sd_K": 58.700651496751625,
+  "status": "insufficient_long_range_displacements",
+  "numeric_flags": [
+    "insufficient_long_range_displacements"
+  ],
+  "candidate_D_cm2_s": 1.0915912717461534e-05,
+  "block_status": "passes_within_trajectory_diagnostic",
+  "blocks": [
+    {
+      "start_frame": 1000,
+      "end_frame": 7666,
+      "D_candidate_cm2_s": 1.40257719045714e-05,
+      "log_slope": 0.8422249287244047,
+      "D_c_candidate_cm2_s": 1.9995346868844294e-05,
+      "log_slope_c": 0.773363526967142,
+      "D_perpendicular_candidate_cm2_s": 1.1040984422434976e-05,
+      "log_slope_perpendicular": 0.9170246204202247
+    },
+    {
+      "start_frame": 7667,
+      "end_frame": 14333,
+      "D_candidate_cm2_s": 1.6216658525826163e-05,
+      "log_slope": 0.933772660219279,
+      "D_c_candidate_cm2_s": 2.7847830839442963e-05,
+      "log_slope_c": 0.9383966277773522,
+      "D_perpendicular_candidate_cm2_s": 1.0401072369017787e-05,
+      "log_slope_perpendicular": 0.9276449592174739
+    },
+    {
+      "start_frame": 14334,
+      "end_frame": 21000,
+      "D_candidate_cm2_s": 1.1901054066183095e-05,
+      "log_slope": 0.882651501007567,
+      "D_c_candidate_cm2_s": 1.8181684759406483e-05,
+      "log_slope_c": 0.8857950507397494,
+      "D_perpendicular_candidate_cm2_s": 8.760738719571412e-06,
+      "log_slope_perpendicular": 0.8793886047073458
+    }
+  ],
+  "long_range_fraction_per_10ps": [
+    0.3,
+    0.15,
+    0.0,
+    0.15,
+    0.0,
+    0.05,
+    0.0,
+    0.1,
+    0.15,
+    0.15,
+    0.0,
+    0.1,
+    0.15,
+    0.0,
+    0.05,
+    0.0,
+    0.05,
+    0.05,
+    0.05,
+    0.15
+  ],
+  "structure_diagnostic": {
+    "stride_fs": 50.0,
+    "median_framework_coherent_ratio": 0.7345349514057176,
+    "max_persistent_shell_change_ps": 0.0,
+    "structural_risk_flag": false
+  }
+}

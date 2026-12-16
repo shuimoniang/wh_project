@@ -1,0 +1,18 @@
+{
+  "model": "m3gnet",
+  "package_version": "0.2.4",
+  "ase_version": "3.26.0",
+  "structure": "data/beta_li3ps4_cells/beta_li3ps4_498K.extxyz",
+  "structure_sha256": "6e5fb8ddc0da54116e99763c037fe7f352f9535e7ef112e7d3923b7742e68e03",
+  "checkpoint_sha256": null,
+  "temperature_K": 498.0,
+  "seed": 2718,
+  "step_fs": 1.0,
+  "tdamp_fs": 100,
+  "stride": 10,
+  "chunk": 500,
+  "coordinate_mode": "continuous",
+  "cpu_ids": [
+    3
+  ]
+}

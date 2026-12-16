@@ -1,0 +1,13 @@
+{
+  "parent": "results/production/qi_zig2_800K_chgnet_2718",
+  "parent_device": "cpu",
+  "parent_backend": "default",
+  "parent_manifest_sha256": "b2837b21a2466b9c55f5919e037ec53e9bd9afbd74180b13ffd4f100dfa2635c",
+  "parent_end_step": 110000,
+  "target_step": 210000,
+  "cpu_directory": "results/production/qi_zig2_800K_chgnet_2718",
+  "cpu_manifest_sha256": "b2837b21a2466b9c55f5919e037ec53e9bd9afbd74180b13ffd4f100dfa2635c",
+  "cpu_end_step": 110000,
+  "cuda_first_step": 110001,
+  "replay_sha256": "bfeefb0622773d4290de9df90702946b1160bd0efc08a635a98543e4869d15c8"
+}

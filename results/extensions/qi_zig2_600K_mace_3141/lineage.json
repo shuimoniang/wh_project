@@ -1,0 +1,9 @@
+{
+  "parent": "results/gpu_runs/qi_zig2_600K_mace_3141",
+  "parent_device": "cuda",
+  "parent_backend": "default",
+  "parent_manifest_sha256": "d33a6d3c8fd1c7e53d5ac507f061c345a679fcbc6be2aa4ca25def18e855f5f7",
+  "parent_end_step": 110000,
+  "target_step": 210000,
+  "index_sha256": "a812ad6b698bb9b669c14f9823a9d004e349bda0ec761d76ac0155454f2b5041"
+}

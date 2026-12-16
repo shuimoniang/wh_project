@@ -1,0 +1,23 @@
+...........E.....
+======================================================================
+ERROR: test_restart_preserves_thermostat_and_frame_sequence (test_transport.TransportTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lijm2024/ysc/wh_project/project-work/tests/test_transport.py", line 223, in test_restart_preserves_thermostat_and_frame_sequence
+    run(args)
+  File "/home/lijm2024/ysc/wh_project/project-work/scripts/run_pilot.py", line 93, in run
+    manifest = parameters(args)
+  File "/home/lijm2024/ysc/wh_project/project-work/scripts/run_pilot.py", line 33, in parameters
+    "package_version": version(package),
+  File "/usr/lib/python3.10/importlib/metadata/__init__.py", line 996, in version
+    return distribution(distribution_name).version
+  File "/usr/lib/python3.10/importlib/metadata/__init__.py", line 969, in distribution
+    return Distribution.from_name(distribution_name)
+  File "/usr/lib/python3.10/importlib/metadata/__init__.py", line 548, in from_name
+    raise PackageNotFoundError(name)
+importlib.metadata.PackageNotFoundError: No package metadata was found for chgnet
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.495s
+
+FAILED (errors=1)

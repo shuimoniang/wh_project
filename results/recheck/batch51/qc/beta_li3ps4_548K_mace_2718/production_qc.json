@@ -1,0 +1,65 @@
+{
+  "run": "results/gpu_runs/beta_li3ps4_548K_mace_2718",
+  "temperature_K": 548.0,
+  "equilibration_steps": 10000,
+  "total_steps": 110000,
+  "temperature_mean_K": 549.0069331143578,
+  "temperature_sample_sd_K": 40.141467027524556,
+  "status": "inconsistent_blocks",
+  "numeric_flags": [
+    "inconsistent_blocks",
+    "insufficient_long_range_displacements"
+  ],
+  "candidate_D_cm2_s": 2.1056729414239878e-05,
+  "block_status": "inconsistent_blocks",
+  "blocks": [
+    {
+      "start_frame": 1000,
+      "end_frame": 4333,
+      "D_candidate_cm2_s": 1.2552264589245061e-05,
+      "log_slope": 0.804903438662179,
+      "D_c_candidate_cm2_s": 1.7535479837154216e-05,
+      "log_slope_c": 0.8984390113785929,
+      "D_perpendicular_candidate_cm2_s": 1.006065696529047e-05,
+      "log_slope_perpendicular": 0.7382058532393273
+    },
+    {
+      "start_frame": 4334,
+      "end_frame": 7667,
+      "D_candidate_cm2_s": 1.8346479185969347e-05,
+      "log_slope": 0.8098148163130899,
+      "D_c_candidate_cm2_s": 2.1689523523963217e-05,
+      "log_slope_c": 0.8360981503175218,
+      "D_perpendicular_candidate_cm2_s": 1.6674957016972376e-05,
+      "log_slope_perpendicular": 0.79361710461019
+    },
+    {
+      "start_frame": 7668,
+      "end_frame": 11000,
+      "D_candidate_cm2_s": 1.9813377655575647e-05,
+      "log_slope": 0.883993878953581,
+      "D_c_candidate_cm2_s": 2.022592422841085e-05,
+      "log_slope_c": 0.8090808238266368,
+      "D_perpendicular_candidate_cm2_s": 1.9607104369158038e-05,
+      "log_slope_perpendicular": 0.9285979391910674
+    }
+  ],
+  "long_range_fraction_per_10ps": [
+    0.08333333333333333,
+    0.0625,
+    0.08333333333333333,
+    0.14583333333333334,
+    0.14583333333333334,
+    0.25,
+    0.1875,
+    0.1875,
+    0.08333333333333333,
+    0.10416666666666667
+  ],
+  "structure_diagnostic": {
+    "stride_fs": 50.0,
+    "median_framework_coherent_ratio": 0.6341341866369545,
+    "max_persistent_shell_change_ps": 0.0,
+    "structural_risk_flag": false
+  }
+}

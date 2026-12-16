@@ -1,0 +1,38 @@
+OK /home/lijm2024/ysc/wh_project/env-tf/lib/python3.13/site-packages/m3gnet/models/MP-2021.2.8-EFS/checkpoint
+OK /home/lijm2024/ysc/wh_project/env-tf/lib/python3.13/site-packages/m3gnet/models/MP-2021.2.8-EFS/m3gnet.data-00000-of-00001
+OK /home/lijm2024/ysc/wh_project/env-tf/lib/python3.13/site-packages/m3gnet/models/MP-2021.2.8-EFS/m3gnet.index
+OK /home/lijm2024/ysc/wh_project/env-tf/lib/python3.13/site-packages/m3gnet/models/MP-2021.2.8-EFS/m3gnet.json
+2026-12-15 22:02:24.415262: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-12-15 22:02:24.470106: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI AVX512_BF16 AVX512_FP16 AVX_VNNI AMX_TILE AMX_INT8 AMX_BF16 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-15 22:02:25.915731: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797343347.020261 1011363 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 46577 MB memory:  -> device: 0, name: NVIDIA GeForce RTX 4090, pci bus id: 0000:45:00.0, compute capability: 8.9
+WARNING:tensorflow:You are casting an input of type complex64 to an incompatible dtype float32.  This will discard the imaginary part and may not be what you intended.
+WARNING:tensorflow:You are casting an input of type complex64 to an incompatible dtype float32.  This will discard the imaginary part and may not be what you intended.
+WARNING:tensorflow:You are casting an input of type complex64 to an incompatible dtype float32.  This will discard the imaginary part and may not be what you intended.
+WARNING:tensorflow:You are casting an input of type complex64 to an incompatible dtype float32.  This will discard the imaginary part and may not be what you intended.
+WARNING:tensorflow:You are casting an input of type complex64 to an incompatible dtype float32.  This will discard the imaginary part and may not be what you intended.
+{
+  "device": "cuda",
+  "framework": "2.20.0",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "model": "m3gnet",
+  "structure": "data/qi_zig2_relaxed.cif",
+  "atom_count": 50,
+  "seed": 1729,
+  "timestep_fs": 1,
+  "target_temperature_K": 700,
+  "initial_energy_eV": -215.79452514648438,
+  "initial_max_abs_force_eV_per_A": 0.2118457853794098,
+  "warmup_steps": 10,
+  "timed_steps": 40,
+  "trajectory_stride_steps": 1,
+  "elapsed_seconds_including_trajectory_writes": 0.5620445925742388,
+  "timed_steps_temperature_range_K": [
+    283.946144875722,
+    497.1144470953645
+  ],
+  "final_temperature_K": 368.22344440892005
+}
+{"model": "m3gnet", "device": "cuda", "energy_difference_eV_atom": 1.220703125e-06, "force_component_RMSE_eV_A": 5.727250077954348e-07, "force_max_abs_eV_A": 3.390014171600342e-06, "seconds_per_step": 0.01405111481435597}

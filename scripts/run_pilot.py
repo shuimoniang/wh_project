@@ -15,7 +15,7 @@ from ase.io.trajectory import Trajectory
 from ase.md.nose_hoover_chain import NoseHooverChainNVT
 from ase.md.velocitydistribution import MaxwellBoltzmannDistribution, Stationary
 
-from .smoke_models import calculator
+from .smoke_models import calculator, device_info
 
 
 def sha256(path):
@@ -50,6 +50,9 @@ def parameters(args):
             package_version=version("fastatomstruct"),
             xla_cpu_version=version("fastatomstruct-xla-cpu"),
         )
+    if getattr(args, "lineage", None):
+        parameters["lineage"] = args.lineage
+    parameters.update(device_info(args.model, getattr(args, "device", "cpu")))
     return parameters
 
 
@@ -115,7 +118,7 @@ def run(args):
         atoms = read(args.structure)
         MaxwellBoltzmannDistribution(atoms, temperature_K=args.temperature, rng=np.random.default_rng(args.seed))
         Stationary(atoms)
-    atoms.calc = calculator(args.model, args.checkpoint, manifest.get("backend", "default"))
+    atoms.calc = calculator(args.model, args.checkpoint, manifest.get("backend", "default"), manifest.get("device", "cpu"))
     dynamics = NoseHooverChainNVT(
         atoms, timestep=args.step_fs * units.fs, temperature_K=args.temperature, tdamp=100 * units.fs
     )
@@ -134,6 +137,7 @@ def main():
     parser.add_argument("structure", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--checkpoint", type=Path)
+    parser.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
     parser.add_argument("--backend", choices=["default", "fastatomstruct"], default="default")
     parser.add_argument("--steps", type=int, required=True)
     parser.add_argument("--temperature", type=float, default=700)
@@ -148,7 +152,7 @@ def main():
         or not np.isfinite([args.step_fs, args.temperature]).all()
         or min(args.step_fs, args.temperature) <= 0
         or (args.model == "mace" and args.checkpoint is None)
-        or (args.backend != "default" and args.model != "mace")
+        or (args.backend != "default" and (args.model != "mace" or args.device != "cpu"))
     ):
         parser.error("Invalid integration lengths, temperature, timestep or checkpoint")
     args.output.mkdir(parents=True, exist_ok=True)

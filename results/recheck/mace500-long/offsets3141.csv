@@ -1,0 +1,4 @@
+id,segment,windows,registered_hits,shifted_windows,offsets_ge2_of_1000,min,median,max
+qi_zig2_500K_mace_3141,first,10,0,9,332,0,1.0,4
+qi_zig2_500K_mace_3141,second,10,1,9,259,0,1.0,3
+qi_zig2_500K_mace_3141,full,20,1,19,764,0,2.0,6

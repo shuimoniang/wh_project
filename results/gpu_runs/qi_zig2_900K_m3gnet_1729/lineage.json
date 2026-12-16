@@ -1,0 +1,10 @@
+{
+  "cpu_directory": "results/pilot/qi_zig2_900K_m3gnet_1729",
+  "cpu_manifest_sha256": "6eca5621660ef240005846b90c7a6b3bb1dd33d6cacbc278e607831c47427a9e",
+  "cpu_backend": "default",
+  "cpu_end_step": 30000,
+  "cuda_first_step": 30001,
+  "target_step": 110000,
+  "replay_sha256": "afbf0381589bc5c37c92a6dee977b52159ee38c84842e4954422b88f8dc05a17",
+  "archive_sha256": "0a5b1edfaec61af8ffadfbf5917697658dda118388189f88811f045826560958"
+}

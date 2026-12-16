@@ -59,4 +59,12 @@ env FASTATOMSTRUCT_NO_TELEMETRY=1 PYTHONPATH=/tmp/umlip-fastatomstruct:/tmp/umli
 
 已核对 VASP 6.5.1 本地 `src/main.F` 的计时范围。`LOOP+` 起于离子循环，包含离子积分、电子预测和 XDATCAR 写入，止于该离子步末。ASE 的块时间包含 MD 推进与 `Trajectory` 写入，排除模型加载与关停，以及每块之后的恢复状态保存。受控复测对三势使用上述 VASP 的 POSCAR、700 K、2 fs、10 fs 写出间隔和同一 Intel Xeon Gold 6430 的 CPU 5。每种势三个独立进程重复同一 30 步计时任务。重复使用同一个 ASE 速度种子；VASP 与 ASE 使用各自的 Nosé–Hoover 实现和速度初始化，且 VASP 的电子日志比 ASE 丰富。计时比较针对固定晶胞短程 BO/MLIP NVT 计算任务，模拟物理时间为 0.06 ps，预热后的对照段为 0.04 ps。
 
-三势计时排在 CPU 5 的两条 CHGNet 正式生产之后。每个进程舍弃步 1–10，用步 11–30 的四个 5 步块。VASP 从同一批原始 `LOOP+` 日志用等宽窗口集计，各步均须电子收敛。脚本核对 MLIP 的输入哈希、步长、采样、温度、亲和性和区块，三次完整运行后才写入该势的比值。该批次当前待执行，C7 继续为 PARTIAL。[运行队列](../scripts/run_priority_queue.sh) · [计时汇总](../scripts/summarize_runtime.py)
+三势计时排在 CPU 5 的两条 CHGNet 正式生产之后。每个进程舍弃步 1–10，用步 11–30 的四个 5 步块。VASP 从同一批原始 `LOOP+` 日志用等宽窗口集计，各步均须电子收敛。脚本核对 MLIP 的输入哈希、步长、采样、温度、亲和性和区块，三次完整运行后才写入该势的比值。三势各三次复测全部完成。VASP PREC Normal，EDIFF 1E-5 eV。C7 通过。[运行队列](../scripts/run_priority_queue.sh) · [计时汇总](../scripts/summarize_runtime.py)
+
+复算与绘图命令如下。VASP 仅一次进程，四个连续块反映运行内波动。三势的十二块来自每势三个进程。各进程启动时刻不同，邻核负载、频率与日志开销仍可能影响结果。无 GPU，速度比仅用于该平台短程任务。
+
+```bash
+export PYTHONPATH=/tmp/umlip-torch-stack MPLBACKEND=Agg
+python3 -m scripts.summarize_runtime results /tmp/runtime-check.csv
+python3 -m scripts.plot_runtime /tmp/runtime-check.csv /tmp/runtime-check.svg --matched
+```

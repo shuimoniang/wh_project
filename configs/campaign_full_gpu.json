@@ -1,0 +1,138 @@
+{
+  "models": [
+    "mace",
+    "chgnet",
+    "m3gnet"
+  ],
+  "seeds": [
+    1729,
+    2718,
+    3141
+  ],
+  "start_step_fs": 1,
+  "equilibration_steps": 10000,
+  "production_steps": 100000,
+  "production_continuations": {
+    "qi_zig2_700K_mace_1729": "pilot/qi_zig2_700K_mace_1729_rust",
+    "qi_zig2_700K_chgnet_1729": "pilot/qi_zig2_700K_chgnet_1729",
+    "qi_zig2_500K_mace_1729": "gpu_runs/qi_zig2_500K_mace_1729",
+    "qi_zig2_500K_mace_2718": "gpu_runs/qi_zig2_500K_mace_2718",
+    "qi_zig2_500K_mace_3141": "gpu_runs/qi_zig2_500K_mace_3141",
+    "qi_zig2_500K_chgnet_1729": "gpu_runs/qi_zig2_500K_chgnet_1729",
+    "qi_zig2_500K_chgnet_2718": "gpu_runs/qi_zig2_500K_chgnet_2718",
+    "qi_zig2_500K_chgnet_3141": "gpu_runs/qi_zig2_500K_chgnet_3141",
+    "qi_zig2_600K_mace_3141": "gpu_runs/qi_zig2_600K_mace_3141",
+    "qi_zig2_600K_chgnet_3141": "gpu_runs/qi_zig2_600K_chgnet_3141",
+    "qi_zig2_700K_mace_3141": "gpu_runs/qi_zig2_700K_mace_3141",
+    "qi_zig2_800K_mace_3141": "gpu_runs/qi_zig2_800K_mace_3141",
+    "qi_zig2_800K_chgnet_3141": "gpu_runs/qi_zig2_800K_chgnet_3141",
+    "qi_zig2_900K_mace_1729": "gpu_runs/qi_zig2_900K_mace_1729",
+    "qi_zig2_900K_mace_2718": "gpu_runs/qi_zig2_900K_mace_2718",
+    "qi_zig2_900K_mace_3141": "gpu_runs/qi_zig2_900K_mace_3141",
+    "qi_zig2_900K_chgnet_2718": "gpu_runs/qi_zig2_900K_chgnet_2718",
+    "qi_zig2_900K_chgnet_3141": "gpu_runs/qi_zig2_900K_chgnet_3141",
+    "beta_li3ps4_648K_mace_1729": "gpu_runs/beta_li3ps4_648K_mace_1729",
+    "beta_li3ps4_648K_chgnet_1729": "gpu_runs/beta_li3ps4_648K_chgnet_1729",
+    "beta_li3ps4_648K_mace_2718": "gpu_runs/beta_li3ps4_648K_mace_2718",
+    "beta_li3ps4_648K_mace_3141": "gpu_runs/beta_li3ps4_648K_mace_3141",
+    "beta_li3ps4_598K_mace_1729": "gpu_runs/beta_li3ps4_598K_mace_1729",
+    "beta_li3ps4_598K_mace_2718": "gpu_runs/beta_li3ps4_598K_mace_2718",
+    "beta_li3ps4_598K_mace_3141": "gpu_runs/beta_li3ps4_598K_mace_3141",
+    "beta_li3ps4_548K_mace_1729": "gpu_runs/beta_li3ps4_548K_mace_1729",
+    "beta_li3ps4_548K_mace_2718": "gpu_runs/beta_li3ps4_548K_mace_2718",
+    "beta_li3ps4_548K_mace_3141": "gpu_runs/beta_li3ps4_548K_mace_3141",
+    "beta_li3ps4_648K_chgnet_2718": "gpu_runs/beta_li3ps4_648K_chgnet_2718",
+    "beta_li3ps4_598K_m3gnet_1729": "gpu_runs/beta_li3ps4_598K_m3gnet_1729",
+    "beta_li3ps4_548K_chgnet_1729": "gpu_runs/beta_li3ps4_548K_chgnet_1729",
+    "beta_li3ps4_548K_m3gnet_3141": "gpu_runs/beta_li3ps4_548K_m3gnet_3141",
+    "beta_li3ps4_598K_chgnet_2718": "gpu_runs/beta_li3ps4_598K_chgnet_2718",
+    "beta_li3ps4_598K_m3gnet_3141": "gpu_runs/beta_li3ps4_598K_m3gnet_3141",
+    "beta_li3ps4_648K_chgnet_3141": "gpu_runs/beta_li3ps4_648K_chgnet_3141",
+    "beta_li3ps4_598K_chgnet_1729": "gpu_runs/beta_li3ps4_598K_chgnet_1729",
+    "beta_li3ps4_598K_m3gnet_2718": "gpu_runs/beta_li3ps4_598K_m3gnet_2718",
+    "beta_li3ps4_548K_chgnet_2718": "gpu_runs/beta_li3ps4_548K_chgnet_2718",
+    "beta_li3ps4_648K_m3gnet_3141": "gpu_runs/beta_li3ps4_648K_m3gnet_3141",
+    "beta_li3ps4_598K_chgnet_3141": "gpu_runs/beta_li3ps4_598K_chgnet_3141",
+    "beta_li3ps4_548K_chgnet_3141": "gpu_runs/beta_li3ps4_548K_chgnet_3141",
+    "qi_zig2_500K_m3gnet_1729": "gpu_runs/qi_zig2_500K_m3gnet_1729",
+    "qi_zig2_500K_m3gnet_2718": "gpu_runs/qi_zig2_500K_m3gnet_2718",
+    "qi_zig2_500K_m3gnet_3141": "gpu_runs/qi_zig2_500K_m3gnet_3141",
+    "qi_zig2_600K_m3gnet_3141": "gpu_runs/qi_zig2_600K_m3gnet_3141",
+    "qi_zig2_700K_m3gnet_3141": "gpu_runs/qi_zig2_700K_m3gnet_3141",
+    "qi_zig2_800K_m3gnet_3141": "gpu_runs/qi_zig2_800K_m3gnet_3141",
+    "qi_zig2_900K_m3gnet_1729": "gpu_runs/qi_zig2_900K_m3gnet_1729",
+    "qi_zig2_900K_m3gnet_2718": "gpu_runs/qi_zig2_900K_m3gnet_2718",
+    "qi_zig2_900K_m3gnet_3141": "gpu_runs/qi_zig2_900K_m3gnet_3141",
+    "beta_li3ps4_498K_m3gnet_3141": "gpu_runs/beta_li3ps4_498K_m3gnet_3141",
+    "beta_li3ps4_573K_m3gnet_1729": "gpu_runs/beta_li3ps4_573K_m3gnet_1729",
+    "beta_li3ps4_573K_m3gnet_2718": "gpu_runs/beta_li3ps4_573K_m3gnet_2718",
+    "beta_li3ps4_573K_m3gnet_3141": "gpu_runs/beta_li3ps4_573K_m3gnet_3141",
+    "beta_li3ps4_498K_mace_1729": "gpu_runs/beta_li3ps4_498K_mace_1729",
+    "beta_li3ps4_498K_mace_2718": "gpu_runs/beta_li3ps4_498K_mace_2718",
+    "beta_li3ps4_498K_mace_3141": "gpu_runs/beta_li3ps4_498K_mace_3141",
+    "beta_li3ps4_498K_chgnet_1729": "gpu_runs/beta_li3ps4_498K_chgnet_1729",
+    "beta_li3ps4_498K_chgnet_2718": "gpu_runs/beta_li3ps4_498K_chgnet_2718",
+    "beta_li3ps4_498K_chgnet_3141": "gpu_runs/beta_li3ps4_498K_chgnet_3141",
+    "beta_li3ps4_573K_mace_1729": "gpu_runs/beta_li3ps4_573K_mace_1729",
+    "beta_li3ps4_573K_mace_2718": "gpu_runs/beta_li3ps4_573K_mace_2718",
+    "beta_li3ps4_573K_mace_3141": "gpu_runs/beta_li3ps4_573K_mace_3141",
+    "beta_li3ps4_573K_chgnet_1729": "gpu_runs/beta_li3ps4_573K_chgnet_1729",
+    "beta_li3ps4_573K_chgnet_2718": "gpu_runs/beta_li3ps4_573K_chgnet_2718",
+    "beta_li3ps4_573K_chgnet_3141": "gpu_runs/beta_li3ps4_573K_chgnet_3141"
+  },
+  "production_cohorts": {
+    "qi_zig2": {
+      "temperature_K": [
+        500,
+        600,
+        700,
+        800,
+        900
+      ],
+      "structure": "data/qi_zig2_relaxed.cif",
+      "reference": "qi_zig2"
+    },
+    "beta_li3ps4": {
+      "temperature_K": [
+        498,
+        548,
+        573,
+        598,
+        648
+      ],
+      "structure": "data/beta_li3ps4_cells/beta_li3ps4_{temperature}K.extxyz",
+      "reference": "prx_li3ps4"
+    }
+  },
+  "pilot_target_steps": {
+    "beta_li3ps4_648K_chgnet_1729": 1000,
+    "beta_li3ps4_648K_m3gnet_1729": 1000,
+    "beta_li3ps4_648K_mace_1729": 1000,
+    "crysf_lgps_650K_chgnet_1729": 30000,
+    "crysf_lgps_650K_m3gnet_1729": 30000,
+    "crysf_lgps_650K_m3gnet_2718": 20000,
+    "crysf_lgps_650K_mace_1729": 6000,
+    "qi_zig2_600K_m3gnet_1729": 30000,
+    "qi_zig2_700K_chgnet_1729": 30000,
+    "qi_zig2_700K_m3gnet_1729": 30000,
+    "qi_zig2_700K_m3gnet_2718": 30000,
+    "qi_zig2_700K_mace_1729": 6000,
+    "qi_zig2_700K_mace_1729_rust": 30000,
+    "qi_zig2_900K_m3gnet_1729": 30000,
+    "qi_zig2_900K_m3gnet_1729_dt0p5": 30000
+  },
+  "migrated_prefixes": {
+    "beta_li3ps4_648K_mace_1729": {
+      "parent": "production/beta_li3ps4_648K_mace_1729",
+      "steps": 26000
+    },
+    "beta_li3ps4_648K_chgnet_1729": {
+      "parent": "production/beta_li3ps4_648K_chgnet_1729",
+      "steps": 47500
+    },
+    "qi_zig2_900K_m3gnet_1729": {
+      "parent": "pilot/qi_zig2_900K_m3gnet_1729",
+      "steps": 30000
+    }
+  }
+}

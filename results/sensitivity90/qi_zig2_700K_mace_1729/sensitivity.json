@@ -1,0 +1,86 @@
+{
+  "structure": {
+    "stride_fs": 50,
+    "median_framework_coherent_ratio": 0.6605808903391446,
+    "max_persistent_shell_change_ps": 0.0,
+    "structural_risk_flag": false
+  },
+  "temp_mean": 696.2471502618188,
+  "fractions": [
+    0.3,
+    0.3,
+    0.45,
+    0.1,
+    0.25,
+    0.25,
+    0.45,
+    0.3,
+    0.4
+  ],
+  "blocks": [
+    {
+      "start_frame": 1000,
+      "end_frame": 4000,
+      "D_candidate_cm2_s": 3.449973790768339e-05,
+      "log_slope": 0.9595703995755309,
+      "D_c_candidate_cm2_s": 7.575241677467833e-05,
+      "log_slope_c": 1.1953267273689296,
+      "D_perpendicular_candidate_cm2_s": 1.3873398474186064e-05,
+      "log_slope_perpendicular": 0.6284773461594072
+    },
+    {
+      "start_frame": 4001,
+      "end_frame": 7000,
+      "D_candidate_cm2_s": 3.050927310236538e-05,
+      "log_slope": 0.9493087541246886,
+      "D_c_candidate_cm2_s": 3.012002250456094e-05,
+      "log_slope_c": 0.8958604138858606,
+      "D_perpendicular_candidate_cm2_s": 3.07038984012676e-05,
+      "log_slope_perpendicular": 0.9779119011200782
+    },
+    {
+      "start_frame": 7001,
+      "end_frame": 10000,
+      "D_candidate_cm2_s": 2.5392512245844836e-05,
+      "log_slope": 0.8139900499292805,
+      "D_c_candidate_cm2_s": 2.8040656429118228e-05,
+      "log_slope_c": 0.6782647357831434,
+      "D_perpendicular_candidate_cm2_s": 2.406844015420819e-05,
+      "log_slope_perpendicular": 0.9228327001957068
+    }
+  ],
+  "block_status": "passes_within_trajectory_diagnostic",
+  "window_status": "candidate_requires_sampling_validation",
+  "fits": [
+    {
+      "lag_ps": [
+        4.5,
+        18.0
+      ],
+      "points": 1351,
+      "log_slope": 0.9789841925683235,
+      "slope_A2_per_ps": 2.0262762984010654,
+      "candidate_D_cm2_per_s": 3.3771271640017757e-05
+    },
+    {
+      "lag_ps": [
+        9.0,
+        22.5
+      ],
+      "points": 1351,
+      "log_slope": 1.0156122616053598,
+      "slope_A2_per_ps": 2.0771045069982206,
+      "candidate_D_cm2_per_s": 3.4618408449970345e-05
+    },
+    {
+      "lag_ps": [
+        13.5,
+        27.0
+      ],
+      "points": 1351,
+      "log_slope": 1.0063934943139097,
+      "slope_A2_per_ps": 2.05050297707593,
+      "candidate_D_cm2_per_s": 3.417504961793217e-05
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"model": "mace", "device": "cuda", "energy_difference_eV_atom": 1.220703125e-06, "force_component_RMSE_eV_A": 6.22414743038015e-07, "force_max_abs_eV_A": 2.5033950805664062e-06, "seconds_per_step": 0.025840098131448032}

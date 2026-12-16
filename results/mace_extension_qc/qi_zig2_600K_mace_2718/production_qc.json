@@ -1,0 +1,75 @@
+{
+  "run": "results/extensions/qi_zig2_600K_mace_2718",
+  "temperature_K": 600,
+  "equilibration_steps": 10000,
+  "total_steps": 210000,
+  "temperature_mean_K": 599.0509624956998,
+  "temperature_sample_sd_K": 71.07679871021661,
+  "status": "msd_window_insufficient",
+  "numeric_flags": [
+    "msd_window_insufficient",
+    "inconsistent_blocks"
+  ],
+  "candidate_D_cm2_s": 1.9868739187679104e-05,
+  "block_status": "inconsistent_blocks",
+  "blocks": [
+    {
+      "start_frame": 1000,
+      "end_frame": 7666,
+      "D_candidate_cm2_s": 3.066924818106191e-05,
+      "log_slope": 0.9552963223599001,
+      "D_c_candidate_cm2_s": 6.124805306165568e-05,
+      "log_slope_c": 0.9824585355713654,
+      "D_perpendicular_candidate_cm2_s": 1.5379845740765042e-05,
+      "log_slope_perpendicular": 0.9055468265917073
+    },
+    {
+      "start_frame": 7667,
+      "end_frame": 14333,
+      "D_candidate_cm2_s": 2.057829077386032e-05,
+      "log_slope": 0.7885137489641952,
+      "D_c_candidate_cm2_s": 3.1232076391582095e-05,
+      "log_slope_c": 0.7433343722101604,
+      "D_perpendicular_candidate_cm2_s": 1.5251397964999417e-05,
+      "log_slope_perpendicular": 0.8408724189023903
+    },
+    {
+      "start_frame": 14334,
+      "end_frame": 21000,
+      "D_candidate_cm2_s": 2.8736166193418366e-05,
+      "log_slope": 0.9586590971954819,
+      "D_c_candidate_cm2_s": 5.158660962740369e-05,
+      "log_slope_c": 1.0773949379388923,
+      "D_perpendicular_candidate_cm2_s": 1.7310944476425666e-05,
+      "log_slope_perpendicular": 0.8250946666675004
+    }
+  ],
+  "long_range_fraction_per_10ps": [
+    0.05,
+    0.25,
+    0.3,
+    0.4,
+    0.25,
+    0.2,
+    0.25,
+    0.05,
+    0.1,
+    0.25,
+    0.15,
+    0.1,
+    0.3,
+    0.25,
+    0.3,
+    0.25,
+    0.4,
+    0.3,
+    0.25,
+    0.1
+  ],
+  "structure_diagnostic": {
+    "stride_fs": 50.0,
+    "median_framework_coherent_ratio": 0.7043109361499171,
+    "max_persistent_shell_change_ps": 0.0,
+    "structural_risk_flag": false
+  }
+}

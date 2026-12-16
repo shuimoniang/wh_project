@@ -1,0 +1,41 @@
+test_device_backend_and_seed (test_campaign_validation.CampaignValidation) ... ok
+test_duplicate_physical_seed_across_devices (test_campaign_validation.CampaignValidation) ... ok
+test_prefix_fork_is_rejected_even_when_manifest_matches (test_campaign_validation.CampaignValidation) ... ok
+test_seed_spread_includes_failed_seed_and_equality (test_campaign_validation.CampaignValidation) ... ok
+test_ambiguous_allocation (test_device.DeviceTests) ... ok
+test_cpu_legacy (test_device.DeviceTests) ... ok
+test_reject_cpu_fallback (test_device.DeviceTests) ... ok
+test_incomplete_or_duplicated_extension_rejected (test_extension_review.ExtensionReview) ... ok
+test_no_crossing_matches_direct_pairs (test_extension_review.ExtensionReview) ... ok
+test_shell_event_spans_keep_last_sample_and_interruptions (test_extension_review.ExtensionReview) ... ok
+test_unequal_halves_rejected (test_extension_review.ExtensionReview) ... ok
+test_display_extrema_equal_exhaustive_corner_search (test_reference_windows.ReferenceWindows) ... ok
+test_exclude_non_campaign_and_unmatched_temperatures (test_reference_windows.ReferenceWindows) ... ok
+test_failed_block_still_counts (test_seed_gate.SeedGateTest) ... ok
+test_risk_is_not_physical_failure (test_seed_gate.SeedGateTest) ... ok
+test_anisotropic_random_walk (test_transport.TransportTests) ... ok
+test_arrhenius (test_transport.TransportTests) ... ok
+test_arrhenius_comparisons_use_only_shared_repeated_temperatures (test_transport.TransportTests) ... ok
+test_diffusion_release_requires_qc_and_scientific_review (test_transport.TransportTests) ... ok
+test_framework_coherence_is_periodic_and_translation_invariant (test_transport.TransportTests) ... ok
+test_framework_order_cli_records_reference_frame_and_lags (test_transport.TransportTests) ... ok
+test_matched_displacements_recover_framework_corrected_msd (test_transport.TransportTests) ... ok
+test_matching_cadence_and_periodic_start (test_transport.TransportTests) ... ok
+test_partial_rdf_density_normalization (test_transport.TransportTests) ... ok
+test_real_aimd (test_transport.TransportTests) ... ok
+test_reference_windows_keep_one_cadence_and_discard_incomplete_tail (test_transport.TransportTests) ... ok
+test_restart_preserves_thermostat_and_frame_sequence (test_transport.TransportTests) ... {"start_step": 0, "end_step": 6, "elapsed_seconds_with_sampling": 0.012769857421517372, "temperature_K": [398.32895732404506, 419.75536043506423]}
+{"start_step": 6, "end_step": 12, "elapsed_seconds_with_sampling": 0.009347256273031235, "temperature_K": [331.6177976548161, 380.2096354838174]}
+{"start_step": 0, "end_step": 6, "elapsed_seconds_with_sampling": 0.012362191453576088, "temperature_K": [398.32895732404506, 419.75536043506423]}
+{"start_step": 6, "end_step": 12, "elapsed_seconds_with_sampling": 0.012236470356583595, "temperature_K": [331.6177976548161, 380.2096354838173]}
+ok
+test_site_images_and_residence_filter (test_transport.TransportTests) ... ok
+test_static_and_uniform_drift (test_transport.TransportTests) ... ok
+test_tracer_vacf_removes_shared_motion_and_matches_direct_dot_products (test_transport.TransportTests) ... ok
+test_unwrap_skew_cell (test_transport.TransportTests) ... ok
+test_xdatcar_counter_reset_separates_runs (test_transport.TransportTests) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 0.572s
+
+OK

@@ -1,0 +1,1 @@
+{"model": "m3gnet", "device": "cuda", "energy_difference_eV_atom": -0.00010009765625, "force_component_RMSE_eV_A": 0.00021426007813361004, "force_max_abs_eV_A": 0.0009410753846168518, "seconds_per_step": 0.01429046206176281}

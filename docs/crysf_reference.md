@@ -113,3 +113,17 @@ PYTHONPATH=/tmp/umlip-torch-stack python3 -m scripts.site_hops \
   /tmp/crysf-site-full --map-structure data/reference/crysf_lgps_650K/first_frame.extxyz \
   --frame-fs 15 --coordinates wrapped --duration-fs 199980
 ```
+
+### 650 K 双势 19.98 ps 同窗复查
+
+复用上文 M3GNet 的 --reference-windows 参数，对 CHGNet 的 30 ps 轨迹取最后 19.98 ps。两个输出的 reference_windows.csv 经 cmp 完全一致。保持 30 fs 间隔，三个延迟窗均不超过观察长度的三分之一。短窗统计仅用于灵敏度分析。
+
+```bash
+export PYTHONPATH=/tmp/umlip-torch-stack MPLBACKEND=Agg
+out=results/pilot/crysf_lgps_650K_chgnet_1729_reference_windows
+python3 -m scripts.match_aimd data/reference/crysf_lgps_650K/XDATCAR results/pilot/crysf_lgps_650K_chgnet_1729 "$out" --aimd-frame-fs 15 --aimd-temperature-k 650 --model-skip-fs 10020 --duration-fs 19980 --lag-low-ps 2 --lag-high-ps 5 --reference-windows
+python3 -m scripts.plot_matched_msd "$out" results/pilot/figures/paired_19p98ps.svg --model CHGNet --extra-model M3GNet results/pilot/crysf_lgps_650K_m3gnet_1729_reference_windows
+python3 -m scripts.matched_lag_review
+```
+
+从头复算时使用空输出目录，已保存两套 matched_msd.csv 时可直接运行末行。

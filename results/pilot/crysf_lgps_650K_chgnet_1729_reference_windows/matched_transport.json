@@ -1,0 +1,79 @@
+{
+  "aimd": "data/reference/crysf_lgps_650K/XDATCAR",
+  "model_run": "results/pilot/crysf_lgps_650K_chgnet_1729",
+  "temperature_K": 650.0,
+  "aimd_skip_ps": 0.0,
+  "model_skip_ps": 10.02,
+  "sampled_duration_ps": 19.98,
+  "shared_frame_spacing_fs": 30.0,
+  "matched_frame_count": 667,
+  "status": "exploratory_requires_sampling_validation",
+  "fits": {
+    "li_msd_A2": {
+      "aimd": {
+        "lag_ps": [
+          2.01,
+          4.98
+        ],
+        "points": 100,
+        "log_slope": 0.7928479348040074,
+        "slope_A2_per_ps": 0.7472661307704895,
+        "candidate_D_cm2_per_s": 1.2454435512841493e-05
+      },
+      "model": {
+        "lag_ps": [
+          2.01,
+          4.98
+        ],
+        "points": 100,
+        "log_slope": 0.7516927327628957,
+        "slope_A2_per_ps": 2.5380745307956647,
+        "candidate_D_cm2_per_s": 4.2301242179927744e-05
+      }
+    },
+    "li_parallel_c_msd_A2": {
+      "aimd": {
+        "lag_ps": [
+          2.01,
+          4.98
+        ],
+        "points": 100,
+        "log_slope": 0.8635644352869964,
+        "slope_A2_per_ps": 0.4504591890817634,
+        "candidate_D_cm2_per_s": 2.2522959454088172e-05
+      },
+      "model": {
+        "lag_ps": [
+          2.01,
+          4.98
+        ],
+        "points": 100,
+        "log_slope": 0.7225050542160976,
+        "slope_A2_per_ps": 1.2366011521025098,
+        "candidate_D_cm2_per_s": 6.183005760512549e-05
+      }
+    },
+    "li_perpendicular_c_msd_A2": {
+      "aimd": {
+        "lag_ps": [
+          2.01,
+          4.98
+        ],
+        "points": 100,
+        "log_slope": 0.7061096559830992,
+        "slope_A2_per_ps": 0.29680694168872623,
+        "candidate_D_cm2_per_s": 7.420173542218156e-06
+      },
+      "model": {
+        "lag_ps": [
+          2.01,
+          4.98
+        ],
+        "points": 100,
+        "log_slope": 0.7823208848745065,
+        "slope_A2_per_ps": 1.301473378693155,
+        "candidate_D_cm2_per_s": 3.2536834467328876e-05
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "device": "cuda",
+  "framework": "2.20.0",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "model": "m3gnet",
+  "structure": "data/qi_zig2_relaxed.cif",
+  "atom_count": 50,
+  "seed": 1729,
+  "timestep_fs": 1,
+  "target_temperature_K": 700,
+  "initial_energy_eV": -215.79959106445312,
+  "initial_max_abs_force_eV_per_A": 0.2122146040201187,
+  "warmup_steps": 10,
+  "timed_steps": 40,
+  "trajectory_stride_steps": 1,
+  "elapsed_seconds_including_trajectory_writes": 0.5716184824705124,
+  "timed_steps_temperature_range_K": [
+    283.9652239513164,
+    497.10285858265564
+  ],
+  "final_temperature_K": 368.2068227929591
+}

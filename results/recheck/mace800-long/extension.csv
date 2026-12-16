@@ -1,0 +1,4 @@
+run_id,stage,reference_id,temperature_K,model,seed,structure,step_fs,equilibration_steps,target_total_steps,checkpoint_steps,state,run_manifest
+qi_zig2_800K_mace_1729,production_candidate,qi_zig2,800,mace,1729,data/qi_zig2_relaxed.cif,1,10000,210000,210000,target_reached_pending_qc,results/extensions/qi_zig2_800K_mace_1729/run.json
+qi_zig2_800K_mace_2718,production_candidate,qi_zig2,800,mace,2718,data/qi_zig2_relaxed.cif,1,10000,210000,210000,target_reached_pending_qc,results/extensions/qi_zig2_800K_mace_2718/run.json
+qi_zig2_800K_mace_3141,production_candidate,qi_zig2,800,mace,3141,data/qi_zig2_relaxed.cif,1,10000,210000,210000,target_reached_pending_qc,results/extensions/qi_zig2_800K_mace_3141/run.json

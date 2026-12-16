@@ -1,0 +1,4 @@
+run_id,stage,reference_id,temperature_K,model,seed,structure,step_fs,equilibration_steps,target_total_steps,checkpoint_steps,state,run_manifest
+beta_li3ps4_548K_mace_1729,production_candidate,prx_li3ps4,548,mace,1729,data/beta_li3ps4_cells/beta_li3ps4_548K.extxyz,1,10000,210000,0,planned_unstarted,
+beta_li3ps4_548K_mace_2718,production_candidate,prx_li3ps4,548,mace,2718,data/beta_li3ps4_cells/beta_li3ps4_548K.extxyz,1,10000,210000,0,planned_unstarted,
+beta_li3ps4_548K_mace_3141,production_candidate,prx_li3ps4,548,mace,3141,data/beta_li3ps4_cells/beta_li3ps4_548K.extxyz,1,10000,210000,0,planned_unstarted,

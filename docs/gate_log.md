@@ -54,3 +54,13 @@
 短测每 1 fs 步含轨迹写入，40 步约为 MACE 630 ms/步、CHGNet 210 ms/步、M3GNet 50 ms/步。每模型用 1 线程，各进程曾同时运行。用这组短测速度粗估 90 条、每条 110 ps 的矩阵，约 815 单核小时，理想八路并发约 102 小时。这个量级估算未计第二体系原子数、长期 I/O 优化、批调度和温控。需用独占稳态计时重估，再判断补充算力。
 
 VASP 6.5.1 的 12 步 BO NVT 短测成功退出，配置见 `configs/vasp_zig2_smoke/`。4 MPI rank、每 rank 1 线程，50 原子，2 fs 步长。12 次 SCF 均达到 EDIFF，XDATCAR 有 12 帧。最后 8 个 `LOOP+` wall times 的中位数为 1.9962 s/step（范围 1.9317–2.3921 s），按 2 fs 折合 998.1 wall s/ps。厚度极短且温度仍在过渡，MLIP 使用单线程且轨迹 I/O 边界与 DFT 不同。C7 仍为 PARTIAL，后续需匹配资源和稳态计时边界。原始 OSZICAR、XDATCAR、POSCAR、stdout 和 OUTCAR 计时/收敛摘录在 `results/smoke/vasp/`。完整 OUTCAR SHA-256 为 `ff0032cdc7c73ab5ab017b438b8e21a6e87dc642a5f2674ac50599339da779d9`。本地 Li/Ge/P/S 顺序的 PBE POTCAR SHA-256 为 `8b3a5a60645c29097c881c8a167fbc0bee556e46c1cb43620718a93e4ae24d1d`，仅保留哈希和元素顺序。
+
+2026-12-15 20:37 GPU 复查。沙箱内外同为 2026-rgzn-wh18，未见 NVIDIA PCI 设备或 /dev/nvidia*，nvidia-smi 无法连接，宿主用户环境 torch 2.9.1+cu128 报告 0 个 CUDA 设备。未发现 Slurm、PBS、LSF 命令。仅说明此节点情况。当前 run_priority_queue.sh 禁用 CUDA，smoke_models.py 的 MACE 和 CHGNet 固定 CPU。GPU 迁移须另建运行目录并核对设备、精度、权重和首帧 E/F，再测稳态吞吐，不能仅删除环境变量或直接把异构轨迹当成同一后端续跑。
+
+20:48 只读检查 28 条已启动正式轨迹，均读回末块原子坐标、动量和恒温器，并验证温度与结构输入。哈希及最近 20 块的耗时外推见 results/checkpoint_audit.csv。MACE 700 K 种子 1729 在 102000 步尚需约 50 单核分钟，超过当前剩余预算。未执行额外续跑。
+
+20:53 清单覆盖 23 条跑满的正式轨迹，累计 2,917,000 步。用 scripts/index_trajectory_archive.py 索引 41 个独立目录（含预实验），18,924 项共 1,658,621,876 字节，sha256sum --quiet -c 全部通过。报告、README、docs 的相对 Markdown 链接逐项检查未发现缺失路径。原始目录与索引在同一机器，异地备份未证实。该项是阶段复核。
+
+20:55 逐种子表分列数值检查、结构警报和复核意见。22 项测试通过，已发布误差文件与调整前逐字节一致。20:53 清单中的 67 个未完成条件均已生成命令，用 bash -n 验证语法，未执行。按现有单核速率估算八核负载 101.8–102.8 小时，未计进一步收敛性检查。没有新预算授权。
+
+2026-12-15 nf5468 迁移复核。Gate 0 已复查公开入口，Gate 1 继续采用 CrySF A 级和两套 B 级，Dryad 401/403。Gate 2 三模型 GPU E/F 与 50 步通过，22 项测试通过。Gate 3 两材料实测见 results/recheck/budget.csv，GPU 不替代 CPU C7。Gate 4–6 PARTIAL，正式 GPU 两队列已提交首块，尚无新满长结果。详见 report/transfer_review.md。

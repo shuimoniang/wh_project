@@ -1,0 +1,30 @@
+{
+  "id": "qi_zig2_500K_chgnet_3141",
+  "risk": false,
+  "numeric": "numeric_checks_pass",
+  "candidate_90_cm2_s": 3.937889068445693e-05,
+  "log_slope_90": 0.9112420717637356,
+  "candidate_100_cm2_s": 3.989875502789543e-05,
+  "log_slope_100": 0.9126422809067968,
+  "stride_fs": 50.0,
+  "median_framework_coherent_ratio": 0.6201488465824917,
+  "max_persistent_shell_change_ps": 0.0,
+  "structural_risk_flag": false,
+  "initial_momentum_error": 0.0,
+  "direct_msd_error_A2": 7.105427357601002e-14,
+  "mean_K": 499.61753711304794,
+  "flags": [],
+  "block_alpha": [
+    0.9167781636603192,
+    0.971548897881751,
+    1.094076616942562
+  ],
+  "block_D": [
+    3.9958276143552746e-05,
+    4.780342231261123e-05,
+    5.624394287546795e-05
+  ],
+  "ions_crossing_cell": 19,
+  "mean_5A_fraction": 0.42000000000000004,
+  "intervals_5A": 9
+}

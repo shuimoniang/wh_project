@@ -1,0 +1,6 @@
+mace 573 1729 beta_li3ps4_573K_mace_1729
+mace 498 1729 beta_li3ps4_498K_mace_1729
+mace 573 2718 beta_li3ps4_573K_mace_2718
+mace 498 2718 beta_li3ps4_498K_mace_2718
+mace 573 3141 beta_li3ps4_573K_mace_3141
+mace 498 3141 beta_li3ps4_498K_mace_3141

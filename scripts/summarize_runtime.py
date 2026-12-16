@@ -83,6 +83,7 @@ def matched_records(results):
                 or metadata["temperature_K"] != 700 or metadata["seed"] != 1729
                 or metadata["step_fs"] != 2 or metadata["stride"] != width
                 or metadata["chunk"] != width or metadata["cpu_ids"] != [5]
+                or metadata.get("device", "cpu") != "cpu"
                 or (model == "mace" and metadata.get("backend") != "fastatomstruct")
             ):
                 raise ValueError(f"Inconsistent matched timing setup: {run}")
@@ -114,6 +115,8 @@ def main():
         if not (run / "run.json").is_file():
             continue
         metadata = json.loads((run / "run.json").read_text())
+        if metadata.get("device", "cpu") != "cpu":
+            continue
         chunks = [json.loads(path.read_text()) for path in sorted(run.glob("chunk-*/chunk.json"))]
         if run.name in {"qi_zig2_700K_mace_1729_rust", "qi_zig2_700K_chgnet_1729", "qi_zig2_700K_m3gnet_1729"}:
             chunks = [row for row in chunks if row["end_step"] <= 30000]

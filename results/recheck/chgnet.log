@@ -1,0 +1,31 @@
+OK /home/lijm2024/ysc/wh_project/env-torch/lib/python3.10/site-packages/chgnet/pretrained/0.3.0/chgnet_0.3.0_e29f68s314m37.pth.tar
+/home/lijm2024/ysc/wh_project/env-torch/lib/python3.10/site-packages/chgnet/model/model.py:876: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  volumes = torch.tensor(volumes, dtype=datatype, device=atomic_numbers.device)
+CHGNet v0.3.0 initialized with 412,525 parameters
+CHGNet will run on cuda
+CHGNet will run on cuda
+{
+  "device": "cuda",
+  "framework": "2.9.1+cu128",
+  "cuda": "12.8",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "model": "chgnet",
+  "structure": "data/qi_zig2_relaxed.cif",
+  "atom_count": 50,
+  "seed": 1729,
+  "timestep_fs": 1,
+  "target_temperature_K": 700,
+  "initial_energy_eV": -228.39308166503906,
+  "initial_max_abs_force_eV_per_A": 0.17365403473377228,
+  "warmup_steps": 10,
+  "timed_steps": 40,
+  "trajectory_stride_steps": 1,
+  "elapsed_seconds_including_trajectory_writes": 1.5444619171321392,
+  "timed_steps_temperature_range_K": [
+    276.1920474898458,
+    488.5543680301774
+  ],
+  "final_temperature_K": 336.872095765395
+}
+{"model": "chgnet", "device": "cuda", "energy_difference_eV_atom": 0.0, "force_component_RMSE_eV_A": 9.902685693780076e-07, "force_max_abs_eV_A": 3.7476420402526855e-06, "seconds_per_step": 0.03861154792830348}

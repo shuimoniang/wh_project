@@ -28,3 +28,23 @@ POTCAR*
 /results/**/.writing-*/
 /results/**/.lock
 /results/**/*.lock
+
+# Local migration archives and copied third-party inputs
+/migration/weights/
+/migration/reference/
+/transfer/
+
+# GPU simulation checkpoints and local evidence caches
+/results/gpu_runs/*/chunk-*/
+/results/gpu_timing/*/chunk-*/
+/results/gpu_probe/*/*.traj
+/results/recheck/*.response
+/results/recheck/*.download
+/results/recheck/supp.txt
+/results/recheck/*.gpu*
+/results/extensions/*/chunk-*/
+/results/gpu_halfstep/*/chunk-*/
+
+# Local transfer snapshot
+/migration/history.bundle
+/FILES.sha256

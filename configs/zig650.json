@@ -1,0 +1,36 @@
+{
+  "models": [
+    "mace",
+    "chgnet",
+    "m3gnet"
+  ],
+  "seeds": [
+    1729,
+    2718,
+    3141
+  ],
+  "start_step_fs": 1,
+  "equilibration_steps": 10000,
+  "production_steps": 100000,
+  "production_cohorts": {
+    "qi_zig2": {
+      "temperature_K": [
+        650
+      ],
+      "structure": "data/qi_zig2_relaxed.cif",
+      "reference": "qi_zig2"
+    }
+  },
+  "pilot_target_steps": {},
+  "production_continuations": {
+    "qi_zig2_650K_mace_1729": "gpu_runs/qi_zig2_650K_mace_1729",
+    "qi_zig2_650K_mace_2718": "gpu_runs/qi_zig2_650K_mace_2718",
+    "qi_zig2_650K_mace_3141": "gpu_runs/qi_zig2_650K_mace_3141",
+    "qi_zig2_650K_chgnet_1729": "gpu_runs/qi_zig2_650K_chgnet_1729",
+    "qi_zig2_650K_chgnet_2718": "gpu_runs/qi_zig2_650K_chgnet_2718",
+    "qi_zig2_650K_chgnet_3141": "gpu_runs/qi_zig2_650K_chgnet_3141",
+    "qi_zig2_650K_m3gnet_1729": "gpu_runs/qi_zig2_650K_m3gnet_1729",
+    "qi_zig2_650K_m3gnet_2718": "gpu_runs/qi_zig2_650K_m3gnet_2718",
+    "qi_zig2_650K_m3gnet_3141": "gpu_runs/qi_zig2_650K_m3gnet_3141"
+  }
+}

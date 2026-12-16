@@ -1,0 +1,17 @@
+[
+  [
+    "chg700-long/extension.csv",
+    "results/extension_qc",
+    "chg700-long/decisions.csv"
+  ],
+  [
+    "combined38/mace600.csv",
+    "results/mace_extension_qc",
+    "combined38/decisions.csv"
+  ],
+  [
+    "mace800-long/extension.csv",
+    "results/mace_extension_qc",
+    "mace800-long/decisions.csv"
+  ]
+]

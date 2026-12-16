@@ -1,0 +1,9 @@
+{
+  "parent": "results/gpu_runs/qi_zig2_800K_chgnet_3141",
+  "parent_device": "cuda",
+  "parent_backend": "default",
+  "parent_manifest_sha256": "0ae7665e9f28a5b1fafedb45c91e7fb5b89ec08462978cf107872c0a79e6bb4c",
+  "parent_end_step": 110000,
+  "target_step": 210000,
+  "index_sha256": "7af711550be40ec8f2ba02926130c53a8a6a607c20c44234044fe5ba1f45c84c"
+}

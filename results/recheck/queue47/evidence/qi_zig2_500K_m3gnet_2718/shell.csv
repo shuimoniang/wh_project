@@ -1,0 +1,2 @@
+id,cadence_fs,atom_index,species,first_ps,last_ps,span_ps,recovered,n_sets,initial_S,mode_S,mode_fraction,median_r5_minus_r4_A
+qi_zig2_500K_m3gnet_2718,10,20,Ge,25.66,25.66,0.0,True,1,35/37/42/44,29/35/42/44,1.0,0.018372378161281233

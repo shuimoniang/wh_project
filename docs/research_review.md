@@ -34,3 +34,7 @@
 ## 计时与资源
 
 Dryad 页面确认使用 Livermore Computing 和 Stampede2，但没有同任务边界的逐步 wall time。短程方案优先检查本机构建的 VASP 6.5.1（含 gamma 可执行文件和 Intel oneAPI 库），核对使用许可、MPI、PBE PAW 和正常收敛。公开替代为 [CP2K](https://www.cp2k.org/features/) 与 [ASE CP2K 接口](https://www.cp2k.org/tools/ase/index.html)，先核验每个元素的 PBE 赝势与基组。BO AIMD 自测版本只提供本研究自测的速度基线，Dryad CPMD 的速度仍然未知。[Bohrium CP2K 工作流](https://bohrium-doc.dp.tech/en/docs/software/CP2K/) 已定位，授权账户和配额待核实。
+
+### 迁移后复核 β 相激活能（2026-12-15）
+
+[Žguns 与 Yildiz 补充材料](https://journals.aps.org/prxenergy/supplemental/10.1103/PRXEnergy.1.023003/SM.pdf) 第 24 页区分两种温区，正文偏好去掉约 650 K 的第二种拟合。第 25 页图 S18 左侧零应变示踪量给出全温区 0.46±0.01 eV、去最高温 0.49±0.02 eV。表 S2 的 0.46 eV 对应前者。表 S3 实际温度分别为 498–648、498–598 K。将表 S3 每条轨迹的相对误差近似为 ln D 的标准差，以其倒数加权残差，得到 0.46356±0.01186、0.48676±0.02076 eV。作者未在上述段落指定确切权重，此为可复现的数值解释。加权截距 log10(A/[m²/s]) 为 −5.31、−5.10，原图 −5.32、−5.10，精度有限。未加权逐轨迹拟合分别为 0.49766、0.51880 eV。按温度求算术平均再等权拟合为 0.49317、0.51276 eV。拟合误差为回归斜率标准误。[复算表](../results/recheck/windows/beta_methods.csv)

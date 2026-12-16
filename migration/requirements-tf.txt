@@ -1,0 +1,8 @@
+# Separate environment. Check platform GPU dependencies before use.
+tensorflow==2.20.0
+tf-keras==2.20.1
+ase==3.26.0
+numpy==2.2.6
+scipy==1.16.1
+pymatgen==2024.10.3
+m3gnet==0.2.4

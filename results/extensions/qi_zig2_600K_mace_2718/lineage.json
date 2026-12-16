@@ -1,0 +1,13 @@
+{
+  "parent": "results/production/qi_zig2_600K_mace_2718",
+  "parent_device": "cpu",
+  "parent_backend": "fastatomstruct",
+  "parent_manifest_sha256": "dea0a57f616483db32cdbed9eb7a9340195b9f535ce0209bcde5a595745caaf8",
+  "parent_end_step": 110000,
+  "target_step": 210000,
+  "cpu_directory": "results/production/qi_zig2_600K_mace_2718",
+  "cpu_manifest_sha256": "dea0a57f616483db32cdbed9eb7a9340195b9f535ce0209bcde5a595745caaf8",
+  "cpu_end_step": 110000,
+  "cuda_first_step": 110001,
+  "replay_sha256": "bfeefb0622773d4290de9df90702946b1160bd0efc08a635a98543e4869d15c8"
+}

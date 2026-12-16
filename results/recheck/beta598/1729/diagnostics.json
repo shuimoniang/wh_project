@@ -1,0 +1,32 @@
+{
+  "run": "beta_li3ps4_598K_mace_1729",
+  "numeric": "insufficient_long_range_displacements",
+  "stride_fs": 50.0,
+  "median_framework_coherent_ratio": 0.5825180520061449,
+  "max_persistent_shell_change_ps": 0.0,
+  "structural_risk_flag": false,
+  "P_order": 0.8441402264944844,
+  "S_order": 0.6434248123540185,
+  "P_max_span_A": 0.6662884592460689,
+  "shell_retained": 1.0,
+  "rotation_deg": 10.367169231387612,
+  "peak_A": 2.075,
+  "lag_10ps": {
+    "msd_A2": 16.103502333569704,
+    "median_A2": 15.931466971254139,
+    "top_five_share": 0.16288975325306299,
+    "fraction_ge5A": 0.21104599488945675
+  },
+  "lag_20ps": {
+    "msd_A2": 30.30415200642194,
+    "median_A2": 30.083269682600125,
+    "top_five_share": 0.19423782965155242,
+    "fraction_ge5A": 0.4319225721784777
+  },
+  "lag_25ps": {
+    "msd_A2": 37.383002473101804,
+    "median_A2": 36.56147954349149,
+    "top_five_share": 0.20529873869213072,
+    "fraction_ge5A": 0.5170560591921077
+  }
+}
