@@ -1,0 +1,8 @@
+scenario,comparison_pair,temperature_K,status,reference_id,model,Ea_eV,slope_standard_error_eV,seed_combination_Ea_min_eV,seed_combination_Ea_max_eV,reference_Ea_eV,reference_slope_standard_error_eV,Ea_error_eV,signed_Ea_error_eV,reference_display_low_eV,reference_display_high_eV,reference_interval,signed_error_envelope_min_eV,signed_error_envelope_max_eV,residual_dof
+without_650,chgnet/mace,700/800,insufficient_common_temperatures,,,,,,,,,,,,,,,,
+without_650,chgnet/m3gnet,,insufficient_common_temperatures,,,,,,,,,,,,,,,,
+without_650,m3gnet/mace,,insufficient_common_temperatures,,,,,,,,,,,,,,,,
+with_650,chgnet/mace,650/700/800,candidate_requires_phase_and_mechanism_review,qi_zig2,chgnet,0.0632966573324468,0.030379686570728814,0.015502807979743228,0.10822111270834611,0.1475636930838406,0.02028474712489791,0.0842670357513938,-0.0842670357513938,0.11570867362446746,0.17941871254320496,±2 px digitization,-0.16391590456346172,-0.00748756091612135,1
+with_650,chgnet/mace,650/700/800,candidate_requires_phase_and_mechanism_review,qi_zig2,mace,0.1279168868536906,0.03125551376516434,0.09431132585772285,0.1842026131967734,0.1475636930838406,0.02028474712489791,0.01964680623015,-0.01964680623015,0.11570867362446746,0.17941871254320496,±2 px digitization,-0.08510738668548211,0.06849393957230593,1
+with_650,chgnet/m3gnet,,insufficient_common_temperatures,,,,,,,,,,,,,,,,
+with_650,m3gnet/mace,,insufficient_common_temperatures,,,,,,,,,,,,,,,,

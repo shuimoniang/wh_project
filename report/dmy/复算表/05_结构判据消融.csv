@@ -1,0 +1,8 @@
+﻿material,model,N,neither,both,coherence_only,exchange_only,either,if_drop_coherence_missed,if_drop_exchange_missed
+all,all,99,48,15,35,1,51,35,1
+prx_li3ps4,chgnet,15,0,2,13,0,15,13,0
+prx_li3ps4,m3gnet,15,0,2,13,0,15,13,0
+prx_li3ps4,mace,15,13,0,2,0,2,2,0
+qi_zig2,chgnet,18,18,0,0,0,0,0,0
+qi_zig2,m3gnet,18,0,11,7,0,18,7,0
+qi_zig2,mace,18,17,0,0,1,1,0,1
