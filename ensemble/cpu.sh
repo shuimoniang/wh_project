@@ -5,5 +5,5 @@ export TF_NUM_INTRAOP_THREADS=2 TF_NUM_INTEROP_THREADS=1
 lib=$1
 if [ "$1" = mace ]; then lib=mpa; fi
 export PYTHONPATH="local/lib:local/tf:../planA/lib-$lib:../github-latest"
-if [ "$1" = m3gnet ]; then export TF_USE_LEGACY_KERAS=1; exec "$HOME/miniforge3/envs/ai4m/bin/python" -u predict.py "$1" "${2:-50}"; fi
-exec /usr/bin/python3 -u predict.py "$1" "${2:-50}"
+if [ "$1" = m3gnet ]; then export TF_USE_LEGACY_KERAS=1; exec "$HOME/miniforge3/envs/ai4m/bin/python" -u "${ENTRY:-predict.py}" "$1" "${2:-50}"; fi
+exec /usr/bin/python3 -u "${ENTRY:-predict.py}" "$1" "${2:-50}"
