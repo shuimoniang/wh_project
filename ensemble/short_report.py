@@ -35,7 +35,7 @@ def nvt():
             if model=='mix': vel=frames[0].get_velocities()
             assert np.allclose(vel,frames[0].get_velocities())
         assert len(frames)==69 and np.allclose(frames[0].positions,initial.positions)
-        assert all(a.symbols==initial.symbols and np.allclose(a.cell,initial.cell) for a in frames)
+        assert all(np.array_equal(a.numbers,initial.numbers) and np.allclose(a.cell,initial.cell) for a in frames)
         li=initial.numbers==3
         sulfur=initial.numbers==16
         x=np.array([a.positions for a in frames])
