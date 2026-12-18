@@ -40,3 +40,34 @@ ENTRY=event_predict.py bash cpu.sh mpa
 ENTRY=event_predict.py bash cpu.sh dp
 /usr/bin/python3 paired.py
 ```
+
+## 集成势验收与一个不连续点
+
+[hybrid.py](hybrid.py) 用两个独立 Python 进程同时接收同一份 ASE Atoms。MPA 权重 0.34885369697399476，DPA 为余量。能量、力同步加权，仅用于固定晶胞，任一模型异常都停止。使用 planA 的兼容 DPA 权重，沿用 [FORCE.md](FORCE.md) 的版本限制。
+
+- NVIDIA L20-24Q，PyTorch 2.9.1+cu128，MACE 0.3.16，DeepMD 3.1.3。三个 50 原子构型和 CPU 缓存相比，MPA 最大分量差 1.01×10⁻⁵ eV/Å，DPA 低于 1.2×10⁻¹⁴。恢复单势和重新组合的最大力差 5.25×10⁻⁶，反转原子顺序再映射回来的最大差 3.42×10⁻⁶。预热后连续改变坐标 100 次，中位 0.16524 秒/步，两个进程 PyTorch 峰值分配分别 249889280、897502208 字节，不含驱动开销。
+- [中心差分](calculator_checks.csv)覆盖首个 50 原子构型的 Li 0 和 Ge 20。步长 0.001 Å 时集成平均绝对差 2.41 meV/Å。MPA 单精度在该步长平均差 6.91 meV/Å，0.01 Å 时下降到 1.38。DPA 在 0.001 Å 时最大差仅 0.0104 meV/Å，但 Li 的 y、z 在 0.003 Å 达到约 37 meV/Å。
+- 根据 [DeepMD 对 sel 的说明](https://docs.deepmodeling.org/projects/deepmd/en/latest/model/sel.html)，邻居容量不足可能破坏能量守恒。读取 compatible.pt 中 repinit 参数为 9 Å、120 个邻居，repformer 为 4 Å、40 个。[周期镜像统计](neighbors.csv)发现前者全部 50 个中心超限，最多 156 个。9 组 Li 有限差分中，5 组发生最近 120 个邻居的集合变化，恰对应全部 5 组 DPA 误差大于 10 meV/Å 的情况。
+- [CPU 局部扫描](crossing.csv)把 Li 0 沿 y 方向移动 −0.003 至 +0.003 Å，间隔 0.00025 Å。用相邻两点的力做梯形积分，加上能量差。23 个无替换区间残差均低于 10⁻¹¹ eV，唯一发生替换的区间（中心 23）残差 +0.000220524 eV。双势加权会保留约 65% 的 DPA 跳变贡献。该证据说明局部非光滑性，不能据此解释宏观扩散偏差。直接改 nsel 会改变模型输入及归一化，现阶段保留原权重，用 NVE 测量实际影响。
+
+```bash
+/usr/bin/python3 validate.py
+/usr/bin/python3 neighbors.py
+ENTRY=scan.py bash cpu.sh dp
+/usr/bin/python3 short_md.py nve
+/usr/bin/python3 short_report.py nve
+```
+
+## 900 K 初态的短时守恒
+
+从 round2 DPA 1729 的第 10000 步取同一晶胞、坐标和动量，实际初温 1029.68 K。Velocity Verlet，步长 1 fs，固定晶胞，0.5 ps，每 5 fs 记录。斜率为总能量对时间的最小二乘直线斜率除以 50。
+
+|势|最大绝对偏离（meV/原子）|漂移斜率（meV/原子/ps）|最小距离（Å）|
+|---|---:|---:|---:|
+|集成|0.0569|−0.0539|1.828|
+|DPA|0.0745|+0.0283|1.836|
+|MPA|0.0771|−0.0059|1.837|
+
+[明细](nve_drift.csv)。集成最大偏离与成员同量级，净力最大模长低于 10⁻⁶ eV/Å，允许进行短时恒温实验。集成斜率绝对值较大，单条 0.5 ps 不能证明长时间守恒。初态来自 DPA，不能把平均温度差直接归因于势的优劣。
+
+[静态数据与扩散基线总览](overview.png)，运行 `/usr/bin/python3 overview.py` 重建。左上每个点是一条合格种子，横坐标略微错开以减少遮挡。All single、Li single 分别按全体、Li 力误差选择单势，Pair Li 与 Fit Li 分别限制最多两势和允许六势非负拟合。
