@@ -18,7 +18,12 @@ def check(folder):
         last=read(chunk/'trajectory.traj')
         assert last.has('momenta') and np.isclose(last.get_temperature(),temps[-1])
     frame,x=read_positions(folder,'continuous',1001)
-    ref=read('../round2/runs/qi_zig2_900K_dp_1729/chunk-000000500/trajectory.traj',0)
+    if json.loads((folder/'run.json').read_text())['seed']!=1729:
+        from ase.md.velocitydistribution import MaxwellBoltzmannDistribution,Stationary
+        ref=read('../github-latest/data/qi_zig2_relaxed.cif')
+        MaxwellBoltzmannDistribution(ref,temperature_K=900,rng=np.random.default_rng(json.loads((folder/'run.json').read_text())['seed']))
+        Stationary(ref)
+    else: ref=read('../round2/runs/qi_zig2_900K_dp_1729/chunk-000000500/trajectory.traj',0)
     assert np.array_equal(frame.numbers,ref.numbers) and np.allclose(frame.cell,ref.cell)
     assert np.allclose(frame.positions,ref.positions) and np.allclose(frame.get_momenta(),ref.get_momenta())
     max_step=np.linalg.norm(np.diff(x,axis=0),axis=2).max()

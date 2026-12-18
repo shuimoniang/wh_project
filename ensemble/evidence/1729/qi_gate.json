@@ -1,0 +1,10 @@
+{
+  "folder": "local/qi_zig2_900K_mix_1729",
+  "mean_K": 884.9582247642741,
+  "second_half_K": 911.6903497121466,
+  "max_10fs_A": 0.4555265979329576,
+  "stride_fs": 50,
+  "median_framework_coherent_ratio": 0.6667111546494366,
+  "max_persistent_shell_change_ps": 0.0,
+  "structural_risk_flag": false
+}
