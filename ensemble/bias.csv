@@ -1,0 +1,7 @@
+model,accepted,negative,excluded,excluded_negative,temperatures,r_T_logbias,Ea_ref_eV,Ea_model_eV
+mace,11,0,9,0,5,-0.8490155899594084,0.17486731146992235,0.12742061782285574
+chgnet,16,0,2,0,6,-0.8067808449279219,0.16948848063124616,0.11116838970977765
+m3gnet,0,0,18,0,0,,,
+mpa,1,0,4,1,1,,,
+matter,1,0,4,0,1,,,
+dp,1,0,4,1,1,,,
