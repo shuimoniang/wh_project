@@ -26,3 +26,5 @@ python3 labels.py
 ```
 
 LGPS 取前 100 条 DFT-PBE 构型，仅供静态核验，非连续轨迹。LiPS-25 测试集标为 AIMD_li3ps4 的 18 帧实际为 Li48P16S63，不可当成理想 β 相。两者均非 Qi 轨迹配套力标签。
+
+受力实验、冻结权重验证和误差筛查见 [FORCE.md](FORCE.md)。
