@@ -1,0 +1,12 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+last=none
+while true; do
+ count=$(find qc -name production_qc.json |wc -l)
+ if [[ $last != "$count" ]]; then
+  bash summary && last=$count
+ fi
+ if ! pgrep -f '^/usr/bin/python3 -u worker.py ' >/dev/null && ! tmux has-session -t =lithium2 2>/dev/null && ! tmux has-session -t =lithium2-dp 2>/dev/null && ! tmux has-session -t =lithium2-mpa 2>/dev/null; then bash summary; exit; fi
+ sleep 180
+done

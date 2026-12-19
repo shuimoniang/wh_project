@@ -1,0 +1,5 @@
+deps/
+tidynamics
+runs/
+*.lock
+__pycache__/

@@ -1,0 +1,20 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+lane=${1:-queue}
+exec 9>"$lane.lock"
+flock -n 9
+export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 DP_INTRA_OP_PARALLELISM_THREADS=2 DP_INTER_OP_PARALLELISM_THREADS=1 TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1
+mkdir -p logs qc
+(cd ../planA; sha256sum -c weights.sha256; echo '45992d4e0b27feb2b7596ce8065426687b6164ed1e1bc20fed027caf55da4f7c  compatible.pt' | sha256sum -c -)
+while read -r id model T seed src; do
+ if [ ! -d runs/$id/chunk-000110000 ]; then
+  left=$(($(cat deadline)-$(date +%s)))
+  ((left>120)) || exit 2
+  echo "$(date -Iseconds) $id"
+  PYTHONPATH="$PWD/../planA/lib-$model:$PWD/../github-latest" timeout -k 10 "$left" /usr/bin/python3 -u worker.py "$id" "$model" "$T" "$seed" "$src" >>logs/$id 2>&1 || { echo "stopped $id $?"; continue; }
+ fi
+ if [ ! -e qc/$id/production_qc.json ]; then
+  PYTHONPATH=../github-latest /usr/bin/python3 -m scripts.qualify_production runs/$id campaign.json qc/$id >logs/$id.qc 2>&1 || echo "QC error $id"
+ fi
+done <"$lane.tsv"

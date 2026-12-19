@@ -1,0 +1,8 @@
+scratch/
+lib-*/
+*.model
+*.pt
+*.pth
+aimd.npz
+__pycache__/
+pilot.zip

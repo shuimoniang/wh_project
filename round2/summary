@@ -1,0 +1,6 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+export PYTHONPATH=../github-latest OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+/usr/bin/python3 report.py
+if [ -e qc/qi_zig2_700K_dp_1729/production_qc.json ]; then /usr/bin/python3 compare.py; fi

@@ -1,0 +1,3 @@
+mpa.model https://github.com/ACEsuit/mace-mp/releases/download/mace_mpa_0/mace-mpa-0-medium.model
+matter.pth https://raw.githubusercontent.com/microsoft/mattersim/main/pretrained_models/mattersim-v1.0.0-5M.pth
+SSE-VASP-dpa2.pt https://store.aissquare.com/models/48477085-3018-4831-aefd-a616b795d555/SSE-VASP-dpa2.pt

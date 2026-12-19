@@ -1,0 +1,18 @@
+#!/bin/bash
+cd "$(dirname "$0")"
+date -Iseconds
+tmux ls
+ps -C python3 -o etimes,args |grep -E 'worker.py|qualify_production'
+for lane in queue mpa dp; do tail -2 "$lane.log"; done
+tail -4 summary.log
+find qc -name production_qc.json |wc -l
+/usr/bin/python3 - <<'PY'
+from pathlib import Path
+s=0
+for d in sorted(Path("runs").iterdir()):
+ c=sorted(d.glob('chunk-*'))
+ n=int(c[-1].name[6:]) if c else 0
+ if n<110000:print(d,n)
+ s+=n
+print(s,round(100*s/3300000,2),'%')
+PY

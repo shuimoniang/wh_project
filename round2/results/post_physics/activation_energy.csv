@@ -1,0 +1,7 @@
+reference,model,seed,K,status,Ea_eV,regression_SE,ref_Ea_eV,delta_eV
+qi_zig2,mpa,1729,900,insufficient,,,,
+qi_zig2,matter,1729,900,insufficient,,,,
+qi_zig2,dp,1729,900,insufficient,,,,
+prx_li3ps4,mpa,1729,,insufficient,,,,
+prx_li3ps4,matter,1729,,insufficient,,,,
+prx_li3ps4,dp,1729,,insufficient,,,,

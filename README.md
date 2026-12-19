@@ -1,5 +1,8 @@
 # 固态电解质锂离子扩散 uMLIP 基准
 
+**第二轮更新**　[中文报告与九张图](round2/report/summary.md) · [离线结果包](round2/round2-results.zip) · [六模型对照表](round2/results/post_physics/six_models.csv) · [复现说明](round2/README.md)
+
+
 ## 最新结果 · 90 条主轨迹与 9 条补温轨迹
 
 [中文总结与九张分析图](report/summary.md) · [离线 HTML，下载后打开](report/summary.html) · [作图数据与复现说明](results/post_physics/README.md) · [主实验数据表](results/stage90/README.md) · [650 K 补充实验](report/zig650.md)
