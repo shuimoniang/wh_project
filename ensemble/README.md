@@ -1,5 +1,7 @@
 # LGPS Qi Zig_2 扩散系数融合初筛
 
+**2026-12-20 更新**　[四种子复验与失效分析](REPLICATION.md) · [结果图](replication.png) · [数据](replication.csv)。2718 的优势在新增种子上没有稳定复现。
+
 [900 K 双种子结果与质控](EXPERIMENTS.md#2718-独立复验与结论) · [扩散系数比较图](transport.png) · [数值表](transport.csv)
 
 [最新实测与诊断](EXPERIMENTS.md) · [总览图](overview.png)

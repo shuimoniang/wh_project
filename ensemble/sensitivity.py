@@ -1,5 +1,4 @@
 """Post hoc robustness analysis, including ineligible runs. No reclassification."""
-import itertools
 import numpy as np
 from replication import models,seeds,ref,row,save,folder,get
 def main():

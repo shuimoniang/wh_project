@@ -1,0 +1,19 @@
+{
+  "model": "matter",
+  "package_version": "1.2.0",
+  "ase_version": "3.26.0",
+  "structure": "../github-latest/data/qi_zig2_relaxed.cif",
+  "structure_sha256": "aa7b960106601812e5f66f0098905c71af66e89d656797c1bad48048a4d9f195",
+  "checkpoint_sha256": "e3df9fa708725e3d453140646c7d1838324b347a3d1214cf1440522146f872b5",
+  "temperature_K": 900,
+  "seed": 1618,
+  "step_fs": 1,
+  "tdamp_fs": 100,
+  "stride": 10,
+  "chunk": 500,
+  "coordinate_mode": "continuous",
+  "device": "cuda",
+  "gpu": "NVIDIA L20-24Q",
+  "backend": "mattersim",
+  "torch_version": "2.9.1+cu128"
+}

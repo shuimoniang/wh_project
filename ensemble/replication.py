@@ -2,8 +2,6 @@
 from pathlib import Path
 import csv,json,sys,shutil
 import numpy as np
-from ase.io import read
-from mechanism import paths
 import matplotlib.pyplot as plt
 
 seeds=[1729,2718,3141,1618]
@@ -11,6 +9,7 @@ models=['mix','matter','dp','mpa']
 ref=float(next(csv.DictReader(open('qi_compare.csv')))['ref'])
 assert np.isclose(ref,2.7020537823107873e-5,atol=1e-14)
 def source(model,seed):
+    from mechanism import paths
     for m,s,run,qc in paths(True):
         if (m,s)==(model,seed): return run,qc
     key=f'qi_zig2_900K_{model}_{seed}'
@@ -25,6 +24,7 @@ def get(p):
     return json.loads(p.read_text())
 
 def archive(seed):
+    from ase.io import read
     first=None
     for m in models:
         run,qc=source(m,seed)
