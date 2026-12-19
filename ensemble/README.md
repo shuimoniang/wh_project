@@ -1,5 +1,7 @@
 # LGPS Qi Zig_2 扩散系数融合初筛
 
+[900 K 双种子结果与质控](EXPERIMENTS.md#2718-独立复验与结论) · [扩散系数比较图](transport.png) · [数值表](transport.csv)
+
 [最新实测与诊断](EXPERIMENTS.md) · [总览图](overview.png)
 [探索记录与下一轮实验路线（2026-12-19）](ROADMAP.md) 包含已验证结论、离线选帧、集成 MD 验收、机时估计和停止条件。
 

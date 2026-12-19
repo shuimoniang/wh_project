@@ -1,0 +1,19 @@
+{
+  "model": "dp",
+  "package_version": "3.1.3",
+  "ase_version": "3.26.0",
+  "structure": "../github-latest/data/qi_zig2_relaxed.cif",
+  "structure_sha256": "aa7b960106601812e5f66f0098905c71af66e89d656797c1bad48048a4d9f195",
+  "checkpoint_sha256": "45992d4e0b27feb2b7596ce8065426687b6164ed1e1bc20fed027caf55da4f7c",
+  "temperature_K": 900,
+  "seed": 1729,
+  "step_fs": 1,
+  "tdamp_fs": 100,
+  "stride": 10,
+  "chunk": 500,
+  "coordinate_mode": "continuous",
+  "device": "cuda",
+  "gpu": "NVIDIA L20-24Q",
+  "backend": "deepmd-kit",
+  "torch_version": "2.9.1+cu128"
+}

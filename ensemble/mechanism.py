@@ -5,17 +5,17 @@ import numpy as np
 sys.path[:0]=['../github-latest','../round2']
 from scripts.analyze_transport import read_positions,framework_center_displacement,window_fit
 from tidynamics import msd
-def paths():
+def paths(repeat=False):
     for name in ['dp','mpa','matter']:
         key=f'qi_zig2_900K_{name}_1729'
         yield name,1729,Path('../round2/runs')/key,Path('../round2/qc')/key
     yield 'mix',1729,Path('local/qi_zig2_900K_mix_1729'),Path('local/qi_qc')
-    if '--repeat' in sys.argv:
+    if repeat:
         yield 'mix',2718,Path('local/qi_zig2_900K_mix_2718'),Path('local/qc2718')
         yield 'matter',2718,Path('local/control/runs/qi_zig2_900K_matter_2718'),Path('local/control/qc')
 def analysis():
     rows=[]; fits=[]
-    for name,seed,folder,qc in paths():
+    for name,seed,folder,qc in paths('--repeat' in sys.argv):
         p=json.loads((qc/'production_qc.json').read_text())
         frame,x=read_positions(folder,'continuous',11001)
         li=frame.numbers==3
