@@ -1,11 +1,29 @@
-# LGPS Qi Zig_2 扩散系数融合初筛
+# LGPS 锂扩散预测 · 异构机器学习势集成
 
-**2026-12-20 更新**　[四种子复验与失效分析](REPLICATION.md) · [结果图](replication.png) · [数据](replication.csv)。2718 的优势在新增种子上没有稳定复现。
+**2026-12-20 四种子复验完成。** 900 K 下，固定权重集成在一组初始条件下胜过全部单势，另一组出现明显高估。与 MatterSim 同时通过质控的两组各胜一次，当前证据不足以支持稳定改善。
 
-[900 K 双种子结果与质控](EXPERIMENTS.md#2718-独立复验与结论) · [扩散系数比较图](transport.png) · [数值表](transport.csv)
+[完整报告与失效分析](REPLICATION.md) · [逐轨迹数据](replication.csv) · [配对比较](replication_pairs.csv) · [复核说明与文件清单](ARCHIVE.md)
 
-[最新实测与诊断](EXPERIMENTS.md) · [总览图](overview.png)
-[探索记录与下一轮实验路线（2026-12-19）](ROADMAP.md) 包含已验证结论、离线选帧、集成 MD 验收、机时估计和停止条件。
+![LGPS 扩散系数，圆点为合格结果，叉号为未通过结果](replication.png)
+
+|种子|集成|MatterSim|DPA-SSE|MACE-MPA|
+|---|---:|---:|---:|---:|
+|1729|3.208†|3.668|3.947|4.402|
+|2718|**3.096**|3.785|3.648|4.467|
+|3141|3.881†|4.097†|3.758†|3.473|
+|1618|5.655|**3.761**|4.415†|4.078|
+
+单位为 10⁻⁵ cm²/s，参考值为 2.702。† 表示分块质控未通过，仅供诊断。加粗标注集成与 MatterSim 都合格时更接近参考的结果。每条轨迹平衡 10 ps，生产 100 ps，主拟合窗 10–25 ps。
+
+在项目根目录运行 `python3 ensemble/verify_archive.py`，用 NumPy 从归档曲线核验全部拟合。无需 GPU、模型权重或原始轨迹。
+
+## 历史实验与方法
+
+[首轮双种子实验](EXPERIMENTS.md) · [DFT 受力验证](FORCE.md) · [探索路线](ROADMAP.md) · [早期总览图](overview.png)
+
+以下为项目早期对最终扩散系数直接融合的实验。当前四种子复验采用逐步融合能量与力的方法。
+
+## 早期扩散系数融合初筛
 
 从项目根目录执行 `python3 ensemble/audit.py` 可复算。加 --refresh 会用本地 github-latest/results/post_physics 的 index.csv、QC JSON、accuracy.csv 和 round2/results/post_physics/accuracy.csv 覆盖快照。旧批仅取 released_per_seed 且无结构风险的记录，新批为当时通过筛选的单种子结果。参考值沿用各表的 AIMD 比较值，包含数字化读图误差。
 
